@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse at 12% 58%, #cce5dc 0%, transparent 43%),
+    radial-gradient(ellipse at 90% 67%, #f5dce4 0%, transparent 42%),
+    radial-gradient(ellipse at 65% 10%, #f9ebd5, transparent 45%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline-line {
+      animation: grow-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+  .faq-answer { animation: reveal-answer 180ms ease-out; }
+  .hero-mesh { animation: drift 16s ease-in-out infinite alternate; }
+}
+
+@keyframes grow-line {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes reveal-answer {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes drift {
+  from { transform: translate(-2%, -2%); }
+  to { transform: translate(3%, 3%); }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .reveal, #mobile-menu > div { opacity: 1 !important; transform: none !important; }
+}
+
+:root {
+  --ink: #232923;
+  --muted: #59635b;
+  --border: #dcded4;
+  --accent: var(--brand);
+  --accent-soft: #deede1;
+  --accent-contrast: #ffffff;
+}
+
+[data-theme="mens"] {
+  --accent: #10485a;
+  --accent-soft: #dceef1;
+  --accent-contrast: #ffffff;
+}
+
+[data-theme="womens"] {
+  --accent: #803451;
+  --accent-soft: #f7e2ea;
+  --accent-contrast: #ffffff;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --font-heading: var(--fraunces), Georgia, serif;
+  --font-body: var(--dm-sans), Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    --bottom-reserve: calc(9.5rem + env(safe-area-inset-bottom));
+    scroll-padding-block: 5rem var(--bottom-reserve);
+  }
+  @media (min-width: 48rem) {
+    html { --bottom-reserve: calc(6rem + env(safe-area-inset-bottom)); }
+  }
+  body { padding-bottom: var(--bottom-reserve); }
+  a, button, input { min-width: 44px; min-height: 44px; }
+  :where(header, footer) a, main a.underline {
+    display: inline-flex;
+    align-items: center;
+  }
+  address { overflow-wrap: anywhere; }
+  main[data-theme] :focus-visible { scroll-margin-top: 3.5rem; }
+  dialog { overscroll-behavior: contain; }
+  html.scroll-locked, html.scroll-locked body { overflow: hidden; }
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-medium;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.5rem, 7vw, 6rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1.125rem; }
+  h6 { font-size: 1rem; }
+  ::selection { background: var(--accent); color: var(--accent-contrast); }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--accent-contrast);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  background: var(--cream);
+  color: var(--brand);
+  padding: 0.75rem 1rem;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+
+@media (max-width: 47.999rem) {
+  :is(main, footer, dialog) :is(p, li, dt, dd, address).text-sm,
+  :is(main, footer, dialog) :is(.text-sm, .text-xs) :is(p, li, dt, dd, address),
+  footer a, dialog [role="log"] { font-size: 1rem; }
+  header dialog nav { flex-shrink: 0; }
+  header dialog nav a { min-height: 3rem; }
+  header dialog div:has(> a[href^="tel:"]) { flex-shrink: 0; }
+}

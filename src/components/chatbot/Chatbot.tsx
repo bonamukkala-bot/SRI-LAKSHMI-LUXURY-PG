@@ -1,0 +1,50 @@
+"use client";
+
+import { MessageCircle } from "lucide-react";
+import { useRef, useState } from "react";
+import { chat } from "@/data/chatbot";
+import { trackEvent } from "@/lib/analytics";
+import dynamic from "next/dynamic";
+
+const ChatLayer = dynamic(() => import("./ChatPanel").then(module => module.ChatLayer), { ssr: false });
+
+const key = "sri-lakshmi-chat";
+
+function readHistory(): string[] {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? "[]");
+    if (Array.isArray(saved) && saved.every(q => typeof q === "string")) return saved;
+  } catch { /* Storage may be disabled. */ }
+  return [];
+}
+
+export function Chatbot() {
+  const [open, setOpen] = useState(false);
+  const [questions, setQuestions] = useState<string[] | null>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+
+  function save(next: string[]) {
+    setQuestions(next);
+    try {
+      if (next.length) sessionStorage.setItem(key, JSON.stringify(next));
+      else sessionStorage.removeItem(key);
+    } catch { /* Retain the in-memory history. */ }
+  }
+
+  return (
+    <>
+      <button type="button" ref={launcher} aria-label={chat.launch} aria-haspopup="dialog" aria-expanded={open}
+        className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full border-2 border-cream bg-brand p-4 font-semibold text-white shadow-lg hover:brightness-110 md:right-6 md:bottom-6 md:px-5"
+        onClick={() => {
+          if (questions === null) setQuestions(readHistory());
+          setOpen(true);
+          trackEvent("chatbot_open");
+        }}>
+        <MessageCircle aria-hidden />
+        <span className="hidden md:inline">{chat.launch}</span>
+      </button>
+      {questions !== null && <ChatLayer open={open} questions={questions} save={save}
+        close={() => setOpen(false)} restore={() => launcher.current?.focus({ preventScroll: true })} />}
+    </>
+  );
+}
