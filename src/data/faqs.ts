@@ -1,9 +1,9 @@
-import type { ChatbotFaq, SiteFaq, Pg } from "@/lib/types";
+import type { ChatbotFaq, SiteFaq, Pg, RoomType } from "@/lib/types";
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
 import { site } from "./site";
 import { foodAnswer } from "./food";
-import { landmarks, terms } from "./shared";
+import { deposit, maintenance, landmarks, terms } from "./shared";
 import { labels, money, openingDate } from "./pg";
 
 export const siteFaqs: SiteFaq[] = [
@@ -28,7 +28,7 @@ export const siteFaqs: SiteFaq[] = [
   {
     id: "deposit", category: "Pricing", appliesTo: "both",
     question: "Is there a security deposit?",
-    answer: "Yes. The security deposit is ₹3,000. A maintenance charge of ₹1,000 and an advance payment also apply. Message us on WhatsApp for the current advance amount.",
+    answer: `Yes. The security deposit is ${money(deposit)}. A maintenance charge of ${money(maintenance)} and an advance payment also apply. Message us on WhatsApp for the current advance amount.`,
     needsConfirmation: false,
     fallbackAnswer: "",
     keywords: ["deposit", "security deposit", "jama rashi", "deposit entha"],
@@ -48,7 +48,7 @@ export const siteFaqs: SiteFaq[] = [
     answer: "Yes. Washing machines and a dhobi (laundry) service are available.",
     needsConfirmation: false,
     fallbackAnswer: "",
-    keywords: ["laundry", "washing", "washing machine", "kapde", "dhobi", "battalu", "kapde dhona"],
+    keywords: ["laundry", "washing", "washing machine", "washer", "kapde", "dhobi", "battalu", "kapde dhona"],
   },
   {
     id: "documents", category: "Booking", appliesTo: "both",
@@ -61,7 +61,7 @@ export const siteFaqs: SiteFaq[] = [
   {
     id: "notice", category: "Policies", appliesTo: "both",
     question: "What is the notice period for vacating?",
-    answer: "Residents need to inform us 15 days before vacating.",
+    answer: terms.notice,
     needsConfirmation: false,
     fallbackAnswer: "",
     keywords: ["notice", "vacate", "checkout", "notice period", "vacating", "leaving", "khali karna", "khali cheyali"],
@@ -81,13 +81,15 @@ const hostels = [mensPg, womensPg];
 export function rentFor(pg: Pg) {
   return `${pg.name}: ${pg.roomTypes.map(room => `${room.sharing} ${money(room.monthlyRent)}`).join(", ")} per month.`;
 }
+export const roomSummary = (pg: Pg, room: RoomType) =>
+  `${pg.name}\n${room.sharing} ${money(room.monthlyRent)} per month.`;
+export const openedFor = (pg: Pg) => `${pg.name} opened on ${openingDate(pg.openingDate)}.`;
+export const amenitiesFor = (pg: Pg) => `${pg.name}: ${pg.amenities.map(item => item.name).join(", ")}.`;
 const rentSummary = hostels.map(rentFor).join(" ");
 const sharingSummary = hostels.map(pg =>
   `${pg.name}: ${pg.roomTypes.map(room => room.sharing).join(", ")}.`).join(" ");
-const amenitySummary = hostels.map(pg =>
-  `${pg.name}: ${pg.amenities.map(item => item.name).join(", ")}.`).join(" ");
-const openingSummary = hostels.map(pg =>
-  `${pg.name} opened on ${openingDate(pg.openingDate)}.`).join(" ");
+const amenitySummary = hostels.map(amenitiesFor).join(" ");
+const openingSummary = hostels.map(openedFor).join(" ");
 const pending = "Please contact the owner to confirm this detail.";
 
 export const chatbotKnowledge: ChatbotFaq[] = [
@@ -95,7 +97,7 @@ export const chatbotKnowledge: ChatbotFaq[] = [
     id: "rent", category: "Pricing", appliesTo: "both", chatbotOnly: true, confirmed: true,
     question: "What is the monthly rent for each sharing type?",
     answer: rentSummary,
-    keywords: ["rent", "kiraya", "adde", "monthly", "price", "rates", "cost", "rent per month", "sharing price"],
+    keywords: ["rent", "kiraya", "adde", "monthly", "price", "rates", "cost", "rent per month", "sharing price", "fees", "fee", "charges per month"],
   },
   {
     id: "maintenance", category: "Pricing", appliesTo: "both", chatbotOnly: true, confirmed: true,
@@ -148,7 +150,7 @@ export const chatbotKnowledge: ChatbotFaq[] = [
     id: "electricity", category: "Pricing", appliesTo: "both", chatbotOnly: true, confirmed: true,
     question: "How do I pay for electricity?",
     answer: terms.electricity,
-    keywords: ["electricity", "current", "bill", "ac", "meter", "prepaid", "recharge", "electric", "electricity bill"],
+    keywords: ["electricity", "current", "bill", "meter", "prepaid", "recharge", "electric", "electricity bill"],
   },
   {
     id: "sharing", category: "Rooms", appliesTo: "both", chatbotOnly: true, confirmed: true,
@@ -159,7 +161,7 @@ export const chatbotKnowledge: ChatbotFaq[] = [
   {
     id: "cooling", category: "Rooms", appliesTo: "both", chatbotOnly: true, confirmed: true,
     question: "Are A/C and non-A/C rooms available?",
-    answer: `${labels.cooling} at both hostels.`,
+    answer: labels.cooling,
     keywords: ["air conditioning", "ac", "non ac", "fan", "non-ac", "ac rooms"],
   },
   // TODO: confirm with client — How much extra does A/C cost?
@@ -234,7 +236,7 @@ export const chatbotKnowledge: ChatbotFaq[] = [
     id: "parking", category: "Amenities", appliesTo: "both", chatbotOnly: true, confirmed: true,
     question: "Is bike parking available?",
     answer: "Bike parking is available at both hostels.",
-    keywords: ["parking", "bike", "scooter", "car", "bike parking"],
+    keywords: ["parking", "bike", "bike parking"],
   },
   {
     id: "backup", category: "Amenities", appliesTo: "both", chatbotOnly: true, confirmed: true,
@@ -244,9 +246,9 @@ export const chatbotKnowledge: ChatbotFaq[] = [
   },
   {
     id: "cleaning", category: "Amenities", appliesTo: "both", chatbotOnly: true, confirmed: true,
-    question: "How often are rooms cleaned?",
-    answer: "Rooms are cleaned daily at both hostels.",
-    keywords: ["cleaning", "housekeeping", "safai", "room cleaning", "daily cleaning"],
+    question: "Is room cleaning available?",
+    answer: "Room cleaning is available at both hostels.",
+    keywords: ["cleaning", "housekeeping", "safai", "room cleaning"],
   },
   {
     id: "cctv", category: "Safety", appliesTo: "both", chatbotOnly: true, confirmed: true,

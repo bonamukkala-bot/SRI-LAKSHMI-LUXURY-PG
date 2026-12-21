@@ -4,7 +4,6 @@ import type { icons } from "lucide-react";
 export interface RoomType {
   image?: GalleryImage;
   sharing: "1 sharing" | "2 sharing" | "3 sharing" | "4 sharing";
-  acExtra: number;
   monthlyRent: number;
   securityDeposit: number;
 }

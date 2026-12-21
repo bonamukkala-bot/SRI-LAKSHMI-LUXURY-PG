@@ -1,17 +1,46 @@
-import { siteFaqs, chatbotKnowledge, rentFor } from "@/data/faqs";
+import { siteFaqs, chatbotKnowledge, rentFor, roomSummary, openedFor, amenitiesFor } from "@/data/faqs";
 import { mensPg } from "@/data/mens-pg";
 import { womensPg } from "@/data/womens-pg";
 import { terms } from "@/data/shared";
-import { chat } from "@/data/chatbot";
-import type { Faq } from "./types";
+import { chat, initialChips } from "@/data/chatbot";
+import type { Faq, RoomType } from "./types";
 
 const hostels = { men: mensPg, women: womensPg };
 export type Audience = keyof typeof hostels;
 const pool = [...siteFaqs, ...chatbotKnowledge];
 
+const aliases: Record<string, string> = {
+  gents: "men", ladys: "ladies", ladis: "ladies", ladiespg: "ladies", womans: "women", woman: "women",
+  boys: "men", girls: "women", man: "men", abbayilu: "men", ammayilu: "women",
+  prce: "price", pric: "price", prise: "price", rnet: "rent", rentt: "rent", rnt: "rent", rennt: "rent", rentu: "rent",
+  shring: "sharing", sharin: "sharing", shairing: "sharing", sharng: "sharing", sh: "sharing",
+  dep: "deposit", adv: "advance", elec: "electricity", eb: "electricity", bijli: "electricity",
+  maint: "maintenance", net: "wifi", kiraaya: "kiraya", kirayam: "kiraya",
+  pwr: "power", bkp: "backup", bijili: "electricity", ladiez: "ladies", ladieshostel: "ladies",
+  wifii: "wifi", fud: "food", currnt: "electricity", ladie: "ladies", gurl: "women",
+  two: "2", three: "3", four: "4", one: "1",
+};
+const vocabulary = "women womens ladies mens hostel rent price sharing deposit maintenance advance electricity amenities parking washing laundry notice location security food wifi".split(" ");
+
+function correct(word: string) {
+  if (Object.hasOwn(aliases, word)) return aliases[word];
+  if (word.length < 5 || vocabulary.includes(word)) return word;
+  // One edit or adjacent transposition, restricted to supported topics.
+  for (const term of vocabulary) {
+    if (word[0] !== term[0] || Math.abs(term.length - word.length) > 1) continue;
+    let i = 0;
+    while (i < word.length && word[i] === term[i]) i++;
+    if (term.length === word.length) {
+      if (word.slice(i + 1) === term.slice(i + 1) ||
+        (word[i] === term[i+1] && word[i+1] === term[i] && word.slice(i+2) === term.slice(i+2))) return term;
+    } else if (word.slice(i + Number(word.length > term.length)) === term.slice(i + Number(term.length > word.length))) return term;
+  }
+  return word;
+}
+
 export function normalize(text: string) {
   return text.toLowerCase().replace(/['’]/g, "").replace(/wi[- ]fi/g, "wifi").replace(/\ba\/c\b/g, "ac")
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").map(correct).join(" ");
 }
 
 export function detectPg(input: string): Audience | undefined {
@@ -32,14 +61,14 @@ function score(faq: Faq, text: string, audience?: Audience) {
     if (phrase(term)) points += term.includes(" ") ? 9 : 5;
   }
   for (const word of words) if (phrase(word)) points += 2;
-  if (phrase(faq.category)) points += 4;
+  if (text === normalize(faq.category)) points += 4;
   if (faq.id === "notice" && text === "rules") points += 5;
   if (faq.id === "rent" && /\b(rent|price|kiraya|adde)\b/.test(text)) points += 2;
   if (faq.id === "advance" && phrase("advance")) points += 3;
   if (phrase("advance") && /\b(amount|much|cost)\b/.test(text)) {
     return faq.id === "advance-amount" ? 30 : 0;
   }
-  if (faq.id === "maintenance-cycle" && phrase("maintenance") && /\b(monthly|frequency|often|once|one time)\b/.test(text)) points += 15;
+  if (faq.id === "maintenance-cycle" && phrase("maintenance") && /\b(monthly|frequency|often|once|1 time)\b/.test(text)) points += 15;
   if (faq.id === "ac-price" && phrase("ac") && /\b(price|cost|charges?|extra|rate|surcharge)\b/.test(text)) points += 18;
   if (faq.id === "safety" && text === "security") points += 5;
   if (faq.id === "chicken-days" && phrase("chicken") && /\b(when|days?|date)\b/.test(text)) points += 15;
@@ -59,53 +88,146 @@ export function matchFaq(input: string, audience = detectPg(input)) {
 
 export type Reply = {
   text: string;
-  hostel?: string;
   chips: string[];
   property?: typeof mensPg;
+  room?: RoomType;
+  hostel?: string;
   handoff?: boolean;
+  question?: string;
+  pending?: string;
+  budget?: boolean;
+  audience?: Audience;
 };
+
+const pick = [chat.men, chat.women];
+const hostelOnly = /^(sri lakshmi )?(mens?|womens?|boys?|girls?|ladies|gents|male|female)( pg| hostel)?$/;
+const unsupported = /\b(cars?|scooter|four wheeler|4 wheeler|daily cleaning|cleaning frequency|how often|cleaned daily|how frequently|cleaning daily|pet|check in|check out|lock in|late fee|room service|food included|meals included in rent|rent includes|rent include|allow visitors|refund|discount|negotiable|vacan\w*|available now|availability|speed|provider|mbps|password|locker\w*|curfew|timings?|gate time|meal time|food time|visiting time|food cost|electricity rate|electricity price|which app|app name|timetable|how far|distance|per unit|per day|daily rent|couples?|smoking|alcohol|gym|pool|fridge|pets|visiting hours|maintenance frequency|gate|warden|rent due|advance amount|how much advance|ac (price|charges?|cost|extra|rate|rent)|extra for ac)\b/;
+const hostelTopics = new Set(["rent", "sharing", "opened", "amenities"]);
+const queryTopics = [
+  ["deposit", /\bdeposit\b/], ["maintenance", /\bmaintenance\b/],
+  ["advance", /\badvance\b/], ["electricity", /\b(electricity|current bill|recharge)\b/],
+  ["wifi", /\bwifi\b/], ["laundry", /\b(washing|laundry|dhobi)\b/],
+  ["notice", /\bnotice\b/], ["parking", /\bbike parking\b/],
+  ["backup", /\bpower backup\b/], ["cleaning", /\bcleaning\b/],
+  ["meals", /\b(food|menu|khana|bhojanam)\b/], ["cooling", /\bac\b/],
+  ["residents", /\b(students?|professionals?|working|who can stay)\b/],
+  ["safety", /\b(safety|security(?! deposit))\b/],
+] as const;
+
+function parts(input: string) {
+  const text = normalize(input);
+  if (pool.some(f => normalize(f.question) === text)) return [text];
+  return input.split(/[,;?&+\n]|\b(?:and|also|aur|inka|mariyu)\b/i).map(normalize).filter(Boolean);
+}
 
 export function answerQuestion(input: string, context?: Audience): Reply {
   const text = normalize(input);
   const audience = detectPg(text) ?? context;
-  const pick = [chat.men, chat.women];
-  const follow = audience ? [chat.visit, chat.food, chat.rules, ...pick] : pick;
-  const hostel = audience ? hostels[audience].name : undefined;
-  const summary = /\b(location|address|directions|phone|contact)\b/.test(text)
-    || /^(sri lakshmi )?(mens?|womens?|boys?|girls?|ladies|gents)( pg| hostel)?$/.test(text);
-  if (summary) {
-    if (!audience) return { text: chat.choose, chips: pick };
-    const property = hostels[audience];
-    return { text: property.name, property, chips: [chat.rent, chat.food, chat.rules, chat.visit, ...pick] };
+  const pg = audience && hostels[audience];
+  const base = { audience, hostel: pg?.name };
+  const choose = { text: chat.choose, chips: pick, pending: input };
+  const general = (text: string) => ({ ...base, text, chips: initialChips });
+  if (/^(hello|hey|hi|namaste|namaskaram|good (morning|afternoon|evening))$/.test(text)) return general(chat.hello);
+  if (/what is (a )?pg$|pg meaning/.test(text)) return general(chat.definition);
+  if (/what (should|do) i (pack|bring)|packing list/.test(text)) return general(chat.packing);
+  if (/\b(python|bitcoin|cricket|weather|politics)\b/.test(text)) return general(chat.redirect);
+  if (text === normalize(chat.budget)) return general(chat.askBudget);
+  const budget = input.toLowerCase().replace(/,/g, "").match(/\b(\d{1,2}(?:\.\d+)?)\s*k\b|\b(\d{4,6})\b/);
+  if (budget && !/\b(opened|since|date|deposit|maintenance|advance|refund)\b/.test(text)) {
+    if (!pg) return choose;
+    const limit = budget[1] ? Number(budget[1]) * 1000 : Number(budget[2]);
+    const rooms = [...pg.roomTypes].sort((a, b) => b.monthlyRent - a.monthlyRent);
+    const strict = /\b(under|below|less than)\b/.test(text);
+    const room = rooms.find(r => strict ? r.monthlyRent < limit : r.monthlyRent <= limit);
+    const answer = room ? roomSummary(pg, room) : chat.cheapest + " " + roomSummary(pg, rooms.at(-1)!);
+    return { ...general(answer), room, question: input, budget: true };
   }
-  const faq = matchFaq(input, audience);
-  const chips = follow.filter(label => normalize(label) !== text);
-  if (text === normalize(chat.rent)) {
-    const rent = audience ? rentFor(hostels[audience]) : chatbotKnowledge.find(item => item.id === "rent")!.answer;
-    return { text: rent + "\n" + terms.deposit, chips };
+  if (text === normalize(chat.find)) return choose;
+  if (/\b(mens?|boys?) (and )?(womens?|girls?|ladies)\b|\b(womens?|girls?|ladies) (and )?(mens?|boys?)\b/.test(text)) {
+    const common = text.replace(/\b(mens?|boys?|womens?|girls?|ladies|both)\b/g, " ").trim();
+    const replies = (["men", "women"] as const).map(key => answerQuestion(common, key));
+    return {
+      text: [...new Set(replies.map(r => r.text))].join("\n\n"),
+      handoff: replies.some(r => r.handoff), question: input, chips: pick,
+    };
   }
-  if (text === normalize(chat.rules)) return { text: terms.notice + "\n" + terms.electricity, chips };
-  if (!faq) return { text: chat.unsure, handoff: true, chips, hostel };
-  if ("needsConfirmation" in faq && faq.needsConfirmation) {
-    return { text: faq.fallbackAnswer, handoff: true, chips, hostel };
+  if (pg && hostelOnly.test(text)) {
+    return { ...base, text: pg.name + "\n" + pg.fullAddress, property: pg, chips: initialChips };
   }
-  if ("chatbotOnly" in faq && !faq.confirmed) {
-    let topic = faq.question;
-    if (faq.id.endsWith("-gate")) topic = chat.gate;
-    if (!audience && faq.appliesTo !== "both" && !faq.id.endsWith("-gate")) topic = chat.choose;
-    return { text: topic + "\n" + chat.confirm, handoff: true, chips, hostel };
+
+  const answers = new Set<string>();
+  const add = (value: string) => answers.add(value);
+  let handoff = false;
+  let room: RoomType | undefined;
+  let property: Reply["property"];
+  for (const part of parts(input)) {
+    const selected = detectPg(part) ?? audience;
+    const target = selected && hostels[selected];
+    const exact = pool.find(f => normalize(f.question) === part);
+    const faq = exact ?? matchFaq(part, selected);
+    const topic = faq?.id;
+    const specificAc = /\bac\b/.test(part) && /\b(price|cost|extra|charges?|rate|rent|sharing|which)\b/.test(part);
+    if (!exact && (unsupported.test(part) || specificAc ||
+      /\b(food|meals?|khana)\b.*\b(rent|included in)\b|\b(maintenance monthly|monthly maintenance|one time|deposit back|amount of advance|which days|meal times|food time)\b/.test(part))) {
+      handoff = true;
+      continue;
+    }
+    if (faq && ("needsConfirmation" in faq ? faq.needsConfirmation : !faq.confirmed)) {
+      handoff = true;
+      continue;
+    }
+    const number = part.match(/\b(\d+)\s*(?:sharing|share|shar|seater|bed|person|people|members?)\b|^(\d+)$/);
+    const count = number?.[1] ?? number?.[2] ?? (/\bsingle\b/.test(part) ? "1" : /\bdouble\b/.test(part) ? "2" : /\btriple\b/.test(part) ? "3" : undefined);
+    const price = count || /\b(rent|price|fees?|kiraya|adde|rates?|sharing)\b/.test(part)
+      && !/\b(ac|room service|included|due)\b/.test(part);
+    const location = !exact && /\b(where|location|address|directions|phone|contact|map|number|ekkada|kaha|kahan)\b/.test(part);
+    const opened = topic === "opened" || /\b(opening date|opened|established|since when)\b/.test(part);
+    const amenities = topic === "amenities" || /\b(amenities|facilities)\b/.test(part);
+    if (price || location || opened || amenities || hostelTopics.has(topic ?? "")) {
+      if (!target) return choose;
+      if (price || topic === "rent" || topic === "sharing") {
+        if (count) {
+          room = target.roomTypes.find(r => r.sharing === count + " sharing");
+          if (!room) add(chat.unavailable);
+        }
+        add(room ? roomSummary(target, room) : rentFor(target));
+      }
+      if (location) {
+        property = target;
+        add(target.name + "\n" + target.fullAddress + "\n" + [target.phone, target.secondaryPhone].join(" · "));
+      }
+      if (opened) add(openedFor(target));
+      if (amenities) add(amenitiesFor(target));
+    }
+    if (part === normalize(chat.rules)) {
+      add(Object.values(terms).join("\n"));
+      continue;
+    }
+    const topics = exact ? [] : queryTopics.filter(([, pattern]) => pattern.test(part)).map(([id]) => id);
+    if (topics.length && topic !== "meals-included") {
+      for (const id of topics) add(pool.find(f => f.id === id)!.answer);
+    } else if (faq && !hostelTopics.has(faq.id) && !(location && topic === "location")) {
+      add(faq.answer);
+    }
+    if (!faq && !price && !location && !topics.length) handoff = true;
   }
-  if (!audience && faq.appliesTo !== "both") return { text: chat.choose, chips: pick };
-  if (faq.id === "rent" && audience) return { text: rentFor(hostels[audience]), chips };
-  return { text: faq.answer, chips };
+  if (!answers.size) handoff = true;
+  if (handoff) answers.add(chat.unsure);
+  return { ...base, text: [...answers].join("\n\n"), room: audience ? room : undefined, property, handoff, question: input,
+    chips: handoff ? pick : [chat.find, chat.rent, chat.food, chat.location].filter(c => normalize(c) !== text) };
 }
 
 export function conversation(questions: readonly string[]): Reply[] {
-  let context: Audience | undefined;
-  const replies: Reply[] = [];
-  for (const question of questions) {
-    context = detectPg(question) ?? context;
-    replies.push(answerQuestion(question, context));
-  }
-  return replies;
+  let audience: Audience | undefined;
+  let pending: string | undefined;
+  return questions.map(input => {
+    const chosen = detectPg(input);
+    audience = chosen ?? audience;
+    const resume = chosen && hostelOnly.test(normalize(input)) ? pending : undefined;
+    const reply: Reply = chosen && resume && normalize(resume) === normalize(chat.find)
+      ? { text: chat.share, audience, chips: hostels[chosen].roomTypes.map(r => r.sharing), pending: undefined }
+      : answerQuestion(resume || input, audience);
+    pending = reply.pending;
+    return reply;
+  });
 }

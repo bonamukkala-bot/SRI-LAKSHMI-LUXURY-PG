@@ -8,6 +8,7 @@ export const sections = {
   gallery: "Gallery",
   location: "Location",
   faqs: "FAQs",
+  enquiry: "Enquire",
 };
 
 export const labels = {
@@ -25,7 +26,7 @@ export const labels = {
   rooms: "Rooms and pricing",
   monthly: "/month",
   deposit: "Security deposit",
-  cooling: "A/C and non-A/C available",
+  cooling: "AC and non-AC rooms are available. Confirm room options and prices with the owner.",
   opened: "Opened",
   enquire: "Enquire on WhatsApp",
 };
@@ -40,15 +41,14 @@ export const roomName = (room: RoomType) => room.sharing;
 export const enquiry = (pg: Pg, room: RoomType) =>
   `Hi, is there a vacancy at ${pg.name} for ${roomName(room)}?`;
 
-export function openingDate(date: string, monthOnly = false) {
+export function openingDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", {
-    year: "numeric", month: "long", day: monthOnly ? undefined : "numeric", timeZone: "UTC",
+    year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
   }).format(new Date(date));
 }
 
 export function trustBadge(pg: Pg) {
-  const month = openingDate(pg.openingDate, true);
-  return pg.theme === "mens" ? `Serving residents since ${month}` : `Newly opened, ${month}`;
+  const date = openingDate(pg.openingDate);
+  return pg.theme === "mens" ? `Serving residents since ${date}` : `Opened ${date}`;
 }
 export const locationLabel = (pg: Pg) => [pg.area, pg.city].filter(Boolean).join(", ");
-export const acSupplement = (room: RoomType) => `+${money(room.acExtra)}/month for A/C`;

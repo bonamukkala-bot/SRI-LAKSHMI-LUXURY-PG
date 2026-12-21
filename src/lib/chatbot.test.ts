@@ -33,7 +33,7 @@ it("keeps the public list ordered and separate from chatbot knowledge", () => {
 
 it.each(siteFaqs)("answers the displayed question for $id", item => {
   const reply = answerQuestion(item.question);
-  expect(reply.text).toBe(item.needsConfirmation ? item.fallbackAnswer : item.answer);
+  expect(reply.text).toBe(item.needsConfirmation ? chat.unsure : item.answer);
   expect(Boolean(reply.handoff)).toBe(item.needsConfirmation);
 });
 
@@ -55,7 +55,7 @@ describe("FAQ matching", () => {
   it("asks for confirmation without quoting placeholder gate times", () => {
     expect(matchFaq("gate timings")?.id).toMatch(/-gate$/);
     expect(answerQuestion("gate timings")).toMatchObject({
-      text: expect.stringContaining(chat.confirm), handoff: true, chips: [chat.men, chat.women],
+      text: chat.unsure, handoff: true, chips: [chat.men, chat.women],
     });
 
   });
@@ -65,14 +65,14 @@ describe("FAQ matching", () => {
     ["women's 1 sharing price", "1 sharing ₹17,000"],
     ["deposit", "₹3,000"],
     ["notice period", "15 days"],
-    ["electricity", "recharge their own meter"],
+    ["electricity", "recharge it themselves"],
     ["maintenance", "₹1,000"],
     ["advance", "advance payment"],
-    ["A/C available", "non-A/C"],
+    ["A/C available", "non-AC"],
     ["who can stay", "professionals and students"],
     ["laundry", "dhobi (laundry) service"],
     ["menu", "Uttapam"],
-    ["opening date", "1 December 2026"],
+    ["women opening date", "1 December 2026"],
   ])("returns verified details for %s", (question, expected) => {
     expect(answerQuestion(question).text).toContain(expected);
   });

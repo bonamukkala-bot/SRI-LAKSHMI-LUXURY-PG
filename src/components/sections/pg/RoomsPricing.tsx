@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { Pg } from "@/lib/types";
 import { MessageCircle } from "lucide-react";
-import { site } from "@/data/site";
 import { terms } from "@/data/shared";
-import { acSupplement, enquiry, labels, money, roomName } from "@/data/pg";
+import { enquiry, labels, money, roomName } from "@/data/pg";
 import { whatsappLink } from "@/lib/links";
 import { PgSection } from "./PgSection";
 
@@ -20,15 +19,11 @@ export function RoomsPricing({ pg }: { pg: Pg }) {
                   className="aspect-[4/3] w-full object-cover" />
               </div>
             )}
-            <div className="flex flex-col items-start gap-3">
-              <h3 className="text-2xl">{roomName(room)}</h3>
-              <span className="rounded-full bg-accent-soft px-2 py-1 text-xs font-semibold text-accent">{labels.cooling}</span>
-            </div>
+            <h3 className="text-2xl">{roomName(room)}</h3>
             <p className="mt-6 text-sm text-muted">
               <strong className="text-3xl text-accent">{money(room.monthlyRent)}</strong>{labels.monthly}
             </p>
             <p className="mt-2 text-sm">{labels.deposit} · {money(room.securityDeposit)}</p>
-            {site.showAcExtra && <p className="mt-2 text-sm">{acSupplement(room)}</p>}
             <div className="mb-6 mt-5 grow space-y-3 border-t border-border pt-4 text-sm text-muted">
               <p>{terms.maintenance}</p>
               <p>{terms.advance}</p>

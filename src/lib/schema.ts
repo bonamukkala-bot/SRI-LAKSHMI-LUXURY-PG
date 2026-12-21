@@ -43,6 +43,13 @@ export function lodging(pg: HostelPg) {
     url: url(href),
     description: seo[href].description,
     telephone: pg.phone,
+    makesOffer: pg.roomTypes.map(room => ({
+      "@type": "Offer",
+      name: room.sharing,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification", price: room.monthlyRent, priceCurrency: "INR", unitCode: "MON",
+      },
+    })),
     address: pg.addressConfirmed ? {
       "@type": "PostalAddress",
       streetAddress: pg.streetAddress,

@@ -18,7 +18,7 @@ export const pages = {
     storyTitle: "Our story",
     story: `${site.name} brings together two properties in Hyderabad, ${site.properties[0].name} and ${site.properties[1].name}. Both offer free Wi-Fi and CCTV security.`,
     valuesTitle: "Our values",
-    values: ["CCTV", "Daily room cleaning", "Home-style food", "Free Wi-Fi"],
+    values: ["CCTV", "Room cleaning", "Home-style food", "Free Wi-Fi"],
     properties: "Our hostels",
     ownerTitle: "A message from the owner",
     // TODO: confirm with client

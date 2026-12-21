@@ -20,7 +20,7 @@ export const home = {
   location: "PG accommodation in Hyderabad",
   heading: ["Sri Lakshmi PGs", "in Hyderabad"],
   subline: "Hostels for working professionals and students near DLF Cyber City, with A/C and non-A/C rooms.",
-  trust: ["Home-style food", "Daily room cleaning", "Free Wi-Fi"],
+  trust: ["Home-style food", "Room cleaning", "Free Wi-Fi"],
   choiceHeading: "Choose your PG",
   details: "View details",
 };

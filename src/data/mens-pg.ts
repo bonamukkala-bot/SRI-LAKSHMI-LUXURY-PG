@@ -1,5 +1,6 @@
 import type { GalleryImage } from "@/lib/types";
 import { photos } from "./mens-pg-photos.generated";
+import { labels } from "./pg";
 import { foodItems } from "./food";
 import { directionsLink } from "@/lib/links";
 import { site } from "./site";
@@ -14,21 +15,28 @@ export const mensTwin = roomPhoto("mens-room-twin", "Room with two cots and a wi
 
 const property = site.properties[0];
 
+const roomTypes: HostelPg["roomTypes"] = [
+  room("4 sharing", 8000),
+  room("3 sharing", 10000),
+  room("2 sharing", 12000),
+];
+const sharing = roomTypes.map(room => room.sharing.split(" ")[0]).reverse().join(", ");
+
 export const mensPg: HostelPg = {
   name: property.name,
   displayName: property.displayName,
   openingDate: property.openingDate,
   slug: "mens-pg",
   theme: property.theme,
-  tagline: "Home-style South and North Indian food and daily room cleaning.",
-  shortDescription: "Men’s hostel in Hyderabad with 2, 3 and 4 sharing.",
+  tagline: "Home-style South and North Indian food and room cleaning.",
+  shortDescription: `${property.name} near DLF Cyber City, Gachibowli, Hyderabad with ${sharing} sharing.`,
   overview: [
-    "Sri Lakshmi Men’s Hostel welcomes working professionals and students. Choose from 2, 3 or 4 sharing, with A/C and non-A/C options.",
+    `${property.name} welcomes students and working professionals. Choose from ${sharing} sharing. ${labels.cooling}`,
     "Residents have access to hot water, free Wi-Fi, power backup and bike parking. Laundry options include a washing machine and a dhobi service.",
   ],
   addressConfirmed: false,
   fullAddress: property.address,
-  area: "",
+  area: "Gachibowli",
   city: "Hyderabad",
   // TODO: confirm with client — street, area and PIN code.
   latitude: property.latitude,
@@ -39,11 +47,7 @@ export const mensPg: HostelPg = {
   whatsapp: site.whatsapp,
   landmarks,
   rentsConfirmed: true,
-  roomTypes: [
-    room("4 sharing", 8000),
-    room("3 sharing", 10000),
-    room("2 sharing", 12000),
-  ],
+  roomTypes,
   amenities: [
     ...amenities,
     { name: "Hot Water", description: "Hot water is available.", icon: "Droplets" },

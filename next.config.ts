@@ -4,7 +4,6 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   turbopack: { root: process.cwd() },
-  output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
 };

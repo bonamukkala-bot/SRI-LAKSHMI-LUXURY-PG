@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAnimate } from "framer-motion/mini";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
-import { navigation, site } from "@/data/site";
+import { Logo } from "@/components/Logo";
+import { navigation } from "@/data/site";
 import { telLink, whatsappLink } from "@/lib/links";
 import { pauseScroll, resumeScroll } from "./SmoothScroll";
 import { containTab } from "@/lib/dialogFocus";
@@ -79,7 +80,7 @@ function MobileMenu() {
         <div ref={drawer} data-lenis-prevent tabIndex={-1}
           className="ml-auto flex h-full w-[88%] max-w-sm flex-col overflow-y-auto bg-cream p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between border-b border-border pb-4">
-            <span className="font-heading text-xl text-brand">{site.name}</span>
+            <Logo placement="menu" onClick={close} />
             <button type="button" className="grid size-12 place-items-center rounded-full bg-accent-soft text-brand" aria-label="Close menu" onClick={close}>
               <X aria-hidden />
             </button>
@@ -107,7 +108,7 @@ export function Navbar() {
   return (
     <header data-location="navbar" className={`sticky top-0 z-40 ${scrolled ? "bg-cream/95 shadow-sm backdrop-blur-md" : "bg-transparent"}`}>
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 sm:px-12">
-        <Link prefetch={false} href="/" className="font-heading text-xl font-semibold tracking-tight text-brand lg:text-2xl">{site.name}</Link>
+        <Logo placement="header" />
         <NavLinks />
         <MobileMenu />
       </div>

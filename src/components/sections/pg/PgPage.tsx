@@ -1,3 +1,4 @@
+import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import type { HostelPg } from "@/data/shared";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, lodging } from "@/lib/schema";
@@ -32,6 +33,7 @@ export function PgPage({ pg }: { pg: HostelPg }) {
       <LocationSection pg={pg} />
       <PgFaqs />
       <PgTestimonials pg={pg} />
+      <EnquiryForm initialHostel={pg.theme} />
       <PgContactCta pg={pg} />
     </main>
   );

@@ -1,3 +1,7 @@
+import { mensPg } from "./mens-pg";
+import { womensPg } from "./womens-pg";
+import { startingPrice } from "./pg";
+
 export const seo: Record<string, { title: string; description: string }> = {
   "/privacy/": {
     title: "Privacy Policy",
@@ -5,15 +9,15 @@ export const seo: Record<string, { title: string; description: string }> = {
   },
   "/": {
     title: "Men’s and Women’s PGs in Hyderabad",
-    description: "Men’s and women’s PGs near DLF Cyber City in Hyderabad for students and working professionals, with home-style meals, free Wi-Fi and daily cleaning.",
+    description: "Men’s and women’s PGs near DLF Cyber City in Hyderabad for students and working professionals, with home-style meals, free Wi-Fi and room cleaning.",
   },
   "/mens-pg/": {
     title: "Men’s Hostel (PG) in Hyderabad",
-    description: "Sri Lakshmi Men’s Hostel near DLF Cyber City offers 2, 3 and 4 sharing in Hyderabad, with A/C and non-A/C options, hot water and home-style food.",
+    description: `${mensPg.shortDescription} ${startingPrice(mensPg)}.`,
   },
   "/womens-pg/": {
     title: "Women’s Hostel in Gachibowli, Hyderabad",
-    description: "Sri Lakshmi Women’s Hostel in Gachibowli near DLF Cyber City offers 1 to 4 sharing, A/C and non-A/C options, spacious rooms and 24x7 security.",
+    description: `${womensPg.shortDescription} ${startingPrice(womensPg)}.`,
   },
   "/gallery/": {
     title: "Hyderabad Hostel Gallery",

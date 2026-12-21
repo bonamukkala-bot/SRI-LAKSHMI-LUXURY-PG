@@ -2,22 +2,20 @@ import { dishesFor, mealLabels } from "./food";
 const primaryPhone = "+919700066105";
 const womensStreet = "Plot No. 208, APHB Colony, Near DLF, Cyber City, Gachibowli";
 
-export const showAcExtra = false;
-
 export const site = {
-  showAcExtra,
   addressPending: "Hyderabad · Call to confirm the address.",
   residents: "Working professionals and students",
   // TODO: confirm with client — production domain for NEXT_PUBLIC_SITE_URL.
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://example.com").replace(/\/+$/, ""),
   // TODO: confirm with client — official social links, if any.
   socialLinks: [] as string[],
-  monogram: "SL",
+  logoSubtitle: "Men's & Women's Hostel",
+  homeLabel: "Sri Lakshmi Hostels home",
   shortName: "Sri Lakshmi",
   whyChooseUs: [
     { icon: "Wifi", title: "Free Wi-Fi", description: "Available at both hostels." },
     { icon: "ShieldCheck", title: "CCTV", description: "Both hostels have CCTV." },
-    { icon: "Brush", title: "Daily room cleaning", description: "Rooms are cleaned every day." },
+    { icon: "Brush", title: "Room cleaning", description: "Available at both hostels." },
     { icon: "Utensils", title: "Home-style food", description: "South and North Indian meals." },
     { icon: "Zap", title: "Power backup", description: "Available at both hostels." },
     { icon: "MapPin", title: "Nearby landmark", description: "DLF Cyber City." },
@@ -28,7 +26,6 @@ export const site = {
   name: "Sri Lakshmi PGs",
   tagline: "Hostels for working professionals and students",
   phone: primaryPhone,
-  // TODO: confirm with client — WhatsApp number
   whatsapp: primaryPhone,
   message: "Hi, I'd like to know about room availability at Sri Lakshmi PGs.",
   // TODO: confirm with client — email address

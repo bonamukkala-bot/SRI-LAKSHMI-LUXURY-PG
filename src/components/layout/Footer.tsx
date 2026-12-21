@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navigation, site } from "@/data/site";
@@ -10,7 +11,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-12 sm:px-12">
         <div className="grid gap-10 md:grid-cols-[1fr_1fr_auto]">
           <div>
-            <p className="font-heading text-2xl font-semibold text-brand">{site.name}</p>
+            <Logo placement="footer" />
             <p className="mb-5 mt-2 text-muted">{site.tagline}</p>
             <div className="flex flex-col items-start text-brand *:py-2 hover:*:underline">
               <a href={telLink()}>{site.phone}</a>

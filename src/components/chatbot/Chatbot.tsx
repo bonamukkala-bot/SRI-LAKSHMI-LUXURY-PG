@@ -2,6 +2,8 @@
 
 import { MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
+import type { ModelAnswer } from "@/lib/chatStream";
+import { chatFont } from "./font";
 import { chat } from "@/data/chatbot";
 import { trackEvent } from "@/lib/analytics";
 import dynamic from "next/dynamic";
@@ -21,6 +23,7 @@ function readHistory(): string[] {
 export function Chatbot() {
   const [open, setOpen] = useState(false);
   const [questions, setQuestions] = useState<string[] | null>(null);
+  const [answers, setAnswers] = useState<Record<number, ModelAnswer>>({});
   const launcher = useRef<HTMLButtonElement>(null);
 
   function save(next: string[]) {
@@ -34,7 +37,7 @@ export function Chatbot() {
   return (
     <>
       <button type="button" ref={launcher} aria-label={chat.launch} aria-haspopup="dialog" aria-expanded={open}
-        className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full border-2 border-cream bg-brand p-4 font-semibold text-white shadow-lg hover:brightness-110 md:right-6 md:bottom-6 md:px-5"
+        className={chatFont.className + " fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full border-2 border-cream bg-brand p-4 font-semibold text-white shadow-lg hover:brightness-110 md:right-6 md:bottom-6 md:px-5"}
         onClick={() => {
           if (questions === null) setQuestions(readHistory());
           setOpen(true);
@@ -43,7 +46,7 @@ export function Chatbot() {
         <MessageCircle aria-hidden />
         <span className="hidden md:inline">{chat.launch}</span>
       </button>
-      {questions !== null && <ChatLayer open={open} questions={questions} save={save}
+      {questions !== null && <ChatLayer answers={answers} setAnswers={setAnswers} open={open} questions={questions} save={save}
         close={() => setOpen(false)} restore={() => launcher.current?.focus({ preventScroll: true })} />}
     </>
   );

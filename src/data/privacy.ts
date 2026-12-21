@@ -13,7 +13,7 @@ export const privacy = {
     },
     {
       title: "Personal details and chat",
-      text: "The site has no contact form and does not collect personal contact details through a sign-up or enquiry form. The chatbot runs in your browser. It keeps your questions in this tab’s session storage until you restart the chat or end the session. We count chat actions without sending your typed questions as analytics events. Please avoid entering sensitive details.",
+      text: "The enquiry form prepares a WhatsApp message in your browser. When you select Send Enquiry via WhatsApp, your details go to WhatsApp for review. We do not save your form entries on this site. For AI replies, our server sends your question and recent chat context to Google Gemini. Google may use free-tier inputs and responses to improve its products. Local answers are available if the service is unavailable. Your browser keeps your questions in this tab’s session storage until you restart the chat or end the session. We count chat actions without sending your typed questions as analytics events. Please avoid entering sensitive details.",
     },
     {
       title: "Calls, WhatsApp and maps",

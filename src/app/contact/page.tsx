@@ -1,3 +1,4 @@
+import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { LocationMap } from "@/components/sections/LocationMap";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -48,6 +49,7 @@ export default function ContactPage() {
           ))}
         </div>
       </Container>
+      <EnquiryForm />
     </main>
   );
 }

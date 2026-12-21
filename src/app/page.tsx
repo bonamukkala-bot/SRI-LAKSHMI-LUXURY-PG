@@ -1,3 +1,4 @@
+import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { Hero } from "@/components/sections/Hero";
 import { PgChoiceCards } from "@/components/sections/PgChoiceCards";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
@@ -22,6 +23,7 @@ export default function Home() {
       <DayInLife />
       <Testimonials />
       <LocationContact />
+      <EnquiryForm />
       <FinalCta />
     </main>
   );
