@@ -108,3 +108,73 @@ describe("FAQ matching", () => {
     expect(matchFaq("warden", "men")).toBeUndefined();
   });
 });
+
+it.each([
+  ["hello there", "Hi"], ["namaskaram", "Hi"], ["hii", "Hi"],
+  ["men prices", "8,000"], ["girls rnet", "17,000"], ["ladies shring", "17,000"],
+  ["mens kiraya kitna hai", "8,000"], ["ammayilu adde entha", "17,000"],
+  ["deposit entha", "3,000"], ["jama rashi", "3,000"], ["depoist", "3,000"],
+  ["notice kitna hai", "15 days"], ["khali cheyali", "15 days"],
+  ["rules kya hai", "15 days"], ["girls amenities", "Wi-Fi"],
+  ["fud", "Dosa"], ["khana kya hai", "Dosa"], ["bhojanam", "Dosa"],
+  ["women location", "DLF"], ["ladies hostel ekkada", "DLF"],
+  ["girls 10k", "10,000"], ["boys under 9k", "8,000"],
+  ["wifi ela undi", "Wi-Fi"], ["washing machine", "laundry"],
+  ["electricity bill", "recharge"], ["advance", "advance"],
+  ["room finder", "Which hostel"], ["find my room", "Which hostel"],
+  ["weather in Hyderabad", "hostels"], ["cricket score", "hostels"],
+  ["write python", "hostels"], ["notice peroid", "15 days"],
+])("answers locally: %s", (question, fragment) => {
+  const reply = answerQuestion(question);
+  expect(reply.unknown).toBeFalsy();
+  expect(reply.text).toContain(fragment);
+});
+
+it("keeps picker and contextual follow-ups local", () => {
+  const turns = conversation(["Find my room", "women", "2 sharing", "what about men?", "deposit?"]);
+  expect(turns.every(turn => !turn.unknown)).toBe(true);
+  expect(turns[2].room?.monthlyRent).toBe(10000);
+  expect(turns[3].room?.monthlyRent).toBe(12000);
+  expect(turns[4].text).toContain("3,000");
+});
+
+describe("hostel selection", () => {
+  it.each(["tell me about rent", "room types", "sharing options", "1 sharing", "location", "address",
+    "opening date", "photos", "rooms", "tell me about the hostel", "room photos", "room rent", "3 sharing"])(
+    "waits for a selection before answering %s", question => {
+      const [ask, reply] = conversation([question, chat.men]);
+      expect(ask).toMatchObject({ pending: question, text: "Which hostel are you asking about?", chips: ["Men's Hostel", "Women's Hostel"] });
+      expect(ask.audience).toBeUndefined();
+      expect(reply.audience).toBe("men");
+      expect(reply.text).not.toBe(chat.choose);
+      expect(reply.text).not.toBe(chat.unsure);
+      expect(reply.text).not.toContain("Women's");
+    });
+  it.each(["men", "boys", "gents", "mne", "ladke", "abbayilu", chat.men, "\u0c05\u0c2c\u0c4d\u0c2c\u0c3e\u0c2f\u0c3f\u0c32\u0c41"])("resumes rent for %s", choice => {
+    const [, answer] = conversation(["tell me about rent", choice]);
+    expect(answer.audience).toBe("men");
+    expect(answer.text).toContain("12,000");
+    expect(answer.text).not.toContain("17,000");
+  });
+  it.each(["women", "ladies", "girls", "womne", "ladkiyon", "ammayilu", chat.women, "\u0c05\u0c2e\u0c4d\u0c2e\u0c3e\u0c2f\u0c3f\u0c32\u0c41"])("resumes rent for %s", choice => {
+    const [, answer] = conversation(["tell me about rent", choice]);
+    expect(answer.audience).toBe("women");
+    expect(answer.text).toContain("17,000");
+    expect(answer.text).not.toContain("12,000");
+  });
+  it.each(["deposit?", "maintenance", "notice period", "amenities", "food?", "electricity", "who can join"])("answers shared %s directly", q => {
+    const [answer] = conversation([q]);
+    expect(answer.pending).toBeUndefined();
+    expect(answer.handoff).toBeFalsy();
+    expect(answer.text).not.toMatch(/Men's|Women's/);
+    expect(answer.text).toBe(conversation(["women", q])[1].text);
+  });
+  it("remembers choices across shared topics, switches and replays the topic", () => {
+    const turns = conversation(["rent", chat.men, "deposit?", "food?", "and 3 sharing?", "what about women's?", chat.switch, chat.men]);
+    expect(turns[4].room?.monthlyRent).toBe(10000);
+    expect(turns[5].room?.monthlyRent).toBe(8000);
+    expect(turns[6].text).toBe(chat.choose);
+    expect(turns[7].room?.monthlyRent).toBe(10000);
+    expect(conversation(["photos", chat.women])[1].gallery).toBe("/womens-pg/#gallery");
+  });
+});

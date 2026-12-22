@@ -2,16 +2,51 @@ import { chatLimits } from "./chatLimits";
 import { chat } from "@/data/chatbot";
 import type { Reply } from "./chatbot";
 
-export type ModelAnswer = Pick<Reply, "text" | "handoff" | "chips">;
+export type ModelAnswer = Pick<Reply, "text" | "handoff" | "chips" | "pending">;
+
+// Memory only, scoped to the same conversation context.
+const cache = new Map<string, { expires: number; reply: ModelAnswer }>();
 
 export async function streamAnswer(
   questions: string[], local: Reply, previous: string | undefined,
   signal: AbortSignal, update: (text: string) => void,
 ): Promise<ModelAnswer> {
+  const question = questions.at(-1)!;
+  const history = questions.slice(-chatLimits.turns);
+  const repeated = history.at(-2) === question;
+  const body = JSON.stringify({ questions: history, hostel: local.audience, previous });
+  const key = JSON.stringify([local.audience, question]);
+  const cached = cache.get(key);
+  if (local.unknown && cached && cached.expires > Date.now() && (repeated || cache.get(body) === cached)) {
+    update(cached.reply.text);
+    return cached.reply;
+  }
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 6000);
+  try {
+    const reply = await readAnswer(body, question, AbortSignal.any([signal, controller.signal, AbortSignal.timeout(15000)]), text => {
+      clearTimeout(deadline);
+      update(text);
+    });
+    if (!local.unknown) return reply;
+    if (cache.size >= 40) cache.clear();
+    const entry = { expires: Date.now() + 60000, reply };
+    cache.set(key, entry);
+    cache.set(body, entry);
+    return reply;
+  } finally {
+    clearTimeout(deadline);
+    controller.abort();
+  }
+}
+
+async function readAnswer(
+  body: string, question: string,
+  signal: AbortSignal, update: (text: string) => void,
+): Promise<ModelAnswer> {
   const response = await fetch("/api/chat/", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ questions: questions.slice(-chatLimits.turns), hostel: local.audience, previous }),
-    signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+    body, signal,
   });
   if (!response.ok || !response.body) throw new Error("Unavailable");
   const reader = response.body.getReader();
@@ -30,12 +65,16 @@ export async function streamAnswer(
       if (event.done) complete = true;
       else if (typeof event.text === "string") output += event.text;
       const match = output.trimStart().match(/^\[(OK|CHOOSE|OWNER)\]\s*/);
-      if (!match) continue;
-      const text = output.trimStart().slice(match[0].length);
+      if (match?.[1] === "CHOOSE") {
+        update(chat.choose);
+        return { text: chat.choose, chips: [chat.men, chat.women], pending: question, handoff: false };
+      }
+      if (!complete && !match && /^\[[A-Z]{0,6}$/.test(output.trimStart())) continue;
+      const text = output.trimStart().slice(match?.[0].length ?? 0);
       if (text) update(text);
       if (complete && text.trim()) {
-        const chips = match[1] === "CHOOSE" ? [chat.men, chat.women] : [chat.find, chat.rent, chat.food, chat.location];
-        return { text: text.trim(), handoff: match[1] === "OWNER" || /\b(refund|vacancy|car parking|advance amount|visiting hours|id proof)\b/i.test(questions.at(-1) ?? ""), chips };
+        const chips = [chat.find, chat.rent, chat.food, chat.location];
+        return { text: text.trim(), handoff: match?.[1] === "OWNER" || /\b(refund|vacancy|car parking|advance amount|visiting hours|id proof)\b/i.test(question), chips };
       }
     }
   }

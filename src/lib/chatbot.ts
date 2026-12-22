@@ -10,6 +10,12 @@ export type Audience = keyof typeof hostels;
 const pool = [...siteFaqs, ...chatbotKnowledge];
 
 const aliases: Record<string, string> = {
+  menss: "men", menshostel: "men", womenshostel: "women", ladka: "men", ladkiya: "women",
+  boyz: "men", byos: "men", gent: "men", gentz: "men", menspg: "men", menz: "men", mne: "men", menn: "men",
+  ladke: "men", ladko: "men", ladkon: "men", abbayi: "men", abbaylu: "men", abbayilaku: "men",
+  girlz: "women", grils: "women", girsl: "women", womn: "women", wmen: "women", womenspg: "women",
+  ladki: "women", ladkiyan: "women", ladkiyon: "women", ammayi: "women", ammaylu: "women", ammayilaku: "women",
+  prices: "price", pricing: "price", rents: "rent", hiya: "hi", hii: "hi", haii: "hi", namaskar: "namaste",
   gents: "men", ladys: "ladies", ladis: "ladies", ladiespg: "ladies", womans: "women", woman: "women",
   boys: "men", girls: "women", man: "men", abbayilu: "men", ammayilu: "women",
   prce: "price", pric: "price", prise: "price", rnet: "rent", rentt: "rent", rnt: "rent", rennt: "rent", rentu: "rent",
@@ -20,7 +26,7 @@ const aliases: Record<string, string> = {
   wifii: "wifi", fud: "food", currnt: "electricity", ladie: "ladies", gurl: "women",
   two: "2", three: "3", four: "4", one: "1",
 };
-const vocabulary = "women womens ladies mens hostel rent price sharing deposit maintenance advance electricity amenities parking washing laundry notice location security food wifi".split(" ");
+const vocabulary = "women womens ladies hostel rent price sharing deposit maintenance advance electricity amenities parking washing laundry notice location security food wifi rules facilities".split(" ");
 
 function correct(word: string) {
   if (Object.hasOwn(aliases, word)) return aliases[word];
@@ -39,7 +45,10 @@ function correct(word: string) {
 }
 
 export function normalize(text: string) {
-  return text.toLowerCase().replace(/['’]/g, "").replace(/wi[- ]fi/g, "wifi").replace(/\ba\/c\b/g, "ac")
+  return text.toLowerCase()
+    .replace(/\u0c05\u0c2c\u0c4d\u0c2c\u0c3e\u0c2f\u0c3f[\u0c00-\u0c7f]*/g, " men ")
+    .replace(/\u0c05\u0c2e\u0c4d\u0c2e\u0c3e\u0c2f\u0c3f[\u0c00-\u0c7f]*/g, " women ")
+    .replace(/['’]/g, "").replace(/wi[- ]fi/g, "wifi").replace(/\ba\/c\b/g, "ac")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").map(correct).join(" ");
 }
 
@@ -91,16 +100,18 @@ export type Reply = {
   chips: string[];
   property?: typeof mensPg;
   room?: RoomType;
+  gallery?: string;
   hostel?: string;
   handoff?: boolean;
   question?: string;
   pending?: string;
   budget?: boolean;
+  unknown?: boolean;
   audience?: Audience;
 };
 
 const pick = [chat.men, chat.women];
-const hostelOnly = /^(sri lakshmi )?(mens?|womens?|boys?|girls?|ladies|gents|male|female)( pg| hostel)?$/;
+const hostelOnly = /^(?:(?:and|what about|how about|for|switch to|the) )*(sri lakshmi )?(mens?|womens?|boys?|girls?|ladies|gents|male|female)( pg| hostel| ka| ke liye| wala| please)?$/;
 const unsupported = /\b(cars?|scooter|four wheeler|4 wheeler|daily cleaning|cleaning frequency|how often|cleaned daily|how frequently|cleaning daily|pet|check in|check out|lock in|late fee|room service|food included|meals included in rent|rent includes|rent include|allow visitors|refund|discount|negotiable|vacan\w*|available now|availability|speed|provider|mbps|password|locker\w*|curfew|timings?|gate time|meal time|food time|visiting time|food cost|electricity rate|electricity price|which app|app name|timetable|how far|distance|per unit|per day|daily rent|couples?|smoking|alcohol|gym|pool|fridge|pets|visiting hours|maintenance frequency|gate|warden|rent due|advance amount|how much advance|ac (price|charges?|cost|extra|rate|rent)|extra for ac)\b/;
 const hostelTopics = new Set(["rent", "sharing", "opened", "amenities"]);
 const queryTopics = [
@@ -125,13 +136,13 @@ export function answerQuestion(input: string, context?: Audience): Reply {
   const audience = detectPg(text) ?? context;
   const pg = audience && hostels[audience];
   const base = { audience, hostel: pg?.name };
-  const choose = { text: chat.choose, chips: pick, pending: input };
+  const choose = { ...base, text: chat.choose, chips: pick, pending: input };
   const general = (text: string) => ({ ...base, text, chips: initialChips });
-  if (/^(hello|hey|hi|namaste|namaskaram|good (morning|afternoon|evening))$/.test(text)) return general(chat.hello);
+  if (/^(hello+|hey+|hi+|namaste|namaskaram|good (morning|afternoon|evening))( there| sir| team)?$/.test(text)) return general(chat.hello);
   if (/what is (a )?pg$|pg meaning/.test(text)) return general(chat.definition);
   if (/what (should|do) i (pack|bring)|packing list/.test(text)) return general(chat.packing);
   if (/\b(python|bitcoin|cricket|weather|politics)\b/.test(text)) return general(chat.redirect);
-  if (text === normalize(chat.budget)) return general(chat.askBudget);
+  if (text === normalize(chat.budget) || /^(my )?budget$/.test(text)) return general(chat.askBudget);
   const budget = input.toLowerCase().replace(/,/g, "").match(/\b(\d{1,2}(?:\.\d+)?)\s*k\b|\b(\d{4,6})\b/);
   if (budget && !/\b(opened|since|date|deposit|maintenance|advance|refund)\b/.test(text)) {
     if (!pg) return choose;
@@ -142,7 +153,9 @@ export function answerQuestion(input: string, context?: Audience): Reply {
     const answer = room ? roomSummary(pg, room) : chat.cheapest + " " + roomSummary(pg, rooms.at(-1)!);
     return { ...general(answer), room, question: input, budget: true };
   }
-  if (text === normalize(chat.find)) return choose;
+  if (/^(?:please )?(?:find|suggest|recommend|choose)(?: me)? (?:my |a )?room$|^room finder$/.test(text)) {
+    return pg ? { ...base, text: chat.share, chips: pg.roomTypes.map(r => r.sharing) } : { ...choose, pending: chat.find };
+  }
   if (/\b(mens?|boys?) (and )?(womens?|girls?|ladies)\b|\b(womens?|girls?|ladies) (and )?(mens?|boys?)\b/.test(text)) {
     const common = text.replace(/\b(mens?|boys?|womens?|girls?|ladies|both)\b/g, " ").trim();
     const replies = (["men", "women"] as const).map(key => answerQuestion(common, key));
@@ -155,6 +168,13 @@ export function answerQuestion(input: string, context?: Audience): Reply {
     return { ...base, text: pg.name + "\n" + pg.fullAddress, property: pg, chips: initialChips };
   }
 
+  if (/\b(photos?|pictures?|pics?|images?|gallery)\b/.test(text) && !/\b(documents?|id proof)\b/.test(text)) {
+    return pg ? { ...general(pg.shortDescription), question: input, gallery: "/" + pg.slug + "/#gallery" } : choose;
+  }
+  if (/^(?:tell me |tell us )?about (?:the |your |this )?(?:mens? |womens? |ladies )?(?:hostel|pg)$|^(?:hostel|pg)(?: details| overview)?$/.test(text)) {
+    return pg ? { ...general(pg.overview[0]), question: input } : choose;
+  }
+
   const answers = new Set<string>();
   const add = (value: string) => answers.add(value);
   let handoff = false;
@@ -163,6 +183,14 @@ export function answerQuestion(input: string, context?: Audience): Reply {
   for (const part of parts(input)) {
     const selected = detectPg(part) ?? audience;
     const target = selected && hostels[selected];
+    if (/\bwho can join\b/.test(part)) {
+      add(pool.find(f => f.id === "residents")!.answer);
+      continue;
+    }
+    if (/\b(amenities|facilities)\b/.test(part) && !/\binclud/.test(part)) {
+      add(chat.commonAmenities);
+      continue;
+    }
     const exact = pool.find(f => normalize(f.question) === part);
     const faq = exact ?? matchFaq(part, selected);
     const topic = faq?.id;
@@ -178,11 +206,11 @@ export function answerQuestion(input: string, context?: Audience): Reply {
     }
     const number = part.match(/\b(\d+)\s*(?:sharing|share|shar|seater|bed|person|people|members?)\b|^(\d+)$/);
     const count = number?.[1] ?? number?.[2] ?? (/\bsingle\b/.test(part) ? "1" : /\bdouble\b/.test(part) ? "2" : /\btriple\b/.test(part) ? "3" : undefined);
-    const price = count || /\b(rent|price|fees?|kiraya|adde|rates?|sharing)\b/.test(part)
-      && !/\b(ac|room service|included|due)\b/.test(part);
-    const location = !exact && /\b(where|location|address|directions|phone|contact|map|number|ekkada|kaha|kahan)\b/.test(part);
+    const price = count || /^(?:tell me about )?(?:the )?rooms?$/.test(part) || /\b(rent|price|fees?|kiraya|adde|rates?|sharing)\b/.test(part)
+      && !/\b(maintenance|deposit fee|ac|room service|included|due)\b/.test(part);
+    const location = topic === "location" || !exact && /\b(where|location|address|directions|phone|contact|map|number|ekkada|kaha|kahan)\b/.test(part);
     const opened = topic === "opened" || /\b(opening date|opened|established|since when)\b/.test(part);
-    const amenities = topic === "amenities" || /\b(amenities|facilities)\b/.test(part);
+    const amenities = topic === "amenities";
     if (price || location || opened || amenities || hostelTopics.has(topic ?? "")) {
       if (!target) return choose;
       if (price || topic === "rent" || topic === "sharing") {
@@ -199,8 +227,8 @@ export function answerQuestion(input: string, context?: Audience): Reply {
       if (opened) add(openedFor(target));
       if (amenities) add(amenitiesFor(target));
     }
-    if (part === normalize(chat.rules)) {
-      add(Object.values(terms).join("\n"));
+    if (/\brules?\b/.test(part)) {
+      add(Object.values(terms).map(term => "- " + term).join("\n"));
       continue;
     }
     const topics = exact ? [] : queryTopics.filter(([, pattern]) => pattern.test(part)).map(([id]) => id);
@@ -209,25 +237,33 @@ export function answerQuestion(input: string, context?: Audience): Reply {
     } else if (faq && !hostelTopics.has(faq.id) && !(location && topic === "location")) {
       add(faq.answer);
     }
-    if (!faq && !price && !location && !topics.length) handoff = true;
   }
-  if (!answers.size) handoff = true;
+  const unknown = !answers.size && !handoff;
+  if (unknown) handoff = true;
   if (handoff) answers.add(chat.unsure);
-  return { ...base, text: [...answers].join("\n\n"), room: audience ? room : undefined, property, handoff, question: input,
+  return { ...base, text: [...answers].join("\n\n"), room: audience ? room : undefined, property, handoff, unknown, question: input,
     chips: handoff ? pick : [chat.find, chat.rent, chat.food, chat.location].filter(c => normalize(c) !== text) };
 }
 
+export function nextReply(input: string, previous?: Reply): Reply {
+  const chosen = detectPg(input);
+  const audience = chosen ?? previous?.audience;
+  const text = normalize(input);
+  if (text === normalize(chat.switch)) {
+    return { text: chat.choose, chips: pick, pending: previous?.question ?? chat.find };
+  }
+  if (chosen && hostelOnly.test(text)) {
+    const resume = previous?.pending ?? (previous?.audience && chosen !== previous.audience ? previous.question : undefined);
+    if (resume) return answerQuestion(resume, chosen);
+  }
+  const reply = answerQuestion(input, audience);
+  if (reply.unknown && !audience) return { text: chat.choose, chips: pick, pending: input };
+  return { ...reply, audience, question: reply.question && chosen
+    ? input.split(/\s+/).filter(word => !detectPg(word)).join(" ").trim()
+    : reply.question };
+}
+
 export function conversation(questions: readonly string[]): Reply[] {
-  let audience: Audience | undefined;
-  let pending: string | undefined;
-  return questions.map(input => {
-    const chosen = detectPg(input);
-    audience = chosen ?? audience;
-    const resume = chosen && hostelOnly.test(normalize(input)) ? pending : undefined;
-    const reply: Reply = chosen && resume && normalize(resume) === normalize(chat.find)
-      ? { text: chat.share, audience, chips: hostels[chosen].roomTypes.map(r => r.sharing), pending: undefined }
-      : answerQuestion(resume || input, audience);
-    pending = reply.pending;
-    return reply;
-  });
+  let previous: Reply | undefined;
+  return questions.map(input => previous = nextReply(input, previous));
 }

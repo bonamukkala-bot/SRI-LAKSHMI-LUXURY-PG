@@ -1,18 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import type { ModelAnswer } from "@/lib/chatStream";
-import { chatFont } from "./font";
 import { chat } from "@/data/chatbot";
 import { trackEvent } from "@/lib/analytics";
 import dynamic from "next/dynamic";
 
 const ChatLayer = dynamic(() => import("./ChatPanel").then(module => module.ChatLayer), { ssr: false });
 
-const key = "sri-lakshmi-chat";
-
-function readHistory(): string[] {
+function readHistory(key: string): string[] {
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? "[]");
     if (Array.isArray(saved) && saved.every(q => typeof q === "string")) return saved;
@@ -21,6 +19,11 @@ function readHistory(): string[] {
 }
 
 export function Chatbot() {
+  const path = usePathname();
+  return <PageChat key={path} storageKey={"sri-lakshmi-chat-v2:" + path} />;
+}
+
+function PageChat({ storageKey }: { storageKey: string }) {
   const [open, setOpen] = useState(false);
   const [questions, setQuestions] = useState<string[] | null>(null);
   const [answers, setAnswers] = useState<Record<number, ModelAnswer>>({});
@@ -29,17 +32,17 @@ export function Chatbot() {
   function save(next: string[]) {
     setQuestions(next);
     try {
-      if (next.length) sessionStorage.setItem(key, JSON.stringify(next));
-      else sessionStorage.removeItem(key);
+      if (next.length) sessionStorage.setItem(storageKey, JSON.stringify(next));
+      else sessionStorage.removeItem(storageKey);
     } catch { /* Retain the in-memory history. */ }
   }
 
   return (
     <>
       <button type="button" ref={launcher} aria-label={chat.launch} aria-haspopup="dialog" aria-expanded={open}
-        className={chatFont.className + " fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full border-2 border-cream bg-brand p-4 font-semibold text-white shadow-lg hover:brightness-110 md:right-6 md:bottom-6 md:px-5"}
+        className={"fixed font-body right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full border-2 border-cream bg-brand p-4 font-semibold text-white shadow-lg hover:brightness-110 md:right-6 md:bottom-6 md:px-5"}
         onClick={() => {
-          if (questions === null) setQuestions(readHistory());
+          if (questions === null) setQuestions(readHistory(storageKey));
           setOpen(true);
           trackEvent("chatbot_open");
         }}>

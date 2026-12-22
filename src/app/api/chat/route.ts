@@ -1,3 +1,4 @@
+import { chat } from "@/data/chatbot";
 import { requestGemini, readGemini } from "./gemini";
 import { chatLimits } from "@/lib/chatLimits";
 
@@ -34,12 +35,13 @@ async function readInput(req: Request) {
   const { questions, previous, hostel } = JSON.parse(body + decoder.decode());
   if (!Array.isArray(questions) || !questions.length || questions.length > chatLimits.turns ||
     questions.some(q => typeof q !== "string" || !q.trim() || q.length > chatLimits.length)) return;
-  return JSON.stringify({
+  const input = JSON.stringify({
     chosenHostel: hostel === "men" || hostel === "women" ? hostel : undefined,
     priorQuestions: questions.slice(0, -1),
     previousReply: typeof previous === "string" ? previous.slice(0, 600) : undefined,
     currentQuestion: questions.at(-1),
   }).replace(/[\w.+-]+@[\w.-]+\.[a-z]+/gi, "[email]").replace(/(?:\+?91[ -]?)?[6-9](?:[ -]?\d){9}\b/g, "[phone]");
+  return { input, hostel };
 }
 
 export async function POST(req: Request) {
@@ -47,25 +49,36 @@ export async function POST(req: Request) {
   if (req.headers.get("sec-fetch-site") === "cross-site") return fail(403);
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json") return fail(415);
   if (!allowed(req)) return fail(429);
-  const input = await readInput(req).catch(() => undefined);
-  if (!input) return fail(400);
+  const parsed = await readInput(req).catch(() => undefined);
+  if (!parsed) return fail(400);
+  const { input, hostel } = parsed;
+  if (hostel !== "men" && hostel !== "women") {
+    const choice = JSON.stringify({ text: "[CHOOSE] " + chat.choose });
+    return new Response(choice + '\n{"done":true}\n', { headers: { "Content-Type": "application/x-ndjson" } });
+  }
   const abort = new AbortController();
-  const signal = AbortSignal.any([req.signal, abort.signal, AbortSignal.timeout(25000)]);
-  const response = await requestGemini(input, signal).catch(() => null);
-  if (!response?.ok || !response.body) return fail(response?.status === 429 ? 429 : 503);
+  const signal = AbortSignal.any([req.signal, abort.signal, AbortSignal.timeout(15000)]);
+  const deadline = setTimeout(() => abort.abort(), 6000);
+  const response = await requestGemini(input, hostel, signal).catch(() => null);
+  if (!response?.ok || !response.body) {
+    clearTimeout(deadline);
+    return fail(response?.status === 429 ? 429 : 503);
+  }
   const source = readGemini(response.body);
   const stream = new ReadableStream({
     async pull(controller) {
       try {
         const { done, value } = await source.next();
+        if (done || value.trim()) clearTimeout(deadline);
         // A final record distinguishes completion from an interrupted connection.
         controller.enqueue(new TextEncoder().encode(JSON.stringify(done ? { done } : { text: value }) + "\n"));
         if (done) controller.close();
       } catch {
+        clearTimeout(deadline);
         controller.close();
       }
     },
-    cancel() { abort.abort(); },
+    cancel() { clearTimeout(deadline); abort.abort(); },
   });
   return new Response(stream, { headers: {
     "Content-Type": "application/x-ndjson; charset=utf-8",

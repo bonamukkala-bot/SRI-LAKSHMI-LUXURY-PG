@@ -1,8 +1,6 @@
-import { site } from "./site";
+import { amenities } from "./shared";
 
 export const chat = {
-  privacy: "Don't share personal details.",
-  service: "AI replies via Google Gemini.",
   budget: "Suggest a room for my budget",
   askBudget: "What monthly rent are you comfortable with?",
   cheapest: "That budget is below the lowest listed monthly rent.",
@@ -30,14 +28,17 @@ export const chat = {
   unavailable: "That sharing option is not listed.",
   booking: (name: string, sharing: string) => `Hi, I'd like to book ${sharing} at ${name}. Please confirm availability and the advance amount.`,
   food: "Food",
-  choose: "Which hostel would you like to know about?",
+  choose: "Which hostel are you asking about?",
   directions: "Directions",
   whatsapp: "Ask on WhatsApp",
   rent: "Rent and deposit",
   rules: "Rules",
   location: "Location",
-  men: site.properties[0].shortName,
-  women: site.properties[1].shortName,
+  men: "Men's Hostel",
+  women: "Women's Hostel",
+  switch: "Switch",
+  photos: "View photos",
+  commonAmenities: amenities.map(item => item.name).join(", ") + ".",
 };
 
 export const initialChips = [chat.find, chat.budget, chat.rent, chat.food, chat.amenities, chat.rules, chat.location];
