@@ -95,8 +95,8 @@ export const photos = {
     "full": {
       "src": "/images/mens-pg/mens-exterior-building-2-full.webp",
       "width": 1086,
-      "height": 1448,
-      "blurDataURL": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBACdASoQABUAPsFOoEqnpCMhsAgA8BgJYwC7ABjPP8Z0ZFRLEmW9AAD+6Yg13lv83hzfWmLrrAc4NbjRC3EwbFmmj1U/ldQ2/tVQ5PG/JvyEkeJ9Ys3SCpIKMU8tmJ6ikOOiySXysMdlT57Vj3b6JwUwxMt6NXPPtye3/2j8F5W/Ufc1dEpcVhHB99/t8P7bQYXBEqn8xkQRUHQCT+AA"
+      "height": 1020,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAwABABsJQBYdh7FqJ+QAP7j39iEUo9xdf7YwVoP9vDLl8NFjjbIW4J/ymkGrGewip+4kwe3rL4UFcMyw1pF4zfBPczT2mbB3+AA"
     },
     "card": {
       "src": "/images/mens-pg/mens-exterior-building-2-card.webp",

@@ -4,6 +4,7 @@ import { Logo } from "@/components/Logo";
 import { home } from "@/data/home";
 import { translator, localPath, type LocaleProps } from "@/data/language";
 import { navigation, site } from "@/data/site";
+import { creditsPage } from "@/data/food";
 import { privacy } from "@/data/privacy";
 import {
   directionsLink,
@@ -79,10 +80,11 @@ export function Footer({ lang }: LocaleProps) {
             >
               <h2>{t("Quick links")}</h2>
               <div>
-                {[...navigation, privacy].map(({ name, href }) => (
+                {[...navigation, privacy, creditsPage].map(({ name, href }) => (
                   <Link
                     prefetch={false}
                     key={href}
+                    className={href === creditsPage.href ? "text-sm" : undefined}
                     href={localPath(href, lang)}
                   >
                     <span>{t(name)}</span>

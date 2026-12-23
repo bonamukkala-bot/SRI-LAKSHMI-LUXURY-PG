@@ -17,7 +17,7 @@ const property = site.properties[1];
 
 const roomTypes: HostelPg["roomTypes"] = [
   room("4 sharing", 7000),
-  { ...room("3 sharing", 8000), image: threeCots },
+  room("3 sharing", 8000),
   room("2 sharing", 10000),
   room("1 sharing", 17000),
 ];
@@ -70,6 +70,19 @@ export const womensPg: HostelPg = {
   landmarks,
   rentsConfirmed: true,
   roomTypes,
+  roomPhotos: {
+    "3 sharing": {
+      photo: threeCots.src,
+      confirmed: true,
+      note: "Three separate single cots visible.",
+    },
+    // TODO: confirm with client that this room is the 2-sharing type
+    "2 sharing": {
+      photo: photos["room-double-bed"].full.src,
+      confirmed: false,
+      note: "One double bed. Sharing capacity is unverified.",
+    },
+  },
   amenities,
   food: foodItems,
   gallery: [
@@ -82,7 +95,7 @@ export const womensPg: HostelPg = {
     photo("bathroom-basin", "Bathrooms", "Bathroom wash basin with mirror"),
     photo("utility-generator", "Facilities", "Ground-floor utility area with backup generator"),
     photo("bathroom-toilet", "Bathrooms", "Toilet and tap area"),
-    photo("room-wardrobes", "Rooms", "Room with three wardrobes and cots"),
+    { ...photo("room-wardrobes", "Rooms", "Room with three wardrobes and cots"), hold: true }, // HOLD for room cards and their lightbox
   ],
   // TODO: client to confirm — genuine resident testimonials approved for publication.
   testimonials: [],

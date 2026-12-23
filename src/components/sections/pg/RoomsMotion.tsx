@@ -37,6 +37,7 @@ export function RoomsMotion({ children }: { children: ReactNode }) {
     }
 
     function animatePrice(card: HTMLElement) {
+      card.dataset.entered = "true";
       if (counted.has(card) || reduced.matches) return;
       counted.add(card);
       const wrap = card.querySelector<HTMLElement>("[data-price-wrap]");

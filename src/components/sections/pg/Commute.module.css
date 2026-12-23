@@ -1,0 +1,91 @@
+.explorer {
+  --line: color-mix(in srgb, var(--accent) 20%, white);
+  --shadow: 0 6px 20px color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+}
+.explorer h3 span { display: block }
+.canvas {
+  position: relative;
+  height: clamp(382px, 39vw, 414px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle, var(--line) .8px, transparent 1px) center / 18px 18px,
+    repeating-radial-gradient(circle, transparent 0 59px, var(--line) 60px, transparent 61px 85px),
+    linear-gradient(125deg, var(--accent-soft), white 55%, var(--accent-soft));
+  overflow: hidden;
+}
+.lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+.lines g { opacity: .67 }
+.lines g[data-active=true] { opacity: 1 }
+.lines g[data-active=true] > path:first-of-type { stroke-width: 4 }
+.dot { display: none }
+.pin, .node {
+  position: absolute;
+  translate: -50% -50%;
+}
+.pin {
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 6vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50% 50% 10% 50%;
+  rotate: 45deg;
+  background: var(--accent);
+  color: white;
+  border: 3px solid white;
+  box-shadow: 0 0 0 7px var(--accent-soft), 0 0 30px var(--accent);
+}
+.pin b { rotate: -45deg; font: bold clamp(17px, 2vw, 24px) Georgia, serif }
+.node, .card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  font-size: clamp(12px, 1.5vw, 14px);
+  line-height: 1.55;
+}
+.node {
+  width: min(43%, 210px);
+  padding: 10px 3px;
+  text-align: center;
+}
+.node strong, .card strong { font-size: clamp(13px, 1.75vw, 17px) }
+.node span, .card b { display: flex; align-items: center; gap: 4px }
+.node span { justify-content: center; flex-wrap: wrap; margin-top: 3px }
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(12px, 2vw, 22px);
+}
+.card > svg { margin-bottom: 5px }
+.card b { margin-top: auto; padding-top: 10px }
+.explorer a[data-active=true] { border-color: var(--accent); background: var(--accent-soft) }
+.explorer a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+@media (hover:hover) and (pointer:fine) {
+  .explorer a[data-active=true] { box-shadow: 0 7px 24px var(--line) }
+}
+@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes slide { from { transform: translateY(110%) } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+@media (prefers-reduced-motion: no-preference) {
+  .explorer h3[data-seen] span { animation: slide .55s backwards }
+  .explorer li[data-seen] { animation: rise .5s var(--delay) backwards }
+  .canvas[data-seen] .draw { animation: draw 1s ease-out backwards }
+  .canvas[data-seen] .dot { display: block; animation: draw 5s 1s linear infinite backwards }
+  .canvas:not([data-running]) .dot { animation-play-state: paused }
+  .card, .card b svg { transition: transform .25s }
+  .card[data-active=true] { transform: translateY(-3px) }
+  .card[data-active=true] b svg { transform: translate(3px,-3px) }
+}

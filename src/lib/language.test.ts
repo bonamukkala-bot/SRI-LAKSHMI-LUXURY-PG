@@ -6,6 +6,7 @@ import { home, pgs, choices, site, navigation, pages, allLabel, siteFaqs, chatbo
   headline, mapTitle, startingPrice, roomSummary, openedFor, rentFor, amenitiesFor } from "@/data";
 import { groups } from "@/data/amenities";
 import { terms, charges } from "@/data/shared";
+import { creditsPage } from "@/data/food";
 import { privacy } from "@/data/privacy";
 import { seo } from "@/data/seo";
 import { chat } from "@/data/chatbot";
@@ -20,7 +21,7 @@ const unchanged = new Set<string>([
   "WhatsApp", "DLF Cyber City.", "CC BY-SA 4.0", "404", site.shortName,
   ...site.properties.flatMap(p => [p.name, p.displayName, p.shortName, p.address]),
   ...pgs.flatMap(pg => [pg.fullAddress, pg.area + ", " + pg.city]),
-  ...foodItems.map(d => d.name), ...foodCopy.credits.photos.flatMap(p => [p.title, p.author]),
+  ...foodItems.filter(d => !["vegetable-curry", "vegetable-pachadi", "pappu", "egg-rice", "egg-curry", "dum-biryani"].includes(d.id)).map(d => d.name),
 ]);
 
 it("covers every English display value or explicitly preserves it", () => {
@@ -37,7 +38,7 @@ it("covers every English display value or explicitly preserves it", () => {
   }
   check([home, site.homeLabel, site.logoSubtitle, site.tagline, site.residents, site.addressPending, site.whyChooseUs,
     site.properties.map(p => p.chip), navigation, privacy, pages, allLabel, seo, labels, sections, heroChips,
-    newOpening, serviceSuffix, mealLabels, foodCopy, foodAnswer, terms, charges, groups, chat, enquiryCopy,
+    newOpening, serviceSuffix, mealLabels, foodCopy, foodItems.map(d => [d.name, d.note]), creditsPage, foodAnswer, terms, charges, groups, chat, enquiryCopy,
     "Language", "Skip to content", "Open menu", "Close menu", "Site menu", "Primary", "Our locations",
     "Quick links", "Quick actions", "All rights reserved.", "About this hostel",
     [...siteFaqs, ...chatbotKnowledge].map(f => [f.question, f.answer, "fallbackAnswer" in f ? f.fallbackAnswer : ""]),
@@ -56,7 +57,7 @@ it("covers every English display value or explicitly preserves it", () => {
 
 it("pairs static pages, language links, sitemap and hreflang in both directions", () => {
   const urls = sitemap().map(item => item.url);
-  for (const { href } of [...navigation, privacy]) {
+  for (const { href } of [...navigation, privacy, creditsPage]) {
     const te = localPath(href, "te");
     expect(localPath(te, "en")).toBe(href);
     expect(languageOf(te)).toBe("te");

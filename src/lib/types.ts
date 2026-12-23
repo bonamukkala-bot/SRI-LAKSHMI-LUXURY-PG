@@ -2,7 +2,6 @@ import type { FoodItem } from "@/data/food";
 import type { icons } from "lucide-react";
 
 export interface RoomType {
-  image?: GalleryImage;
   sharing: "1 sharing" | "2 sharing" | "3 sharing" | "4 sharing";
   monthlyRent: number;
   securityDeposit: number;
@@ -51,6 +50,7 @@ interface PhotoAsset {
 }
 
 export interface GalleryImage {
+  hold?: boolean;
   category: "Building" | "Common areas" | "Rooms" | "Bathrooms" | "Facilities";
   published: boolean;
   card?: PhotoAsset;
@@ -76,7 +76,14 @@ export interface Commute {
   mapsUrl: string;
 }
 
+export type RoomPhotos = Partial<Record<RoomType["sharing"], {
+  photo: GalleryImage["src"];
+  confirmed: boolean;
+  note: string;
+}>>;
+
 export interface Pg {
+  roomPhotos: RoomPhotos;
   commute?: Commute[];
   slug: "mens-pg" | "womens-pg";
   name: string;

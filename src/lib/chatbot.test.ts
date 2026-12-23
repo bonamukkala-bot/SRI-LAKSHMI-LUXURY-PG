@@ -3,36 +3,55 @@ import { answerQuestion, conversation, detectPg, matchFaq } from "./chatbot";
 import { chat } from "@/data/chatbot";
 import { siteFaqs, chatbotKnowledge } from "@/data/faqs";
 
+import { mensPg } from "@/data/mens-pg";
 import { womensPg } from "@/data/womens-pg";
 import { foodAnswer, foodItems } from "@/data/food";
 
-it.each(["DLF distance", "how far is HITEC City?", "is it near Mindspace?", "distance to Financial District"].map((q, i) => [q, womensPg.commute![i]] as const))(
-  "answers %s locally after hostel selection", (question, route) => {
+it.each(["DLF distance", "how far is HITEC City?", "is it near Mindspace?", "distance to Financial District"].map((q, i) => [q, womensPg.commute![i], mensPg.commute![i]] as const))(
+  "answers %s locally after hostel selection", (question, route, mensRoute) => {
     const [choose, women, men] = conversation([question, chat.women, chat.men]);
     expect(choose.pending).toBe(question);
     expect(women.route).toEqual(route);
     expect(women.text).toContain(route.distance.slice(1));
     expect(women.text).toContain(route.time.slice(1));
-    expect(men).toMatchObject({ handoff: true, text: "Please ask the owner on WhatsApp for exact distances" });
-    expect(men.route).toBeUndefined();
+    expect(men.route).toEqual(mensRoute);
+    expect(men.text).toContain("approximate");
+    expect(men.route?.mapsUrl).toContain("origin=17.447819,78.3599678&");
   },
 );
 
+it("answers chicken frequency without naming weekdays", () => {
+  expect(answerQuestion("How often is chicken served?").text).toBe("Chicken is served twice a week.");
+});
+
+it("shares the menu with the FAQ and limits frequency to chicken", () => {
+  expect(siteFaqs.find(f => f.id === "meals-included")?.answer).toBe(foodAnswer);
+  expect(answerQuestion("What meals are included?").text).toBe(foodAnswer);
+  expect(foodItems.filter(item => item.note?.includes("twice")).map(item => item.id)).toEqual(["chicken-curry"]);
+  expect(foodItems.filter(item => item.diet === "non-veg").map(item => item.id))
+    .toEqual(["egg-rice", "egg-curry", "chicken-curry", "dum-biryani"]);
+});
+
 it("keeps one menu entry per dish across meals", () => {
-  expect(foodItems).toHaveLength(15);
+  expect(foodItems).toHaveLength(18);
   for (const key of ["id", "name"] as const) {
     expect(new Set(foodItems.map(item => item[key])).size).toBe(foodItems.length);
   }
   const meals = (name: string) => foodItems.find(item => item.name === name)?.meals;
   expect(meals("Chapati")).toEqual(["breakfast", "dinner"]);
   expect(meals("Rasam")).toEqual(["lunch", "dinner"]);
+  expect(meals("Chicken Curry")).toEqual(["dinner", "special"]);
   expect(meals("Roti")).toEqual(["dinner"]);
 });
 
 it.each(["food", "menu", "khana", "bhojanam", "breakfast", "lunch", "dinner"])(
   "groups dishes by meal for %s", question => {
     expect(answerQuestion(question).text).toContain(foodAnswer);
-    expect(foodAnswer).toMatch(/Breakfast: Dosa.*Chapati.*\nLunch: Fry Curry.*Rasam.*\nDinner: Chapati.*Rasam.*Roti.*\nSpecial: Chicken Curry./);
+    expect(foodAnswer).toContain("Chicken is served twice a week.");
+    expect(foodAnswer).toContain("Lunch: Vegetable Curry, Vegetable Pachadi, Pappu (Dal), Rasam, Steamed Rice.");
+    expect(foodAnswer).toContain("Dinner: Chapati, Roti, Rasam, Sambar Rice, Egg Rice, Egg Curry, Chicken Curry.");
+    expect(foodAnswer).toContain("Special: Chicken Curry, Dum Biryani.");
+    expect(foodAnswer).toContain("The vegetable curry changes through the week.");
   },
 );
 

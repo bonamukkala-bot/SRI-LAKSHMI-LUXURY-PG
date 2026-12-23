@@ -1,7 +1,12 @@
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
-import { locationLabel, startingPrice, trustBadge } from "./pg";
+import { homeBuildingAlt, locationLabel, startingPrice, trustBadge } from "./pg";
 import { site } from "./site";
+
+const homeCardBlurs = {
+  mens: "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAwABABsJYgCdADRCj1NEAAA/t2w/awOrRYFqFJIoosI8tNpR+x/qslZ4z8iTgXKmonkEUdIAA==",
+  womens: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAQCdASoQAAwABABsJYwCdADDRnYWAAD+6jCpO4VErOn1k64txMTB8VVPK0fihRFNL8yyWjcadM+qxHbFj4fOwngwZx/bH8DvkwK/F7HdC7SPrKpdX0jTiQl+QAAA",
+} as const;
 
 export const home = {
   whyHeading: "Why choose us?",
@@ -34,7 +39,16 @@ export const choices = [mensPg, womensPg].map((pg) => {
   const property = site.properties.find(({ theme }) => theme === pg.theme)!;
   return {
     ...property,
-    image: pg.gallery.find(photo => photo.published && photo.card),
+    image: {
+      published: true,
+      alt: homeBuildingAlt[pg.theme],
+      card: {
+        src: `/images/${pg.slug}/hero-card.webp` as const,
+        width: 1152,
+        height: 864,
+        blurDataURL: homeCardBlurs[pg.theme],
+      },
+    },
     name: pg.name,
     explore: `Explore ${property.shortName}`,
     price: startingPrice(pg),

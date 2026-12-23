@@ -70,6 +70,18 @@
   border: 1px solid var(--accent-soft);
   box-shadow: var(--shade);
 }
+.pg-map :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.pg-map .pg-go svg { flex-shrink: 0 }
+.pg-map .pg-go:not(:first-child) {
+  color: var(--accent);
+  background: white;
+}
+.pg-map .pg-go:not(:first-child):before {
+  background: linear-gradient(110deg, transparent 32%, var(--accent-soft), transparent 65%);
+}
 .pg-map .pg-ticket a {
   text-align: center;
   justify-self: stretch;
@@ -292,9 +304,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .atlas[data-seen] {
-    animation:
-      pg-unfold 0.75s ease backwards,
-      pg-float 5s ease-in-out infinite alternate;
+    animation: pg-unfold .75s ease backwards;
   }
   .atlas iframe,
   .streets {
@@ -308,9 +318,6 @@
   }
   .pg-map .pg-ticket[data-seen] {
     animation: pg-rise 0.55s 0.6s both;
-  }
-  .pg-map .atlas:not([data-running]) {
-    animation-play-state: running, paused;
   }
   .pg-map [data-motion]:not([data-running]) svg,
   .pg-map [data-motion]:not([data-running]) .beacon:before,

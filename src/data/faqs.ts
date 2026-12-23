@@ -11,8 +11,8 @@ export const siteFaqs: SiteFaq[] = [
   // TODO confirm whether meals are included in the monthly rent and the meal timings.
   {
     id: "meals-included", category: "Food", appliesTo: "both",
-    question: "What meals are served?",
-    answer: "Tasty food is served for breakfast, lunch and dinner.",
+    question: "What meals are included?",
+    answer: foodAnswer,
     needsConfirmation: false,
     fallbackAnswer: "",
     keywords: ["meals included", "meals", "khana shamil", "bhojanam untunda"],
@@ -265,12 +265,5 @@ export const chatbotKnowledge: ChatbotFaq[] = [
     question: "Which landmark is nearby?",
     answer: `${landmarks[0].name} is the main nearby landmark.`,
     keywords: ["dlf", "landmark", "nearby"],
-  },
-  // TODO: client to confirm — How far is DLF Cyber City?
-  {
-    id: "distance", category: "Location", appliesTo: "both", chatbotOnly: true, confirmed: false,
-    question: "How far is DLF Cyber City?",
-    answer: pending,
-    keywords: ["distance", "how far", "kilometres", "km"],
   },
 ];

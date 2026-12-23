@@ -18,7 +18,7 @@ export function LocationSection({ lang, pg }: LocaleProps & { pg: Pg }) {
   const t = translator(lang);
   return (
     <PgSection lang={lang} id="location">
-      {pg.slug === "womens-pg" && !!pg.commute?.length && <CommuteStrip lang={lang} routes={pg.commute} />}
+      {!!pg.commute?.length && <CommuteStrip lang={lang} routes={pg.commute} />}
       <PgMap name={pg.name} address={pg.fullAddress} destination={mapDestination(pg)} directions={pg.googleMapsUrl} title={t(mapTitle(pg))} label={t(home.directions)} />
       {pg.landmarks.some(place => place.approximateDistanceKm != null) && <><h3 className="mb-3 mt-8 text-2xl">{t(home.nearby)}</h3>
       <ul className="divide-y divide-border">

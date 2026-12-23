@@ -33,6 +33,29 @@ export const mensPg: HostelPg = {
   displayName: property.displayName,
   openingDate: property.openingDate,
   slug: "mens-pg",
+  // Approximate, verify in Google Maps
+  commute: [
+    {
+      name: "DLF Cyber City", aliases: ["dlf"],
+      distance: "~0.7 km", mode: "walk", time: "~10 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.447819,78.3599678&destination=DLF+Cyber+City,+Gachibowli,+Hyderabad&travelmode=walking",
+    },
+    {
+      name: "HITEC City", aliases: ["hitec city", "hi tech city", "hitech city"],
+      distance: "~3.5 km", mode: "drive", time: "~15 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.447819,78.3599678&destination=HITEC+City,+Hyderabad&travelmode=driving",
+    },
+    {
+      name: "Mindspace Madhapur", aliases: ["mindspace", "mind space"],
+      distance: "~5 km", mode: "drive", time: "~20 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.447819,78.3599678&destination=Raheja+Mindspace,+HITEC+City,+Madhapur,+Hyderabad&travelmode=driving",
+    },
+    {
+      name: "Financial District", aliases: ["financial district"],
+      distance: "~5 km", mode: "drive", time: "~20 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.447819,78.3599678&destination=Financial+District,+Nanakramguda,+Hyderabad&travelmode=driving",
+    },
+  ],
   theme: property.theme,
   tagline: "Since 2021",
   shortDescription: `${property.name} near DLF Cyber City, Gachibowli, Hyderabad with ${sharing} sharing.`,
@@ -51,6 +74,14 @@ export const mensPg: HostelPg = {
   landmarks,
   rentsConfirmed: true,
   roomTypes,
+  // TODO: confirm with client that these are photos of the real men's hostel rooms
+  roomPhotos: {
+    "2 sharing": {
+      photo: photos["mens-room-two-cots"].full.src,
+      confirmed: false,
+      note: "Two individual cot frames. Awaiting hostel confirmation.",
+    },
+  },
   amenities,
   food: foodItems,
   gallery: [

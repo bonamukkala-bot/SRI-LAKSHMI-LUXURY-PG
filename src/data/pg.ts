@@ -1,12 +1,20 @@
 import { cctv, cooling } from "./amenities";
-import type { Pg, RoomType } from "@/lib/types";
+import type { Commute, Pg, RoomType } from "@/lib/types";
 
 export const commuteCopy = {
   heading: "Getting to IT hubs",
   route: "View route",
   note: "Distances and times are approximate and vary with traffic. Tap a card for live directions.",
-  owner: "Please ask the owner on WhatsApp for exact distances",
+  caption: "Illustration, not to scale. Tap a hub for live directions.",
+  current: "Directions from my location",
+  share: "Share on WhatsApp",
+  map: "Map",
+  satellite: "Satellite",
+  badge: "SL",
 };
+
+export const commuteAnswer = (route: Commute) =>
+  `${route.name} · ${route.distance} · ${route.time} ${route.mode}. Distances and times are approximate and vary with traffic.`;
 
 export const sections = {
   rooms: "Rooms",
@@ -17,6 +25,8 @@ export const sections = {
   faqs: "FAQs",
   enquiry: "Book a visit",
 };
+
+export const roomPhotoLabel = (sharing: RoomType["sharing"]) => `View photo of the ${sharing} room`;
 
 export const labels = {
   previousPhoto: "Previous photo",
@@ -71,4 +81,9 @@ export const locationLabel = (pg: Pg) => [pg.area, pg.city].filter(Boolean).join
 export const buildingAlt = {
   mens: "Sri Lakshmi Men's Hostel building",
   womens: "Sri Lakshmi Women's Hostel building",
+};
+
+export const homeBuildingAlt = {
+  mens: "Front view of the men's hostel building",
+  womens: "Front view of the women's hostel building",
 };

@@ -22,7 +22,7 @@ export function PgChoiceCards({ lang }: LocaleProps) {
                   {image?.published && image.card ? (
                     <Image {...image.card} alt={t(image.alt)} placeholder="blur" loading="lazy"
                       sizes="(min-width: 1152px) 516px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)"
-                      className="h-full w-full object-cover object-[center_70%]" />
+                      className="h-full w-full object-cover object-center" />
                   ) : <div className="grid h-full place-items-center text-muted"><MapPin aria-hidden size={40} /></div>}
                 </div>
                 <div className="flex flex-1 flex-col items-start p-6 lg:p-8">

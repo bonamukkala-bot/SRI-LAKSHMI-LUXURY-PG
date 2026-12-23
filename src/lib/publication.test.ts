@@ -1,7 +1,9 @@
+import { readdirSync } from "node:fs";
+import { foodImageCredits } from "@/data/food-image-credits";
 import { directionsLink } from "./links";
 import { chat } from "@/data/chatbot";
 import { expect, it } from "vitest";
-import { choices, hasGallery, mensPg, womensPg, foodCopy, foodItems } from "@/data";
+import { choices, hasGallery, mensPg, womensPg, foodItems } from "@/data";
 import { lodging } from "./schema";
 
 it("applies the gallery threshold and keeps unpublished images out of cards and schema", () => {
@@ -9,16 +11,31 @@ it("applies the gallery threshold and keeps unpublished images out of cards and 
   expect(hidden).toHaveLength(2);
   expect(hasGallery(mensPg)).toBe(true);
   expect(choices[0].image?.published).toBe(true);
-  expect(choices[0].image?.src).toContain("mens-room-two-cots");
+  expect(choices[0].image?.card?.src).toBe("/images/mens-pg/hero-card.webp");
+  expect(choices[1].image?.card?.src).toBe("/images/womens-pg/hero-card.webp");
   expect(lodging(mensPg).image).toHaveLength(7);
   expect(lodging(womensPg).image).toHaveLength(10);
   expect(hasGallery({ ...womensPg, gallery: [...womensPg.gallery.slice(0, 5), ...hidden] })).toBe(false);
   expect(hasGallery({ ...womensPg, gallery: womensPg.gallery.slice(0, 6) })).toBe(true);
 });
 
-it("uses six illustrations and keeps Sambar Rice text-only", () => {
-  expect(foodItems.filter(item => foodCopy.featured.includes(item.id))).toHaveLength(6);
-  expect(foodCopy.featured).not.toContain("sambar-rice");
+it("keeps all menu images and credits only the remaining third-party photos", () => {
+  const files = readdirSync("public/images/food").filter(file => file.endsWith(".webp")).sort();
+  expect(foodItems.flatMap(item => item.images.map(photo => photo.src.split("/").pop())).sort()).toEqual(files);
+  expect(Object.keys(foodImageCredits).sort()).toEqual(["pappu"]);
+  for (const item of foodItems) {
+    expect(item.images.length).toBeGreaterThan(0);
+    for (const photo of item.images) expect(photo.alt.length).toBeGreaterThan(item.name.length);
+  }
+  expect(foodItems.find(item => item.id === "vegetable-curry")?.images.map(photo => photo.src))
+    .toEqual(["vegetable-curry", "vegetable-curry-brinjal", "vegetable-curry-okra"].map(id => `/images/food/${id}.webp`));
+  for (const photo of Object.values(foodImageCredits)) {
+    if (!photo) throw new Error("Missing credit");
+    expect(photo.title.trim()).toBeTruthy();
+    expect(photo.author.trim()).toBeTruthy();
+    expect(photo.source).toMatch(/^https:/);
+    expect(photo.license.url).toMatch(/^https:/);
+  }
 });
 
 it.each([
@@ -33,4 +50,20 @@ it.each([
   expect(names).toEqual(["Wi-Fi", "Power backup", "Room cleaning", "Water supply", "CCTV",
     "Bike parking", "Dhobi", "Washing machines", "Tasty food", "AC and non-AC rooms"]);
   expect(chat.commonAmenities).toBe(names.join(", ") + ".");
+});
+
+it("permits only the verified three-cot room on pricing cards", () => {
+  expect(mensPg.roomPhotos["2 sharing"]?.confirmed).toBe(false);
+  expect(womensPg.roomPhotos["2 sharing"]?.confirmed).toBe(false);
+  expect(womensPg.gallery.find(photo => photo.src.includes("room-wardrobes"))?.hold).toBe(true);
+  for (const pg of [mensPg, womensPg]) {
+    const confirmed = Object.entries(pg.roomPhotos).filter(([, entry]) => entry.confirmed);
+    expect(confirmed.map(([sharing]) => sharing)).toEqual(pg === womensPg ? ["3 sharing"] : []);
+    for (const [, entry] of confirmed) {
+      const asset = pg.gallery.find(photo => photo.src === entry.photo);
+      expect(asset?.published).toBe(true);
+      expect(asset?.hold).not.toBe(true);
+      expect(asset?.card?.src).toContain("room-three-cots-card.webp");
+    }
+  }
 });

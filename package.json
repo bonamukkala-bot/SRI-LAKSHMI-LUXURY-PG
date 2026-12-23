@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "photos": "node scripts/process-photos.mjs",
+    "food-photos": "node scripts/process-food-photos.mjs",
     "lint": "eslint .",
     "test": "vitest run"
   },

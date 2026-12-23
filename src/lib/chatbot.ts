@@ -1,6 +1,7 @@
+import { foodCopy } from "@/data/food";
 import { localAnswer, matchingQuestion, replyLanguage } from "@/data/chatLanguage";
 import { translator, type Language } from "@/data/language";
-import { commuteCopy, hasGallery } from "@/data/pg";
+import { commuteAnswer, hasGallery } from "@/data/pg";
 import { siteFaqs, chatbotKnowledge, rentFor, roomSummary, openedFor, amenitiesFor } from "@/data/faqs";
 import { mensPg } from "@/data/mens-pg";
 import { womensPg } from "@/data/womens-pg";
@@ -145,13 +146,12 @@ export function answerQuestion(input: string, context?: Audience): Reply {
     return { ...base, text: chat.unsure, chips: pick, handoff: true, question: input };
   }
   const choose = { ...base, text: chat.choose, chips: pick, pending: input };
-  const route = womensPg.commute?.find(({ aliases }) =>
+  const route = (pg ? pg.commute : Object.values(hostels).flatMap(item => item.commute ?? []))?.find(({ aliases }) =>
     aliases.some(alias => (" " + text + " ").includes(" " + alias + " ")));
   if (route && /\b(far|distance|near|nearby|close|reach|commute|route|directions|long|time|km|walk|drive|travel)\b/.test(text)) {
     if (!pg) return choose;
-    if (audience === "men") return { ...base, text: commuteCopy.owner, handoff: true, question: input, chips: pick };
     return { ...base, route, question: input, chips: pick,
-      text: `${route.name} · ${route.distance} · ${route.time} ${route.mode}. Distances and times are approximate and vary with traffic.` };
+      text: commuteAnswer(route) };
   }
   const general = (text: string) => ({ ...base, text, chips: initialChips });
   if (/^(hello+|hey+|hi+|namaste|namaskaram|good (morning|afternoon|evening))( there| sir| team)?$/.test(text)) return general(chat.hello);
@@ -159,6 +159,9 @@ export function answerQuestion(input: string, context?: Audience): Reply {
   if (/what (should|do) i (pack|bring)|packing list/.test(text)) return general(chat.packing);
   if (/\b(python|bitcoin|cricket|weather|politics)\b/.test(text)) return general(chat.redirect);
   if (text === normalize(chat.budget) || /^(my )?budget$/.test(text)) return general(chat.askBudget);
+  if (/\bchicken\b/.test(text) && /\b(how often|how many times|frequency|times a week)\b/.test(text)) {
+    return general(foodCopy.chicken);
+  }
   const budget = input.toLowerCase().replace(/,/g, "").match(/\b(\d{1,2}(?:\.\d+)?)\s*k\b|\b(\d{4,6})\b/);
   if (budget && !/\b(opened|since|date|deposit|maintenance|advance|refund)\b/.test(text)) {
     if (!pg) return choose;

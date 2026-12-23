@@ -1,9 +1,11 @@
+import { creditsPage } from "./food";
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
 import { metaAmenities } from "./amenities";
 import { headline, startingPrice } from "./pg";
 
 export const seo: Record<string, { title: string; description: string }> = {
+  [creditsPage.href]: { title: creditsPage.name, description: creditsPage.intro },
   "/privacy/": {
     title: "Privacy Policy",
     description: "Learn how Sri Lakshmi PGs handles website analytics, chatbot questions, and links to WhatsApp and maps.",

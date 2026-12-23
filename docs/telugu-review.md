@@ -6,6 +6,8 @@ English | తెలుగు
 --- | ---
 Sri Lakshmi Men's Hostel building | శ్రీ లక్ష్మి పురుషుల హాస్టల్ భవనం
 Sri Lakshmi Women's Hostel building | శ్రీ లక్ష్మి మహిళల హాస్టల్ భవనం
+Front view of the men's hostel building | పురుషుల హాస్టల్ భవనం ముందు దృశ్యం
+Front view of the women's hostel building | మహిళల హాస్టల్ భవనం ముందు దృశ్యం
 Copy address | చిరునామా కాపీ చేయండి
 Copied | కాపీ అయింది
 Open in Google Maps | Google Mapsలో తెరవండి
@@ -21,7 +23,11 @@ Pink and grey facade with white window frames | తెలుపు కిటి�
 Getting to IT hubs | ఐటీ కేంద్రాలకు ప్రయాణం
 View route | దారి చూడండి
 Distances and times are approximate and vary with traffic. Tap a card for live directions. | దూరాలు, సమయాలు అంచనాలు మాత్రమే. ట్రాఫిక్‌ను బట్టి మారవచ్చు. ప్రస్తుత మార్గం కోసం కార్డుపై నొక్కండి.
-Please ask the owner on WhatsApp for exact distances | ఖచ్చితమైన దూరాల కోసం WhatsAppలో యజమానిని అడగండి
+Illustration, not to scale. Tap a hub for live directions. | ఇది సూచన కోసం గీసిన చిత్రం. దూరాలు కొలత ప్రకారం లేవు. ప్రస్తుత దారి కోసం ఐటీ కేంద్రాన్ని నొక్కండి.
+Directions from my location | నేను ఉన్న చోటు నుంచి దారి
+Share on WhatsApp | WhatsAppలో పంచుకోండి
+Map | మ్యాప్
+Satellite | ఉపగ్రహ చిత్రం
 walk | నడక
 drive | కారులో
 ~0.7 km | ~0.7 కి.మీ.
@@ -147,10 +153,18 @@ Breakfast, lunch and dinner. | ఉదయం టిఫిన్, మధ్యా�
 Comfort | వసతులు
 Laundry | బట్టలు ఉతకడం
 Safety and parking | భద్రత, పార్కింగ్
-Meal plan | భోజన వివరాలు
 Photo credits | ఫొటోలు అందించినవారు
-Cropped, resized and converted to WebP. | ఫొటోలను కత్తిరించి, పరిమాణం మార్చి WebPకి మార్చాం.
-Photos are for illustration | ఫొటోలు ఉదాహరణ కోసం మాత్రమే
+Meals at Sri Lakshmi | శ్రీ లక్ష్మిలో భోజనం
+Home-style South and North Indian meals. | ఇంటి వంటలా దక్షిణ, ఉత్తర భారతీయ భోజనం.
+Photos are illustrative. | ఫొటోలు ఉదాహరణ కోసం మాత్రమే.
+Ask for today's menu | ఈ రోజు మెనూ అడగండి
+Could you share today's menu? | ఈ రోజు మెనూ పంపగలరా?
+Vegetarian | శాకాహారం
+Non-vegetarian | మాంసాహారం
+Served twice a week | వారానికి రెండుసార్లు వడ్డిస్తారు
+Chicken is served twice a week. | చికెన్ వారానికి రెండుసార్లు వడ్డిస్తారు.
+Sources and licences for the food photos on the Sri Lakshmi PGs menu. | శ్రీ లక్ష్మి పీజీల మెనూలోని వంటకాల ఫొటోల మూలాలు, లైసెన్సులు.
+Cropped, resized and converted to WebP | ఫొటోలను కత్తిరించి, పరిమాణం మార్చి WebPకి మార్చాం.
 Breakfast | ఉదయం టిఫిన్
 Lunch | మధ్యాహ్నం భోజనం
 Dinner | రాత్రి భోజనం
@@ -216,8 +230,16 @@ Rent | అద్దె
 Switch | మార్చండి
 Ask us on WhatsApp for room photos. | గది ఫొటోల కోసం WhatsAppలో అడగండి.
 View photos | ఫొటోలు చూడండి
-What meals are served? | ఏ పూటల్లో భోజనం ఉంటుంది?
-Tasty food is served for breakfast, lunch and dinner. | ఉదయం రుచికరమైన టిఫిన్, మధ్యాహ్నం, రాత్రి భోజనం అందిస్తాం.
+What meals are included? | ఏయే భోజనాలు అందిస్తారు?
+Vegetable Curry | కూరగాయల కూర
+Vegetable Pachadi | కూరగాయల పచ్చడి
+Pappu (Dal) | పప్పు
+Egg Rice | ఎగ్ రైస్
+Egg Curry | కోడిగుడ్డు కూర
+Dum Biryani | దమ్ బిర్యానీ
+A different vegetable curry through the week, such as brinjal or ladies finger. | వారంలో వంకాయ, బెండకాయ వంటి వేర్వేరు కూరగాయలతో కూర చేస్తారు.
+A different vegetable pachadi through the week. | వారంలో వేర్వేరు కూరగాయలతో పచ్చడి చేస్తారు.
+The vegetable curry changes through the week. | వారంలో కూరగాయల కూర మారుతూ ఉంటుంది.
 How is the Wi-Fi connectivity? | వైఫై సౌకర్యం ఉందా?
 Wi-Fi is available for residents at both hostels. | రెండు హాస్టళ్లలోనూ ఉండేవారికి వైఫై ఉంది.
 Is CCTV available? | సీసీటీవీ ఉందా?
@@ -261,7 +283,6 @@ When did the hostels open? | హాస్టళ్లు ఎప్పుడు �
 How do I book a visit? | హాస్టల్ చూడటానికి సమయం ఎలా కుదుర్చుకోవాలి?
 Which landmark is nearby? | దగ్గర్లో ఏ గుర్తు ఉంది?
 DLF Cyber City is the main nearby landmark. | దగ్గర్లో ప్రధాన గుర్తు DLF Cyber City.
-How far is DLF Cyber City? | DLF Cyber City ఎంత దూరం?
 Women’s hostel exterior | Women's Hostel బయటి దృశ్యం
 Women’s hostel entrance | Women's Hostel ప్రవేశద్వారం
 Room with three single cots, wardrobe space, and a window | 3 సింగిల్ మంచాలు, అల్మారాకు చోటు, కిటికీ ఉన్న గది
@@ -313,7 +334,11 @@ Residents need to inform us 15 days before vacating. | ఖాళీ చేయడ
 The security deposit is ₹3,000. | సెక్యూరిటీ డిపాజిట్ ₹3,000.
 The maintenance charge is ₹1,000. Ask us on WhatsApp. | మెయింటెనెన్స్ ₹1,000. వివరాలకు WhatsAppలో అడగండి.
 Yes. The security deposit is ₹3,000. A maintenance charge of ₹1,000 and an advance payment also apply. Message us on WhatsApp for the current advance amount. | సెక్యూరిటీ డిపాజిట్ ₹3,000. అలాగే ₹1,000 మెయింటెనెన్స్, అడ్వాన్స్ చెల్లించాలి. ప్రస్తుతం అడ్వాన్స్ ఎంతో WhatsAppలో అడగండి.
-Breakfast: Dosa with Chutney, Poori with Aloo Kurma, Uttapam with Chutney, Lemon Rice, Idli with Sambar and Chutney, Upma, Chapati.<br>Lunch: Fry Curry, Pappu (Dal) with Chutney, Rasam, Steamed Rice.<br>Dinner: Chapati, Rasam, Roti, Sambar Rice, Buttermilk.<br>Special: Chicken Curry. | ఉదయం టిఫిన్: Dosa with Chutney, Poori with Aloo Kurma, Uttapam with Chutney, Lemon Rice, Idli with Sambar and Chutney, Upma, Chapati.<br>మధ్యాహ్నం భోజనం: Fry Curry, Pappu (Dal) with Chutney, Rasam, Steamed Rice.<br>రాత్రి భోజనం: Chapati, Rasam, Roti, Sambar Rice, Buttermilk.<br>ప్రత్యేక వంటకం: Chicken Curry.
+Breakfast: Dosa with Chutney, Poori with Aloo Kurma, Uttapam with Chutney, Lemon Rice, Idli with Sambar and Chutney, Upma, Chapati.<br>Lunch: Vegetable Curry, Vegetable Pachadi, Pappu (Dal), Rasam, Steamed Rice.<br>Dinner: Chapati, Roti, Rasam, Sambar Rice, Egg Rice, Egg Curry, Chicken Curry.<br>Special: Chicken Curry, Dum Biryani.<br>Chicken is served twice a week.<br>The vegetable curry changes through the week. | ఉదయం టిఫిన్: Dosa with Chutney, Poori with Aloo Kurma, Uttapam with Chutney, Lemon Rice, Idli with Sambar and Chutney, Upma, Chapati.<br>మధ్యాహ్నం భోజనం: కూరగాయల కూర, కూరగాయల పచ్చడి, పప్పు, Rasam, Steamed Rice.<br>రాత్రి భోజనం: Chapati, Roti, Rasam, Sambar Rice, ఎగ్ రైస్, కోడిగుడ్డు కూర, Chicken Curry.<br>ప్రత్యేక వంటకం: Chicken Curry, దమ్ బిర్యానీ.<br>చికెన్ వారానికి రెండుసార్లు వడ్డిస్తారు.<br>వారంలో కూరగాయల కూర మారుతూ ఉంటుంది.
+DLF Cyber City · ~0.7 km · ~10 min walk. Distances and times are approximate and vary with traffic. | DLF Cyber City · ~0.7 కి.మీ. · నడక ~10 నిమి.. దూరాలు, సమయాలు అంచనాలు మాత్రమే. ట్రాఫిక్‌ను బట్టి మారవచ్చు.
+HITEC City · ~3.5 km · ~15 min drive. Distances and times are approximate and vary with traffic. | HITEC City · ~3.5 కి.మీ. · కారులో ~15 నిమి.. దూరాలు, సమయాలు అంచనాలు మాత్రమే. ట్రాఫిక్‌ను బట్టి మారవచ్చు.
+Mindspace Madhapur · ~5 km · ~20 min drive. Distances and times are approximate and vary with traffic. | Mindspace Madhapur · ~5 కి.మీ. · కారులో ~20 నిమి.. దూరాలు, సమయాలు అంచనాలు మాత్రమే. ట్రాఫిక్‌ను బట్టి మారవచ్చు.
+Financial District · ~5 km · ~20 min drive. Distances and times are approximate and vary with traffic. | Financial District · ~5 కి.మీ. · కారులో ~20 నిమి.. దూరాలు, సమయాలు అంచనాలు మాత్రమే. ట్రాఫిక్‌ను బట్టి మారవచ్చు.
 Men's Hostel near DLF Cyber City, Gachibowli | గచ్చిబౌలిలో DLF Cyber City దగ్గర Sri Lakshmi Men's Hostel
 Map of Sri Lakshmi Men's Hostel in Gachibowli, Hyderabad | Sri Lakshmi Men's Hostel మ్యాప్
 Get Directions to Sri Lakshmi Men's Hostel | Sri Lakshmi Men's Hostelకి దారి చూడండి
@@ -323,10 +348,13 @@ Men's Hostel near DLF Cyber City, Gachibowli, Hyderabad. Shared rooms with Wi-Fi
 Sri Lakshmi Men's Hostel near DLF Cyber City, Gachibowli, Hyderabad with 2, 3, 4 sharing. | హైదరాబాద్‌లో గచ్చిబౌలి DLF Cyber City దగ్గర Sri Lakshmi Men's Hostel. 2, 3, 4 షేరింగ్ గదులు.
 Sri Lakshmi Men's Hostel has housed students and working professionals near DLF Cyber City since May 2021. Choose 2, 3 or 4 sharing rooms, AC or non-AC, with tasty food, Wi-Fi, power backup, CCTV, water supply, bike parking, and laundry. | DLF Cyber City దగ్గర Sri Lakshmi Men's Hostel మే 2021 నుంచి విద్యార్థులకు, ఉద్యోగులకు వసతి కల్పిస్తోంది. 2, 3, 4 షేరింగ్‌లో ఏసీ లేదా నాన్‌ ఏసీ గది ఎంచుకోవచ్చు. రుచికరమైన భోజనం, వైఫై, పవర్ బ్యాకప్, సీసీటీవీ, నీటి సౌకర్యం, బైక్ పార్కింగ్, బట్టలు ఉతికే సౌకర్యం ఉన్నాయి.
 4 sharing | 4 షేరింగ్
+View photo of the 4 sharing room | 4 షేరింగ్ గది ఫొటో చూడండి
 Sri Lakshmi Men's Hostel<br>4 sharing ₹8,000 per month. | Sri Lakshmi Men's Hostel<br>4 షేరింగ్ గదికి నెలకు ₹8,000.
 3 sharing | 3 షేరింగ్
+View photo of the 3 sharing room | 3 షేరింగ్ గది ఫొటో చూడండి
 Sri Lakshmi Men's Hostel<br>3 sharing ₹10,000 per month. | Sri Lakshmi Men's Hostel<br>3 షేరింగ్ గదికి నెలకు ₹10,000.
 2 sharing | 2 షేరింగ్
+View photo of the 2 sharing room | 2 షేరింగ్ గది ఫొటో చూడండి
 Sri Lakshmi Men's Hostel<br>2 sharing ₹12,000 per month. | Sri Lakshmi Men's Hostel<br>2 షేరింగ్ గదికి నెలకు ₹12,000.
 Sri Lakshmi Men's Hostel opened in May 2021. | Sri Lakshmi Men's Hostel మే 2021లో ప్రారంభమైంది.
 Sri Lakshmi Men's Hostel: 4 sharing ₹8,000, 3 sharing ₹10,000, 2 sharing ₹12,000 per month. | Sri Lakshmi Men's Hostel నెల అద్దెలు: 4 షేరింగ్ ₹8,000, 3 షేరింగ్ ₹10,000, 2 షేరింగ్ ₹12,000.
@@ -344,6 +372,7 @@ Sri Lakshmi Women's Hostel<br>4 sharing ₹7,000 per month. | Sri Lakshmi Women'
 Sri Lakshmi Women's Hostel<br>3 sharing ₹8,000 per month. | Sri Lakshmi Women's Hostel<br>3 షేరింగ్ గదికి నెలకు ₹8,000.
 Sri Lakshmi Women's Hostel<br>2 sharing ₹10,000 per month. | Sri Lakshmi Women's Hostel<br>2 షేరింగ్ గదికి నెలకు ₹10,000.
 1 sharing | 1 షేరింగ్
+View photo of the 1 sharing room | 1 షేరింగ్ గది ఫొటో చూడండి
 Sri Lakshmi Women's Hostel<br>1 sharing ₹17,000 per month. | Sri Lakshmi Women's Hostel<br>1 షేరింగ్ గదికి నెలకు ₹17,000.
 Sri Lakshmi Women's Hostel opened in December 2026. | Sri Lakshmi Women's Hostel డిసెంబర్ 2026లో ప్రారంభమైంది.
 Sri Lakshmi Women's Hostel: 4 sharing ₹7,000, 3 sharing ₹8,000, 2 sharing ₹10,000, 1 sharing ₹17,000 per month. | Sri Lakshmi Women's Hostel నెల అద్దెలు: 4 షేరింగ్ ₹7,000, 3 షేరింగ్ ₹8,000, 2 షేరింగ్ ₹10,000, 1 షేరింగ్ ₹17,000.

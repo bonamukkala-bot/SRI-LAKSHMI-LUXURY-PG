@@ -5,29 +5,29 @@ export const photos = {
     "full": {
       "src": "/images/womens-pg/exterior-tall-full.webp",
       "width": 1200,
-      "height": 1600,
-      "blurDataURL": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABwBACdASoQABUAPsFOoEqnpCMhsAgA8BgJQBOgMYJdKHqiMu21vRojVQ02IAD+a3sLWG8a+Y+5HD9Wlx9aUXX1KjJ0ChgXnWl2sqcEoBPlH2s4d0fKcMVcmLN8IkUYhjzrueDWaQXQCdrsz2wd0EKH1I1xp7Xg1ehzLP06nptpCOMSfJ+DY/JG2jrW3tnZDqerKsRiFM9/jcpacyEFICZ7zkI12bi1/YsaxEsakkAyP4yVS3/Z+/fJVRFPkhv5OswcMP8Zl58AAAAA"
+      "height": 900,
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAwABABsJQBOgBxHY4S+E+4AAP4H7xbsP45NWp4t8zyBQHFwdNJL/1HIIgFcHeLWPIYUSziG7FkAFvTTzK4FSVFlHhSrJMskZCfQiL4OCJCflbw3rSpOKZwAAA=="
     },
     "card": {
       "src": "/images/womens-pg/exterior-tall-card.webp",
       "width": 1200,
       "height": 900,
-      "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAgCdASoQAAwAAsBIJZQC7H8AgszLRGCmDH/gAAD+4KlcRXNMINAOvNpWKWD4eInqgNNu3WyaeBP1ehR0+ndHKVbGZ7eN3bBZkjZty/M7TtQpCXJYzD1jWwHgKHAxlL9cFygrNk1P+9PwhAoK5LgAAAA="
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAwABABsJQBOgBxHY4S+E+4AAP4H7xbsP45NWp4t8zyBQHFwdNJL/1HIIgFcHeLWPIYUSziG7FkAFvTTzK4FSVFlHhSrJMskZCfQiL4OCJCflbw3rSpOKZwAAA=="
     }
   },
   "exterior-gate": {
     "published": true,
     "full": {
       "src": "/images/womens-pg/exterior-gate-full.webp",
-      "width": 1600,
-      "height": 1200,
-      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwAgCdASoQAAwAAsBIJZQCdAYtVwQQ60uIAAD+4M7rEdPZbFtFxWrrPEaSvmCCOdm0/gEBuLLIcPO/ya1jk/VOzuSg2YTwaUdrSC7XFdDzDZAzU6cHG6WpJTf0KMmxvEOT7h9SKk8VcI9OaeIAQQAA"
+      "width": 1120,
+      "height": 840,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAwABABsJZwAAlT8l3gAAPaQfLZ4iNpUiqQyStSy1PI1Y5ffwIaZV7LV7xea8Tki6jok7lTPeGPC6sWO2kuu4uMghKfvmdLpgAAA"
     },
     "card": {
       "src": "/images/womens-pg/exterior-gate-card.webp",
-      "width": 1200,
-      "height": 900,
-      "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQAAwAAsBIJZQCdAYtfwQ4GKPcQAD+4M7rEdPZbFtF5ptXbmKdvmCOPB0QHzaJ31F9oI+tBbMDpZG9DgIEIJomdeOrEkcyNtuW71kiGZkPyZztxnLYZBPjQOQ5PuINElbBN7dJinHTASgAAAA="
+      "width": 1120,
+      "height": 840,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAwABABsJZwAAlT8l3gAAPaQfLZ4iNpUiqQyStSy1PI1Y5ffwIaZV7LV7xea8Tki6jok7lTPeGPC6sWO2kuu4uMghKfvmdLpgAAA"
     }
   },
   "utility-generator": {

@@ -4,9 +4,9 @@ import { seo } from "./seo";
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
 import { charges, chargeTileCopy, maintenance, deposit, noticeDays, terms } from "./shared";
-import { compactPrice, headline, mapTitle, money, startingPrice } from "./pg";
+import { roomPhotoLabel, commuteAnswer, compactPrice, headline, mapTitle, money, startingPrice } from "./pg";
 import { chatbotKnowledge, rentFor, roomSummary, openedFor, amenitiesFor } from "./faqs";
-import { mealLabels, mealKeys, dishesFor, foodAnswer } from "./food";
+import { menuAnswer, foodAnswer } from "./food";
 import { chat } from "./chatbot";
 
 export const languageNames = { en: "EN", te: "తెలుగు" };
@@ -40,10 +40,13 @@ pair(terms.notice, `ఖాళీ చేయడానికి ${noticeDays} ర�
 pair(terms.deposit, `సెక్యూరిటీ డిపాజిట్ ${money(deposit)}.`);
 pair(terms.maintenance, `మెయింటెనెన్స్ ${money(maintenance)}. వివరాలకు WhatsAppలో అడగండి.`);
 pair(knowledge("deposit"), `సెక్యూరిటీ డిపాజిట్ ${money(deposit)}. అలాగే ${money(maintenance)} మెయింటెనెన్స్, అడ్వాన్స్ చెల్లించాలి. ప్రస్తుతం అడ్వాన్స్ ఎంతో WhatsAppలో అడగండి.`);
-pair(foodAnswer, mealKeys.map(key => `${translate(mealLabels[key])}: ${dishesFor(key)}.`).join("\n"));
+pair(foodAnswer, menuAnswer(translate));
 
 const hostels = [mensPg, womensPg];
 for (const pg of hostels) {
+  for (const route of pg.commute ?? []) {
+    pair(commuteAnswer(route), `${route.name} · ${translate(route.distance)} · ${translate(route.mode)} ${translate(route.time)}. దూరాలు, సమయాలు అంచనాలు మాత్రమే. ట్రాఫిక్‌ను బట్టి మారవచ్చు.`);
+  }
   const men = pg.theme === "mens";
   const price = money(Math.min(...pg.roomTypes.map(r => r.monthlyRent)));
   const numbers = pg.roomTypes.map(r => r.sharing.split(" ")[0]).reverse().join(", ");
@@ -61,6 +64,7 @@ for (const pg of hostels) {
   pair(pg.overview[0], `${intro} ${numbers} షేరింగ్‌లో ఏసీ లేదా నాన్‌ ఏసీ గది ఎంచుకోవచ్చు. ${overview}`);
   for (const room of pg.roomTypes) {
     pair(room.sharing, room.sharing.replace("sharing", "షేరింగ్"));
+    pair(roomPhotoLabel(room.sharing), `${translate(room.sharing)} గది ఫొటో చూడండి`);
     pair(roomSummary(pg, room), `${pg.name}\n${translate(room.sharing)} గదికి నెలకు ${money(room.monthlyRent)}.`);
   }
   pair(openedFor(pg), `${pg.name} ${date}లో ప్రారంభమైంది.`);
