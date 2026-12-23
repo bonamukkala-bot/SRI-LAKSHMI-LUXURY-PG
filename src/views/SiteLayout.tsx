@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Chatbot } from "@/components/chatbot/Chatbot";
+import { CustomCursor, PageTransition } from "@/components/ui/motion";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Clarity } from "@/components/analytics/Clarity";
 import "@/app/scroll.css";
@@ -34,10 +35,11 @@ export default function SiteLayout({ children, lang }: LocaleProps & { children:
         <a href="#main-content" className="skip-link">{translator(lang)("Skip to content")}</a>
         <SmoothScroll>
           <Navbar />
-          {children}
+          <PageTransition>{children}</PageTransition>
           <Footer lang={lang} />
           <MobileActionBar />
           <Chatbot />
+          <CustomCursor />
         </SmoothScroll>
         <GoogleAnalytics />
         <Clarity />

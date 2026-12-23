@@ -1,10 +1,11 @@
-﻿import { MessageCircle, Navigation, Phone } from "lucide-react";
+import { MessageCircle, Navigation, Phone } from "lucide-react";
 import { localPath, translator, type LocaleProps } from "@/data/language";
 import { home, labels, visitMessage } from "@/data";
 import { site } from "@/data/site";
 import { telLink, whatsappLink } from "@/lib/links";
 import type { Pg } from "@/lib/types";
 import { ClosingMotion } from "../layout/ClosingMotion";
+import { MagneticButton } from "../ui/motion";
 import styles from "../layout/Closing.module.css";
 
 export function FinalCta({ lang, pg }: LocaleProps & { pg?: Pg }) {
@@ -51,12 +52,21 @@ export function FinalCta({ lang, pg }: LocaleProps & { pg?: Pg }) {
           </div>
         )}
         <div className={styles.actions}>
-          {actions.map(({ Icon, label, href }) => (
+          {actions.map(({ Icon, label, href }, i) => (
             <div key={label}>
-              <a className={styles.button} href={href}>
-                <Icon size={19} aria-hidden />
-                {label}
-              </a>
+              {i < 2 ? (
+                <MagneticButton className="w-full" strength={6}>
+                  <a className={styles.button} href={href}>
+                    <Icon size={19} aria-hidden />
+                    {label}
+                  </a>
+                </MagneticButton>
+              ) : (
+                <a className={styles.button} href={href}>
+                  <Icon size={19} aria-hidden />
+                  {label}
+                </a>
+              )}
             </div>
           ))}
         </div>

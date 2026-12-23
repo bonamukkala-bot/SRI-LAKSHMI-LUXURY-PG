@@ -1,0 +1,242 @@
+/* Phase A shared motion primitives — transform, opacity, and clip-path only. */
+
+.reveal {
+  min-width: 0;
+}
+
+.wordMask {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+  padding-inline-end: 0.16em;
+  margin-inline-end: -0.16em;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+.lineMask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+.lineInner {
+  display: block;
+}
+
+.clip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.magnetic {
+  display: inline-flex;
+  will-change: auto;
+  transition: transform 260ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.magnetic[data-engaged="true"] {
+  transition-duration: 90ms;
+}
+
+.countWrap {
+  display: inline-grid;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.countFinal,
+.countLive {
+  grid-area: 1 / 1;
+}
+
+.countLive {
+  display: none;
+}
+
+.countWrap[data-counting="true"] .countFinal {
+  opacity: 0;
+}
+
+.countWrap[data-counting="true"] .countLive {
+  display: block;
+}
+
+.pageTransition {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+/* Desktop fine-pointer custom cursor (hidden on touch & reduced motion) */
+.cursorRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursorRoot[data-ready="true"] {
+    display: block;
+  }
+}
+
+.cursorDot,
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 180ms ease;
+}
+
+.cursorDot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--accent);
+}
+
+.cursorRing {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  transition: opacity 180ms ease, transform 90ms linear;
+}
+
+.cursorRoot[data-visible="true"] :is(.cursorDot, .cursorRing) {
+  opacity: 1;
+}
+
+.cursorRoot[data-active="true"] .cursorDot {
+  opacity: 0.4;
+}
+
+.cursorRoot[data-active="true"] .cursorRing {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Armed states only exist after JS confirms element is below fold & motion enabled */
+  .reveal[data-armed="true"]:not([data-shown="true"]) {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 16px));
+  }
+  .reveal[data-variant="fade"][data-armed="true"]:not([data-shown="true"]) {
+    transform: none;
+  }
+  .reveal[data-shown="true"] {
+    animation: motionRise var(--reveal-dur, 480ms) var(--reveal-delay, 0ms) var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+  }
+  .reveal[data-variant="fade"][data-shown="true"] {
+    animation-name: motionFade;
+  }
+
+  /* Word & line masked text reveals */
+  .reveal[data-variant="words"][data-armed="true"]:not([data-shown="true"]),
+  .reveal[data-variant="lines"][data-armed="true"]:not([data-shown="true"]) {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal[data-variant="words"][data-armed="true"]:not([data-shown="true"]) .wordInner,
+  .reveal[data-variant="lines"][data-armed="true"]:not([data-shown="true"]) .lineInner {
+    opacity: 0;
+    transform: translateY(112%);
+  }
+  .reveal[data-variant="words"][data-shown="true"],
+  .reveal[data-variant="lines"][data-shown="true"] {
+    animation: none;
+  }
+  .reveal[data-variant="words"][data-shown="true"] .wordInner,
+  .reveal[data-variant="lines"][data-shown="true"] .lineInner {
+    animation: motionMaskUp var(--reveal-dur, 520ms) var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--part-i, 0) * var(--part-step, 45ms));
+  }
+
+  /* Stagger container */
+  .stagger[data-armed="true"]:not([data-shown="true"]) > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .stagger[data-shown="true"] > * {
+    animation: motionRise var(--stagger-dur, 460ms) var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+    animation-delay: calc(var(--stagger-delay, 0ms) + var(--stagger-i, 0) * var(--stagger-step, 70ms));
+  }
+
+  /* ClipReveal wipe */
+  .clip[data-armed="true"]:not([data-shown="true"]) {
+    clip-path: var(--clip-from, inset(100% 0 0 0));
+  }
+  .clip[data-shown="true"] {
+    animation: motionClip var(--clip-dur, 640ms) var(--clip-delay, 0ms) var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+
+  /* Route page transition (under 300ms, never blocks initial SSR paint) */
+  .pageEnter {
+    animation: motionPageEnter 240ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .reveal,
+  .wordInner,
+  .lineInner,
+  .stagger > *,
+  .clip,
+  .pageEnter {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .cursorRoot {
+    display: none !important;
+  }
+  .countFinal {
+    opacity: 1 !important;
+  }
+  .countLive {
+    display: none !important;
+  }
+}
+
+@keyframes motionFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes motionRise {
+  from { opacity: 0; transform: translateY(var(--reveal-y, 16px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motionMaskUp {
+  from { opacity: 0; transform: translateY(112%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motionClip {
+  from { clip-path: var(--clip-from, inset(100% 0 0 0)); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes motionPageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

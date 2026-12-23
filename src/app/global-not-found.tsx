@@ -2,7 +2,7 @@ import SiteLayout from "@/views/SiteLayout";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { MagneticButton, Reveal } from "@/components/ui/motion";
 import { navigation, pages } from "@/data";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,21 +13,31 @@ export const metadata = pageMetadata(copy);
 export default function NotFound() {
   return (
     <SiteLayout lang="en">
-    <main id="main-content" tabIndex={-1} className="grid min-h-[65svh] place-items-center bg-linear-to-b from-accent-soft/60 to-cream">
-      <Container className="py-16 text-center">
-        <ScrollReveal>
-          <p className="mb-5 font-bold tracking-[0.3em] text-brand">{copy.code}</p>
-          <SectionHeading as="h1">{copy.name}</SectionHeading>
-          <p className="mx-auto mt-5 max-w-md text-balance text-muted">{copy.intro}</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            {navigation.slice(0, 3).map(({ name, href }, index) => (
-              <Link prefetch={false} key={href} href={href} data-theme={index === 1 ? "mens" : index === 2 ? "womens" : undefined}
-                className="rounded-full bg-accent px-5 py-3 font-semibold text-accent-contrast">{name}</Link>
-            ))}
-          </div>
-        </ScrollReveal>
-      </Container>
-    </main>
+      <main id="main-content" tabIndex={-1} className="grid min-h-[65svh] place-items-center bg-linear-to-b from-accent-soft/60 to-cream">
+        <Container className="py-16 text-center">
+          <Reveal variant="rise" y={12}>
+            <p className="mb-3 font-heading text-[clamp(4rem,14vw,7.5rem)] font-medium leading-none tracking-[-0.05em] text-brand/20">
+              {copy.code}
+            </p>
+            <SectionHeading as="h1">{copy.name}</SectionHeading>
+            <p className="mx-auto mt-5 max-w-md text-balance text-muted">{copy.intro}</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              {navigation.slice(0, 3).map(({ name, href }, index) => (
+                <MagneticButton key={href} strength={6}>
+                  <Link
+                    prefetch={false}
+                    href={href}
+                    data-theme={index === 1 ? "mens" : index === 2 ? "womens" : undefined}
+                    className="rounded-full bg-accent px-5 py-3 font-semibold text-accent-contrast shadow-sm hover:brightness-110"
+                  >
+                    {name}
+                  </Link>
+                </MagneticButton>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
+      </main>
     </SiteLayout>
   );
 }

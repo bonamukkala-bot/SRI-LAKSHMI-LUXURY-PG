@@ -1,26 +1,21 @@
 "use client";
 
-import { useAnimate } from "framer-motion/mini";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Reveal } from "./motion";
 
-export function ScrollReveal({ children, delay = 0, className }: {
+/** Backward-compatible wrapper delegating to the shared Phase A Reveal primitive. */
+export function ScrollReveal({
+  children,
+  delay = 0,
+  className,
+}: {
   children: ReactNode;
   delay?: number;
   className?: string;
 }) {
-  const [scope, animate] = useAnimate<HTMLDivElement>();
-  useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches || scope.current.closest("main[data-theme],main[data-location='gallery_page'],main[data-location='contact_page'],section:not(:first-of-type)")) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      if (!reduced.matches) animate(entry.target, {
-        transform: ["translateY(12px)", "translateY(0px)"],
-      }, { duration: 0.45, delay, ease: "easeOut" });
-    });
-    observer.observe(scope.current);
-    return () => observer.disconnect();
-  }, [scope, animate, delay]);
-  return <div ref={scope} className={`reveal ${className ?? ""}`}>{children}</div>;
+  return (
+    <Reveal variant="rise" delay={delay} duration={0.45} y={12} className={className} respectSectionScope>
+      {children}
+    </Reveal>
+  );
 }

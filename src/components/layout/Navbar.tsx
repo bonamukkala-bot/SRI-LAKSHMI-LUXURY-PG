@@ -19,11 +19,12 @@ function NavLinks({ close }: { close?: () => void }) {
   const path = englishPath(usePathname()).replace(/\/$/, "");
   return (
     <nav aria-label={t("Primary")} className={close ? "flex flex-col py-6" : "hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-5"}>
-      {navigation.map(({ name, href }) => {
+      {navigation.map(({ name, href }, index) => {
         const active = path === href.slice(0, -1);
         return (
           <Link prefetch={false} key={href} href={localPath(href, lang)} onClick={close} aria-current={active ? "page" : undefined}
-            className={`${close ? "rounded-xl px-4 py-3 font-heading text-2xl" : "border-b-2 py-2 text-sm font-semibold"}
+            style={close ? { transitionDelay: `${index * 35}ms` } : undefined}
+            className={`${close ? "rounded-xl px-4 py-3 font-heading text-2xl motion-safe:transition-transform motion-safe:hover:translate-x-1" : "border-b-2 py-2 text-sm font-semibold motion-safe:transition-colors"}
               ${active ? "border-brand text-brand " + (close ? "bg-accent-soft" : "") : "border-transparent text-muted hover:text-brand"}`}>
             {t(name)}
           </Link>
@@ -75,7 +76,10 @@ function MobileMenu() {
           pauseScroll();
           setOpen(true);
         }}>
-        <Menu aria-hidden />
+        <span className="relative block size-6" aria-hidden="true">
+          <Menu className={`absolute inset-0 motion-safe:transition-all motion-safe:duration-200 ${open ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
+          <X className={`absolute inset-0 motion-safe:transition-all motion-safe:duration-200 ${open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0"}`} />
+        </span>
       </button>
       <dialog id="mobile-menu" ref={dialog} aria-label={t("Site menu")} onKeyDown={containTab}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent backdrop:bg-black/35"

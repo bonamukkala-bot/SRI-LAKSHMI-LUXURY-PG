@@ -64,6 +64,11 @@ a[lang="te"] { font-family: var(--telugu), sans-serif; }
   --accent: var(--brand);
   --accent-soft: #deede1;
   --accent-contrast: #ffffff;
+  --ease-settle: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 480ms;
+  --dur-slow: 680ms;
 }
 
 [data-theme="mens"] {
@@ -129,10 +134,31 @@ a[lang="te"] { font-family: var(--telugu), sans-serif; }
   h5 { font-size: 1.125rem; }
   h6 { font-size: 1rem; }
   ::selection { background: var(--accent); color: var(--accent-contrast); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    border: 2px solid var(--cream);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--accent) 48%, transparent); }
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
     box-shadow: 0 0 0 6px var(--accent-contrast);
+    border-radius: 0.35rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a, button) {
+      transition: color var(--dur-fast) var(--ease-soft),
+        background-color var(--dur-fast) var(--ease-soft),
+        border-color var(--dur-fast) var(--ease-soft),
+        opacity var(--dur-fast) var(--ease-soft),
+        transform var(--dur-fast) var(--ease-soft);
+    }
+    :where(button, a[class*="rounded-full"]):active:not(:disabled) {
+      transform: scale(0.975);
+    }
   }
 }
 
