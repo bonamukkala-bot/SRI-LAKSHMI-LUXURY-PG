@@ -82,7 +82,7 @@ function MobileMenu() {
         onCancel={(event) => { event.preventDefault(); close(); }}
         onClose={resumeScroll}
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
-        <div ref={drawer} data-lenis-prevent tabIndex={-1}
+        <div ref={drawer} tabIndex={-1}
           className="ml-auto flex h-full w-[88%] max-w-sm flex-col overflow-y-auto bg-cream p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between border-b border-border pb-4">
             <Logo placement="menu" onClick={close} />
@@ -106,15 +106,24 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
+    const compact = matchMedia("(max-width: 1023px)");
+    function reset() {
+      document.documentElement.style.removeProperty("--nav-offset");
+    }
+    compact.addEventListener("change", reset);
     const update = () => {
       const y = Math.max(0, window.scrollY);
       setScrolled(y > 12);
-      if (last !== y) document.documentElement.style.setProperty("--nav-offset", y > 72 && y > last && window.innerWidth < 1024 ? "0px" : "4.5rem");
+      if (last !== y) document.documentElement.style.setProperty("--nav-offset", y > 72 && y > last && compact.matches ? "0px" : "4.5rem");
       last = y;
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      compact.removeEventListener("change", reset);
+      window.removeEventListener("scroll", update);
+      reset();
+    };
   }, []);
 
   return (

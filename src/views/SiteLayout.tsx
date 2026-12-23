@@ -7,7 +7,7 @@ import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Chatbot } from "@/components/chatbot/Chatbot";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Clarity } from "@/components/analytics/Clarity";
-import "lenis/dist/lenis.css";
+import "@/app/scroll.css";
 import { site } from "@/data/site";
 import { brandColors } from "@/data/brand";
 import "@/app/globals.css";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children, lang }: LocaleProps & { children: React.ReactNode }) {
   return (
-    <html lang={lang === "te" ? "te" : "en-IN"} className={`${telugu.variable} ${heading.variable} ${body.variable}`}
+    <html data-scroll-behavior="smooth" lang={lang === "te" ? "te" : "en-IN"} className={`${telugu.variable} ${heading.variable} ${body.variable}`}
       style={{ "--brand": brandColors.brand, "--cream": brandColors.cream } as React.CSSProperties}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main-content" className="skip-link">{translator(lang)("Skip to content")}</a>

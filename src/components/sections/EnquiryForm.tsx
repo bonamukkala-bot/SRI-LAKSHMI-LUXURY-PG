@@ -78,11 +78,11 @@ export function EnquiryForm({ initialHostel = "" }: { initialHostel?: Pg["theme"
   }
 
   return (
-    <section id="enquiry" aria-labelledby="enquiry-title" className={`scroll-mt-36 bg-cream px-4 ${initialHostel ? "border-t border-border py-14 md:py-20" : "py-16 md:py-24"}`}>
+    <section id="enquiry" aria-labelledby="enquiry-title" className={`bg-cream px-4 ${initialHostel ? "border-t border-border py-14 md:py-20" : "py-16 md:py-24"}`}>
       <form onSubmit={submit} autoComplete="off" noValidate data-clarity-mask="true" aria-labelledby="enquiry-title"
         className="mx-auto max-w-3xl rounded-3xl border border-border bg-white/60 px-5 py-8 shadow-sm sm:p-10">
         <div className="mb-8 text-center">
-          <h2 id="enquiry-title" className="text-4xl sm:text-5xl">{t(copy.title)} <em style={{ color: `color-mix(in srgb, ${brandColors.gold} 47%, var(--ink))` }}>{t(copy.emphasis)}</em></h2>
+          <h2 id="enquiry-title" className="text-4xl sm:text-5xl"><span className="heading-inner">{t(copy.title)} <em style={{ color: `color-mix(in srgb, ${brandColors.gold} 47%, var(--ink))` }}>{t(copy.emphasis)}</em></span></h2>
           <p className="mt-3 text-muted">{t(copy.intro)}</p>
         </div>
         <fieldset disabled={!today} className="grid min-w-0 gap-5 md:grid-cols-2">

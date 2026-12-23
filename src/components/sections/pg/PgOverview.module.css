@@ -1,0 +1,227 @@
+.section {
+  --edge: color-mix(in srgb, var(--accent) 16%, transparent);
+  --play: paused;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+  color: var(--accent);
+}
+.section[data-active="true"] { --play: running }
+.section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -15% -20% -15% 28%;
+  background: radial-gradient(ellipse, var(--accent-soft), transparent 68%);
+}
+.layout { display: grid; gap: 2.25rem }
+.copy { align-self: center; min-width: 0 }
+.label {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.label:lang(te) { letter-spacing: normal; font-size: .95rem }
+.label::before { content: ""; width: 2.2rem; height: 2px; background: currentColor }
+.copy h2 {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -.03em;
+  margin: .85rem 0 1.15rem;
+  text-wrap: balance;
+}
+.copy h2 > span {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  padding: .18em .08em;
+  margin: -.18em -.08em;
+}
+.copy h2 span span { display: inline-block }
+.copy p { color: var(--ink); font-size: clamp(1rem, 1.35vw, 1.125rem); line-height: 1.85 }
+.copy mark {
+  position: relative;
+  display: inline-block;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  max-width: 100%;
+}
+.copy mark::before {
+  content: "";
+  position: absolute;
+  inset: 48% -.06em 12%;
+  background: var(--accent-soft);
+  border-radius: .2rem;
+  z-index: -1;
+  transform-origin: left;
+}
+.ask,.directions { display: flex; width: fit-content; align-items: center; font-weight: 600 }
+.ask {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+  color: white;
+  padding: .95rem 1.35rem;
+  border-radius: 3rem;
+  gap: .65rem;
+  margin-top: 1.55rem;
+}
+.ask svg { flex: none }
+.row:focus-visible,.section a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  padding: 1.45rem 1.25rem .65rem;
+  background: var(--edge);
+  box-shadow: 0 18px 42px -25px var(--edge), 0 3px 8px #00000006;
+}
+.card::before,.card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -2;
+}
+.card::before {
+  inset: -55%;
+  background: linear-gradient(115deg,transparent 30%,var(--accent) 48%,white 56%,transparent 73%);
+  opacity: .52;
+}
+.card::after {
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(1.75rem - 1px);
+  background: linear-gradient(145deg,#fff 4%,color-mix(in srgb,white 55%,var(--accent-soft)) 100%);
+}
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  font-size: clamp(1.65rem,2.2vw,2rem);
+  padding: 0 .3rem 1rem;
+  border-bottom: 1px solid var(--edge);
+}
+.card h3 svg {
+  background: var(--accent);
+  color: white;
+  padding: .65rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50% 50% 50% 15%;
+}
+.card dl { flex: 1; display: flex; flex-direction: column }
+.row {
+  display: grid;
+  position: relative;
+  align-content: center;
+  gap: .25rem;
+  font-size: .91rem;
+  flex: auto;
+  padding: .9rem .25rem;
+}
+.row + .row { border-top: 1px solid var(--edge) }
+.row dt { display: flex; gap: .6rem; font-weight: 700; align-items: center }
+.row dt span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--accent-soft);
+  border-radius: .7rem;
+  flex: none;
+}
+.row dd { padding-left: 2.6rem; color: var(--ink); overflow-wrap: anywhere }
+.directions { gap: .35rem; min-height: 32px; color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
+.pills { display: flex; flex-wrap: wrap; gap: .36rem }
+.pills li {
+  border: 1px solid var(--edge);
+  border-radius: 2rem;
+  padding: .28rem .42rem;
+  font-weight: 600;
+  font-size: .79rem;
+  background: white;
+  color: var(--accent);
+}
+@media (max-width: 1130px) {
+  .pills:has(li:nth-child(4)) { display: grid; grid-template-columns: repeat(2, max-content) }
+  .row { padding-block: .7rem }
+}
+@media (min-width:768px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2rem,4vw,4rem) }
+  .copy { align-self: stretch; display: flex; flex-direction: column; justify-content: center }
+  .card { padding-inline: clamp(1rem,2vw,2rem) }
+}
+@media (min-width:1000px) {
+  .row { grid-template-columns: 9.4rem minmax(0,1fr); align-items: center; padding-block: 1rem }
+  .row dd { padding-left: 0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .section::before { animation: drift 16s ease-in-out infinite alternate; animation-play-state: var(--play) }
+  .card::before { animation: shimmer 11s ease-in-out infinite alternate; animation-play-state: var(--play) }
+  .section[data-shown] .label { animation: rise .42s backwards }
+  .section[data-shown] h2 span span { animation: reveal .55s cubic-bezier(.2,.75,.25,1) backwards; animation-delay: inherit }
+  .section[data-shown] .copy p { animation: rise .5s .42s backwards }
+  .section[data-shown] mark::before { animation: draw .5s backwards; animation-delay: inherit }
+  .section[data-shown] .card { animation: rise .55s .12s backwards }
+  .section[data-shown] .row { animation: rise .4s backwards }
+  .section[data-shown] dt span { animation: pop .48s backwards }
+  .section[data-shown] .card:focus-within,.section[data-shown] .row:focus-within { opacity: 1 !important; transform: none !important }
+  .ask,.ask svg,.pills li,.row,.row svg { transition: transform .24s }
+  .ask:active { transform: scale(.97) }
+  .ask::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,transparent 30%,#fff5,transparent 70%);
+    transform: translateX(-100%);
+    transition: transform .55s;
+  }
+  .ask:is(:hover,:focus-visible)::before { transform: translateX(100%) }
+  .ask:is(:hover,:focus-visible) svg:last-child { transform: translate(3px,-3px) }
+}
+@media (min-width:768px) and (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .card { transition: transform .22s ease-out }
+  .card dl::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: -160px auto auto -160px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, var(--edge), transparent 70%);
+    transform: var(--spot);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .card:hover dl::before { opacity: .48 }
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: 16% auto 16% -.55rem;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform .25s;
+  }
+  .row:is(:hover,:focus-within) { transform: translateY(-2px); background: #ffffffad }
+  .row:is(:hover,:focus-within)::before { transform: scaleY(1) }
+  .row:is(:hover,:focus-within) svg { transform: rotate(-9deg) }
+  .pills li:hover { background: var(--accent); color: white; transform: translateY(-3px) }
+}
+@keyframes drift { to { transform: translate(-15%,10%) } }
+@keyframes shimmer { from { transform: translateX(-23%) } to { transform: translateX(23%) } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) } }
+@keyframes reveal { from { transform: translateY(128%) } }
+@keyframes draw { from { transform: scaleX(0) } }
+@keyframes pop { from { opacity: 0; transform: scale(.65) } 70% { transform: scale(1.08) } }

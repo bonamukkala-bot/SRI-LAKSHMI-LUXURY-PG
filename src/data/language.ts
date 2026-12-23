@@ -3,7 +3,7 @@ import { privacy } from "./privacy";
 import { seo } from "./seo";
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
-import { charges, maintenance, deposit, noticeDays, terms } from "./shared";
+import { charges, chargeTileCopy, maintenance, deposit, noticeDays, terms } from "./shared";
 import { compactPrice, headline, mapTitle, money, startingPrice } from "./pg";
 import { chatbotKnowledge, rentFor, roomSummary, openedFor, amenitiesFor } from "./faqs";
 import { mealLabels, mealKeys, dishesFor, foodAnswer } from "./food";
@@ -35,6 +35,7 @@ pair(seo["/faq/"].description, `హైదరాబాద్‌లోని Sri L
 pair(charges[0], `సెక్యూరిటీ డిపాజిట్ ${money(deposit)}`);
 pair(charges[1], `మెయింటెనెన్స్ ${money(maintenance)}`);
 pair(charges[4], `ఖాళీ చేయడానికి ${noticeDays} రోజుల ముందు చెప్పాలి`);
+pair(chargeTileCopy.noticeValue, `${noticeDays} రోజుల నోటీసు`);
 pair(terms.notice, `ఖాళీ చేయడానికి ${noticeDays} రోజుల ముందు మాకు చెప్పాలి.`);
 pair(terms.deposit, `సెక్యూరిటీ డిపాజిట్ ${money(deposit)}.`);
 pair(terms.maintenance, `మెయింటెనెన్స్ ${money(maintenance)}. వివరాలకు WhatsAppలో అడగండి.`);

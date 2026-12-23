@@ -1,0 +1,706 @@
+.section {
+  --edge: color-mix(in srgb, var(--accent) 18%, transparent);
+  --edge-strong: color-mix(in srgb, var(--accent) 42%, transparent);
+  --soft-wash: color-mix(in srgb, var(--accent-soft) 52%, white);
+  --dot: color-mix(in srgb, var(--accent) 10%, transparent);
+  --play: paused;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.section[data-active="true"] {
+  --play: running;
+}
+
+/* Faint drifting decorative pattern + soft ambient shape behind the bento grid */
+.bgDots {
+  position: absolute;
+  pointer-events: none;
+  z-index: -2;
+  inset: -8%;
+  background-image: radial-gradient(circle at 1.5px 1.5px, var(--dot) 1.5px, transparent 0);
+  background-size: 32px 32px;
+  opacity: 0.8;
+}
+
+.bgBlob {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  bottom: clamp(-6rem, -2vw, -2rem);
+  left: clamp(-9rem, -5vw, -3rem);
+  width: clamp(18rem, 36vw, 32rem);
+  aspect-ratio: 1;
+  border-radius: 58% 42% 45% 55% / 48% 55% 45% 52%;
+  background: radial-gradient(
+    circle at 42% 40%,
+    color-mix(in srgb, var(--accent-soft) 88%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 7%, transparent) 58%,
+    transparent 76%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 9%, transparent);
+  opacity: 0.45;
+}
+
+.headingMask {
+  overflow: clip;
+  overflow-clip-margin: 0.25em;
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: var(--accent);
+}
+
+.headingInner {
+  display: block;
+}
+
+/* Bento outer structure: clean exact order with zero empty gaps */
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem 1.25rem;
+  }
+  .groupComfort {
+    grid-column: span 4;
+  }
+  .groupLaundry {
+    grid-column: span 2;
+  }
+  .groupFood {
+    grid-column: span 2;
+  }
+  .groupSafety {
+    grid-column: span 4;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.groupTitle {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+:global(html[lang="te"]) .groupTitle {
+  font-size: 0.94rem;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+
+.groupLine {
+  flex: 1;
+  height: 1.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent) 0%, color-mix(in srgb, var(--accent-soft) 90%, transparent) 100%);
+  transform-origin: left;
+  opacity: 0.55;
+}
+
+/* Tile grids inside each group */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .tiles {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tilesComfort {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(8.5rem, 1fr));
+  }
+  .tilesLaundry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tilesFood {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tilesSafety {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Featured spans: zero gaps at 360px, 768px, AND 1440px */
+.tileWideMobile {
+  grid-column: span 2;
+}
+
+@media (min-width: 1024px) {
+  .tileWifi {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .tileWater {
+    grid-column: span 2;
+  }
+  .tileFood {
+    grid-column: span 1;
+  }
+  .tileWideMobile:not(.tileWifi):not(.tileWater):not(.tileFood) {
+    grid-column: auto;
+  }
+}
+
+/* Tile gradient border shell + tilt host */
+.tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  border-radius: 1.4rem;
+  padding: 1px;
+  cursor: pointer;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 30%, transparent) 0%,
+    var(--edge) 48%,
+    color-mix(in srgb, var(--accent-soft) 95%, white) 100%
+  );
+  box-shadow:
+    0 12px 26px -22px color-mix(in srgb, var(--accent) 44%, transparent),
+    0 2px 5px rgba(0, 0, 0, 0.03);
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.72, 0.24, 1),
+    box-shadow 260ms cubic-bezier(0.2, 0.72, 0.24, 1),
+    opacity 220ms ease,
+    background 260ms ease;
+}
+
+.tile:active {
+  transform: scale(0.975);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--accent-contrast), 0 18px 34px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.tileInner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 7.4rem;
+  padding: 1.1rem 0.9rem;
+  border-radius: calc(1.4rem - 1px);
+  text-align: center;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, var(--soft-wash) 100%);
+}
+
+/* Horizontal layout on wide compact tiles */
+.tileWideMobile .tileInner {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 5.75rem;
+  padding: 1rem 1.2rem;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .tileInner {
+    min-height: 8.6rem;
+    padding: 1.25rem 1.15rem;
+  }
+  .tileWifi .tileInner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 1.05rem;
+    padding: 2rem 1.75rem;
+  }
+  .tileWater .tileInner,
+  .tileFood .tileInner,
+  .tilesSafety .tileInner {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 1.15rem;
+    padding: 1.35rem 1.55rem;
+  }
+  .tileFood .tileInner {
+    min-height: 9.25rem;
+  }
+}
+
+/* Cursor spotlight glow (desktop fine pointer only) */
+.spotlight {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: -120px;
+  left: -120px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent-soft) 55%, transparent) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transform: translate(-999px, -999px);
+  transition: opacity 260ms ease;
+}
+
+/* Soft tinted circle behind each custom line icon */
+.iconCircle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  color: var(--accent);
+  background: radial-gradient(
+    circle at 35% 32%,
+    #ffffff 0%,
+    var(--accent-soft) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+  box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+
+.svg {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+@media (min-width: 1024px) {
+  .tileWifi .iconCircle {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+  .tileWifi .svg {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  .tileFood .iconCircle {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .tileFood .svg {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+  .tileWater .iconCircle,
+  .tilesSafety .iconCircle {
+    width: 4rem;
+    height: 4rem;
+  }
+  .tileWater .svg,
+  .tilesSafety .svg {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  transition: color 220ms ease;
+}
+
+@media (min-width: 1024px) {
+  .tileWifi .label,
+  .tileFood .label {
+    font-size: 1.28rem;
+  }
+  .tileWater .label,
+  .tilesSafety .label {
+    font-size: 1.06rem;
+  }
+}
+
+:global(html[lang="te"]) .label {
+  font-size: 0.92rem;
+  line-height: 1.48;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 1024px) {
+  :global(html[lang="te"]) .tileWifi .label,
+  :global(html[lang="te"]) .tileFood .label {
+    font-size: 1.18rem;
+  }
+}
+
+/* SVG transform origins for signature micro-animations */
+.wifiArc1,
+.wifiArc2,
+.wifiArc3,
+.wifiDot,
+.bolt,
+.boltHalo,
+.broom,
+.spark1,
+.spark2,
+.drop,
+.ripple,
+.cctvHead,
+.cctvDot,
+.bike,
+.wheelBack,
+.wheelFront,
+.drum,
+.shirt,
+.steam1,
+.steam2,
+.steam3 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cctvHead {
+  transform-origin: 18% 50%;
+}
+
+.shirt {
+  transform-origin: 50% 6%;
+}
+
+.broom {
+  transform-origin: 80% 10%;
+}
+
+/* ---------------- Animations (reduced-motion safe) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bgDots {
+    animation: dotsDrift 28s ease-in-out infinite alternate;
+    animation-play-state: var(--play);
+  }
+  .bgBlob {
+    animation: blobDrift 22s ease-in-out infinite alternate;
+    animation-play-state: var(--play);
+  }
+
+  /* Armed state (JS active, below fold) */
+  .section[data-armed="true"]:not([data-shown="true"]) .headingInner {
+    opacity: 0;
+    transform: translateY(112%);
+  }
+  .section[data-armed="true"]:not([data-shown="true"]) .groupLine {
+    transform: scaleX(0);
+  }
+  .section[data-armed="true"]:not([data-shown="true"]) .groupTitle {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .section[data-armed="true"]:not([data-shown="true"]) .tile {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+
+  /* One-time scroll-into-view reveals */
+  .section[data-shown="true"] .headingInner {
+    animation: maskSlideUp 540ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .section[data-shown="true"] .groupTitle {
+    animation: riseFade 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation-delay: calc(110ms + var(--g, 0) * 90ms);
+  }
+  .section[data-shown="true"] .groupLine {
+    animation: lineDraw 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation-delay: calc(170ms + var(--g, 0) * 90ms);
+  }
+  .section[data-shown="true"] .tile {
+    animation: tilePop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(180ms + var(--i, 0) * 60ms);
+  }
+
+  /* Keyboard focus triggers visual polish matching hover */
+  .tile:focus-visible {
+    transform: translateY(-4px);
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--accent) 52%, transparent) 0%,
+      var(--edge-strong) 50%,
+      color-mix(in srgb, var(--accent) 26%, var(--accent-soft)) 100%
+    );
+  }
+  .tile:focus-visible .iconCircle {
+    transform: scale(1.1);
+  }
+  .tile:focus-visible .label {
+    color: var(--accent);
+  }
+
+  /* Trigger signature icon animations:
+     1) Once after reveal (data-intro="true")
+     2) On hover / keyboard focus-visible
+     3) On mobile tap (data-playing="true") */
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .wifiDot {
+    animation: wifiPop 620ms ease both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .wifiArc1 {
+    animation: wifiPop 620ms 90ms ease both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .wifiArc2 {
+    animation: wifiPop 620ms 180ms ease both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .wifiArc3 {
+    animation: wifiPop 620ms 270ms ease both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .bolt {
+    animation: boltFlash 580ms ease both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .boltHalo {
+    animation: haloPulse 640ms ease both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .broom {
+    animation: broomSweep 680ms ease-in-out both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .spark1 {
+    animation: sparklePop 640ms 80ms ease both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .spark2 {
+    animation: sparklePop 640ms 220ms ease both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .drop {
+    animation: dropFall 760ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .ripple {
+    animation: rippleWave 760ms 180ms ease-out both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .cctvHead {
+    animation: cctvScan 950ms ease-in-out both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .cctvDot {
+    animation: wifiPop 500ms ease 2;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .bike {
+    animation: bikeRoll 780ms cubic-bezier(0.25, 0.75, 0.35, 1) both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) :is(.wheelBack, .wheelFront) {
+    animation: wheelSpin 780ms cubic-bezier(0.25, 0.75, 0.35, 1) both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .drum {
+    animation: drumSpin 820ms cubic-bezier(0.25, 0.7, 0.3, 1) both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .shirt {
+    animation: shirtSwing 860ms ease-in-out both;
+  }
+
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .steam1 {
+    animation: steamRise 900ms ease-out both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .steam2 {
+    animation: steamRise 900ms 140ms ease-out both;
+  }
+  .tile:is([data-intro="true"], [data-playing="true"], :hover, :focus-visible) .steam3 {
+    animation: steamRise 900ms 280ms ease-out both;
+  }
+}
+
+/* Desktop fine-pointer hover effects (tilt/spotlight disabled < 768px & touch) */
+@media (min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bento:has(.tile:is(:hover, :focus-visible)) .tile:not(:hover):not(:focus-visible) {
+    opacity: 0.84;
+  }
+  .tile:hover {
+    transform: var(--tilt, translateY(-5px));
+    box-shadow:
+      0 22px 42px -22px color-mix(in srgb, var(--accent) 52%, transparent),
+      0 4px 12px rgba(0, 0, 0, 0.05);
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--accent) 52%, transparent) 0%,
+      var(--edge-strong) 50%,
+      color-mix(in srgb, var(--accent) 26%, var(--accent-soft)) 100%
+    );
+  }
+  .tile:hover .spotlight {
+    opacity: 0.88;
+    transform: var(--spot, translate(-999px, -999px));
+  }
+  .tile:hover .iconCircle {
+    transform: scale(1.1);
+    box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+  .tile:hover .label {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .bgDots,
+  .bgBlob {
+    animation: none;
+  }
+  .headingInner,
+  .groupTitle,
+  .groupLine,
+  .tile {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .spotlight {
+    display: none;
+  }
+}
+
+/* Keyframes (transform & opacity only) */
+@keyframes dotsDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(18px, -14px, 0); }
+}
+
+@keyframes blobDrift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(4%, -5%, 0) rotate(-14deg); }
+}
+
+@keyframes maskSlideUp {
+  from { opacity: 0; transform: translateY(112%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes riseFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes tilePop {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes wifiPop {
+  0% { opacity: 0.22; transform: scale(0.92); }
+  55% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes boltFlash {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  25% { opacity: 0.35; transform: scale(0.92); }
+  45% { opacity: 1; transform: scale(1.1); }
+  65% { opacity: 0.5; transform: scale(0.98); }
+  82% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes haloPulse {
+  0% { opacity: 0.2; transform: scale(0.84) rotate(0deg); }
+  55% { opacity: 0.8; transform: scale(1.08) rotate(24deg); }
+  100% { opacity: 0.35; transform: scale(1) rotate(36deg); }
+}
+
+@keyframes broomSweep {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(-13deg); }
+  58% { transform: rotate(10deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes sparklePop {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes dropFall {
+  0% { transform: translateY(-4px); opacity: 0.85; }
+  48% { transform: translateY(3px); opacity: 1; }
+  75% { transform: translateY(-1px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rippleWave {
+  0% { transform: scaleX(0.45); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: scaleX(1.25); opacity: 0.25; }
+}
+
+@keyframes cctvScan {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(-14deg); }
+  68% { transform: rotate(12deg); }
+}
+
+@keyframes bikeRoll {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(4px); }
+  78% { transform: translateX(-1.5px); }
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes drumSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shirtSwing {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-10deg); }
+  50% { transform: rotate(8deg); }
+  75% { transform: rotate(-4deg); }
+}
+
+@keyframes steamRise {
+  0% { transform: translateY(3px); opacity: 0.2; }
+  45% { transform: translateY(-2px); opacity: 1; }
+  100% { transform: translateY(-5.5px); opacity: 0.35; }
+}

@@ -22,20 +22,25 @@ function ReviewCarousel({ testimonials }: { testimonials: Testimonial[] }) {
 
   useEffect(() => {
     const list = track.current!;
+    let step = 0;
+    let end = 0;
+    function trackPosition() {
+      if (step) setActive(Math.max(0, Math.min(end, Math.round(list.scrollLeft / step))));
+    }
     function measure() {
       if (list.children.length < 2) return;
-      const step = list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left;
+      step = list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left;
       if (!step) return;
-      const end = Math.round((list.scrollWidth - list.clientWidth) / step);
+      end = Math.round((list.scrollWidth - list.clientWidth) / step);
       setLast(end);
-      setActive(Math.max(0, Math.min(end, Math.round(list.scrollLeft / step))));
+      trackPosition();
     }
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    list.addEventListener("scroll", measure);
+    list.addEventListener("scroll", trackPosition);
     return () => {
       observer.disconnect();
-      list.removeEventListener("scroll", measure);
+      list.removeEventListener("scroll", trackPosition);
     };
   }, []);
 
@@ -51,9 +56,9 @@ function ReviewCarousel({ testimonials }: { testimonials: Testimonial[] }) {
       <Container>
         <SectionHeading>{t(home.reviewsHeading)}</SectionHeading>
         <ul ref={track} tabIndex={0} aria-label={t(home.reviewsHeading)}
-          className="relative mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth">
+          className="relative mt-10 flex gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth">
           {testimonials.map(({ name, role, quote }) => (
-            <li key={name} className="flex grow shrink-0 basis-full snap-start flex-col rounded-2xl bg-cream p-7 md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
+            <li key={name} className="flex grow shrink-0 basis-full flex-col rounded-2xl bg-cream p-7 md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
               <Quote aria-hidden className="mb-5 text-brand" />
               <blockquote className="mb-8 grow font-heading text-xl leading-relaxed">{quote}</blockquote>
               <p className="font-semibold text-brand">{name}</p>

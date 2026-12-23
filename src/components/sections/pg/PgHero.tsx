@@ -3,46 +3,67 @@ import type { Pg } from "@/lib/types";
 import { galleryPhotos } from "@/lib/gallery";
 import { serviceYears } from "@/lib/serviceYears";
 import { ServiceYears } from "./ServiceYears";
-import { GalleryPhoto } from "./GalleryPhoto";
+import { HeroPortrait } from "./HeroPortrait";
 import { compactPrice, newOpening } from "@/data/pg";
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
+import { AirVent, ArrowUpRight, CalendarDays, Cctv, ChevronDown, MessageCircle, Phone, Wifi } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { home, headline, heroChips, labels, site, money, visitMessage } from "@/data";
+import { home, headline, heroChips, labels, site, visitMessage } from "@/data";
 import { telLink, whatsappLink } from "@/lib/links";
+import s from "./PgHero.module.css";
+
+function HeroTitle({ title, lang }: LocaleProps & { title: string }) {
+  const words = title.split(" ");
+  const start = words.indexOf("DLF") - (lang === "en" ? 1 : 0);
+  const lines = [words.slice(0, start), words.slice(start, start + 4), words.slice(start + 4)];
+  return (
+    <h1 className={s.title} aria-label={title}>
+      {lines.map((line, index) => (
+        <span key={index} className={s.line}>
+          <span className={index === 1 ? s.mark : undefined}>
+            {line.map((word, i) => (
+              <span key={i} className={s.mask}>
+                <span style={{ animationDelay: `${160 + (i + (index ? start : 0) + (index === 2 ? 4 : 0)) * 60}ms` }}>{word}</span>
+                {" "}
+              </span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </h1>
+  );
+}
 
 export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
   const t = translator(lang);
   const photo = galleryPhotos(pg).find(item => item.available && item.category === "Rooms");
   const price = Math.min(...pg.roomTypes.map(room => room.monthlyRent));
+  const chips = [pg.theme === "mens" ? <ServiceYears key="years" opened={pg.openingDate} initial={serviceYears(pg.openingDate)} /> : t(newOpening), ...heroChips.map(t)];
   return (
-    <section data-location="hero" id="hero" data-price={t(compactPrice(price))} className="relative isolate overflow-hidden bg-linear-to-br from-cream via-accent-soft to-accent/30 py-10 md:py-20">
-      <Container className="grid items-center gap-7 md:grid-cols-[1.7fr_1fr]">
-        <div>
-          <p className="text-sm font-semibold text-accent">{pg.name} · {t(pg.tagline)}</p>
-          <h1 className="my-4 text-accent">{t(headline(pg))}</h1>
-          <p className="text-lg">{t(labels.intro)}</p>
-          <ul className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-accent">
-            <li className="rounded-full bg-cream px-3 py-1.5">
-              {pg.theme === "mens" ? <ServiceYears opened={pg.openingDate} initial={serviceYears(pg.openingDate)} /> : t(newOpening)}
-            </li>
-            {heroChips.map(chip => <li className="rounded-full bg-cream px-3 py-1.5" key={chip}>{t(chip)}</li>)}
+    <section data-location="hero" id="hero" data-price={t(compactPrice(price))} className={s.hero}>
+      <Container className={s.layout}>
+        <div className="min-w-0">
+          <p className={s.kicker}>{pg.name} · {t(pg.tagline)}</p>
+          <HeroTitle lang={lang} title={t(headline(pg))} />
+          <p className={s.intro}>{t(labels.intro)}</p>
+          <ul className={s.chips}>
+            {chips.map((chip, i) => {
+              const Icon = [CalendarDays, AirVent, Wifi, Cctv][i];
+              return <li key={i} style={{ animationDelay: `${820 + i * 65}ms` }}><span><Icon size={15} aria-hidden />{chip}</span></li>;
+            })}
           </ul>
-          <div className="mt-8 flex gap-3 font-semibold *:flex *:min-h-13 *:items-center *:justify-center *:gap-2 *:rounded-full *:px-5">
-            <a href={telLink(pg.phone)} className="bg-accent text-accent-contrast"><Phone size={17} aria-hidden />{t(home.call)}</a>
-            <a href={whatsappLink(visitMessage(pg.name), pg.whatsapp)} className="border border-accent text-accent hover:bg-cream"><MessageCircle size={17} aria-hidden />{home.whatsapp}</a>
+          <div className={s.actions}>
+            <a href={telLink(pg.phone)}><Phone size={17} aria-hidden />{t(home.call)}<ArrowUpRight size={16} aria-hidden /></a>
+            <a href={whatsappLink(visitMessage(pg.name), pg.whatsapp)}><MessageCircle size={18} aria-hidden />{home.whatsapp}</a>
           </div>
-          <div className="mt-5 flex items-center divide-x divide-accent/40 text-sm font-semibold text-accent">
-            {site.properties.map(item => <Link key={item.href} href={localPath(item.href, lang)} aria-current={pg.theme === item.theme ? "page" : undefined}
-              className="px-4 py-2 underline underline-offset-4 aria-current:no-underline">{t(item.chip)}</Link>)}
+          <div className={s.toggle}>
+            {site.properties.map(item => <Link key={item.href} href={localPath(item.href, lang)}
+              aria-current={pg.theme === item.theme ? "page" : undefined}>{t(item.chip)}</Link>)}
           </div>
         </div>
-        <div className="rounded-3xl border border-accent/15 bg-cream p-6 text-center text-accent shadow-sm">
-          {photo && <div className="mb-4"><GalleryPhoto photo={photo} hero /></div>}
-          <p className="font-medium">{t(labels.start)}</p>
-          <p className="mt-2"><strong className="font-heading text-5xl">{money(price)}</strong>{t(labels.monthly)}</p>
-        </div>
+        <HeroPortrait price={price} asset={photo?.card} alt={photo ? t(photo.alt) : ""} start={t(labels.start)} monthly={t(labels.monthly)} />
       </Container>
+      <ChevronDown className={s.cue} aria-hidden />
     </section>
   );
 }

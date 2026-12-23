@@ -27,6 +27,7 @@ About this hostel | ఈ హాస్టల్ గురించి
 Home | మొదటి పేజీ
 Gallery | ఫొటోలు
 FAQ | ప్రశ్నలు
+Back to top | పైకి వెళ్లండి
 About | మా గురించి
 Contact | సంప్రదించండి
 Men's | పురుషులకు
@@ -148,6 +149,9 @@ Lunch | మధ్యాహ్నం భోజనం
 Dinner | రాత్రి భోజనం
 Special | ప్రత్యేక వంటకం
 Advance applies | అడ్వాన్స్ చెల్లించాలి
+Electricity | కరెంట్
+Recharged by you through an app | మీరే యాప్‌లో రీచార్జ్ చేసుకోవాలి
+Before vacating | ఖాళీ చేసే ముందు
 Electricity recharged by you through an app | కరెంట్ కోసం మీరే యాప్‌లో రీచార్జ్ చేసుకోవాలి
 An advance payment is required. Ask us on WhatsApp. | అడ్వాన్స్ చెల్లించాలి. వివరాలకు WhatsAppలో అడగండి.
 Electricity is not included in rent. Residents recharge it themselves through an app. | కరెంట్ ఖర్చు అద్దెలో కలిపి లేదు. మీరే యాప్‌లో రీచార్జ్ చేసుకోవాలి.
@@ -297,6 +301,7 @@ Find answers about Wi-Fi, CCTV, water supply, tasty food and laundry at Sri Laks
 Security deposit ₹3,000 | సెక్యూరిటీ డిపాజిట్ ₹3,000
 Maintenance ₹1,000 | మెయింటెనెన్స్ ₹1,000
 15 days’ notice before vacating | ఖాళీ చేయడానికి 15 రోజుల ముందు చెప్పాలి
+15 days’ notice | 15 రోజుల నోటీసు
 Residents need to inform us 15 days before vacating. | ఖాళీ చేయడానికి 15 రోజుల ముందు మాకు చెప్పాలి.
 The security deposit is ₹3,000. | సెక్యూరిటీ డిపాజిట్ ₹3,000.
 The maintenance charge is ₹1,000. Ask us on WhatsApp. | మెయింటెనెన్స్ ₹1,000. వివరాలకు WhatsAppలో అడగండి.

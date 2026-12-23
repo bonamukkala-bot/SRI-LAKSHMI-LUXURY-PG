@@ -103,7 +103,7 @@ function ChatPanel({ questions, save, close, answers, setAnswers }: Props) {
 
   const hidden = reduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.97 };
   return (
-    <motion.dialog data-location="chatbot" data-clarity-mask="true" ref={dialog} aria-labelledby="chat-title" data-lenis-prevent
+    <motion.dialog data-location="chatbot" data-clarity-mask="true" ref={dialog} aria-labelledby="chat-title"
       initial={hidden} animate={{ opacity: 1, y: 0, scale: 1 }} exit={hidden}
       transition={{ duration: reduced ? 0 : 0.2 }}
       data-theme={theme && theme + "s"}

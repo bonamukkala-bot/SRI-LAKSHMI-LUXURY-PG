@@ -11,7 +11,7 @@ export function ScrollReveal({ children, delay = 0, className }: {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) return;
+    if (reduced.matches || scope.current.closest("main[data-theme],main[data-location='gallery_page'],main[data-location='contact_page'],section:not(:first-of-type)")) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();

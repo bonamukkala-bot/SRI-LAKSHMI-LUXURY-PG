@@ -109,7 +109,7 @@ a[lang="te"] { font-family: var(--telugu), sans-serif; }
     align-items: center;
   }
   address { overflow-wrap: anywhere; }
-  main[data-theme] :focus-visible { scroll-margin-top: 3.5rem; }
+
   dialog { overscroll-behavior: contain; }
   html.scroll-locked, html.scroll-locked body { overflow: hidden; }
   body {

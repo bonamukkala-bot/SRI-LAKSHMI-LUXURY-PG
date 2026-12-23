@@ -1,27 +1,82 @@
-import { translator, type LocaleProps } from "@/data/language";
-import { Brush, Cctv, Droplets, Shirt, Utensils, Motorbike, WashingMachine, Wifi, Zap } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Container } from "@/components/ui/Container";
 import { amenities, groups } from "@/data/amenities";
-import { PgSection } from "./PgSection";
+import { translator, type LocaleProps } from "@/data/language";
+import { sections } from "@/data/pg";
+import { AmenityIcon, type AmenityIconKey } from "./AmenityIcon";
+import { AmenitiesMotion } from "./AmenitiesMotion";
+import s from "./AmenitiesGrid.module.css";
 
-const icons = { Brush, Cctv, Droplets, Shirt, Utensils, Motorbike, WashingMachine, Wifi, Zap };
+const groupClasses: Record<(typeof groups)[number]["title"], { outer: string; list: string }> = {
+  Comfort: { outer: s.groupComfort, list: s.tilesComfort },
+  Laundry: { outer: s.groupLaundry, list: s.tilesLaundry },
+  Food: { outer: s.groupFood, list: s.tilesFood },
+  "Safety and parking": { outer: s.groupSafety, list: s.tilesSafety },
+};
+
+const tileClasses: Partial<Record<AmenityIconKey, string>> = {
+  Wifi: `${s.tileWideMobile} ${s.tileWifi}`,
+  Droplets: `${s.tileWideMobile} ${s.tileWater}`,
+  Utensils: `${s.tileWideMobile} ${s.tileFood}`,
+};
 
 export function AmenitiesGrid({ lang }: LocaleProps) {
   const t = translator(lang);
+  let staggerIndex = 0;
+
   return (
-    <PgSection lang={lang} id="amenities">
-      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-        {groups.map(group => (
-          <div key={group.title}>
-            <h3 className="mb-3 text-xl text-accent">{t(group.title)}</h3>
-            <ul className="space-y-3 text-sm">
-              {group.icons.map(key => {
-                const Icon = icons[key];
-                return <li className="flex items-center gap-2" key={key}><Icon aria-hidden size={18} className="shrink-0 text-accent" />{t(amenities.find(a => a.icon === key)?.name ?? "")}</li>;
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </PgSection>
+    <AmenitiesMotion>
+      <div className={s.bgDots} aria-hidden="true" />
+      <div className={s.bgBlob} aria-hidden="true" />
+      <Container>
+        <h2 className={s.headingMask}>
+          <span className={s.headingInner}>{t(sections.amenities)}</span>
+        </h2>
+
+        <div className={s.bento}>
+          {groups.map((group, groupIndex) => {
+            const cls = groupClasses[group.title];
+            return (
+              <div
+                key={group.title}
+                className={`${s.group} ${cls.outer}`}
+                style={{ "--g": groupIndex } as CSSProperties}
+              >
+                <div className={s.groupHeader}>
+                  <h3 className={s.groupTitle}>{t(group.title)}</h3>
+                  <span className={s.groupLine} aria-hidden="true" />
+                </div>
+
+                <ul className={`${s.tiles} ${cls.list}`}>
+                  {group.icons.map(key => {
+                    const name = amenities.find(a => a.icon === key)?.name ?? "";
+                    const index = staggerIndex++;
+                    const extraClass = tileClasses[key] ?? "";
+                    return (
+                      <li
+                        key={key}
+                        tabIndex={0}
+                        data-amenity-tile
+                        data-icon={key}
+                        className={`${s.tile} ${extraClass}`}
+                        style={{ "--i": index } as CSSProperties}
+                      >
+                        <div className={s.tileInner}>
+                          <div className={s.spotlight} aria-hidden="true" />
+                          <span className={s.iconCircle} aria-hidden="true">
+                            <AmenityIcon icon={key} />
+                          </span>
+                          <span className={s.label}>{t(name)}</span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </Container>
+    </AmenitiesMotion>
   );
 }

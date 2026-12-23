@@ -10,11 +10,11 @@ export function CommuteStrip({ routes, lang }: LocaleProps & { routes: Commute[]
   return (
     <div className="mb-8">
       <h3 className="mb-3 text-2xl">{t(commuteCopy.heading)}</h3>
-      <ul className="-mx-1 flex snap-x gap-3 overflow-x-auto p-1 lg:grid lg:grid-cols-4">
+      <ul className="-mx-1 flex gap-3 overflow-x-auto p-1 lg:grid lg:grid-cols-4">
         {routes.map(route => {
           const Icon = route.mode === "walk" ? Footprints : Car;
           return (
-            <li key={route.name} className="w-60 shrink-0 snap-center lg:w-auto">
+            <li key={route.name} className="w-60 shrink-0 lg:w-auto">
               <a href={route.mapsUrl} target="_blank" rel="noopener noreferrer" data-place={route.name}
                 onFocus={event => event.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" })}
                 className="relative flex h-full flex-col gap-3 rounded-2xl border border-border bg-white/70 p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">

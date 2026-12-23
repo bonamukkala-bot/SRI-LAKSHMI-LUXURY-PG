@@ -13,7 +13,7 @@ export function PgContactCta({ lang, pg }: LocaleProps & { pg: Pg }) {
       <Container>
         <ScrollReveal>
           <p className="mb-4 font-semibold uppercase tracking-widest sm:text-xs">{t(labels.contact)}</p>
-          <h2>{pg.name}</h2>
+          <h2><span className="heading-inner">{pg.name}</span></h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3 font-semibold *:inline-flex *:items-center *:gap-2 *:rounded-full *:border *:px-5 *:py-3 *:focus-visible:outline-white">
             <a href={telLink(pg.phone)} className="bg-cream text-accent"><Phone size={17} aria-hidden />{t(home.call)}</a>
             <a href={whatsappLink(visitMessage(pg.name), pg.whatsapp)}><MessageCircle size={17} aria-hidden />{home.whatsapp}</a>

@@ -1,0 +1,126 @@
+/* Reserve both bars for history restores, when scrolling up brings the header back. */
+html { scroll-padding-top: 4.5rem }
+html:has([data-section-nav]) { scroll-padding-top: 7.25rem }
+[data-section-nav] a:first-of-type { margin-left: auto }
+[data-section-nav] a:last-of-type { margin-right: auto }
+html:has(header:focus-within) [data-section-nav] { top: 4.5rem }
+@media (min-width: 64rem) {
+  html:has([data-section-nav]) { scroll-padding-top: 8rem }
+}
+
+.scroll-tools > span {
+  position: fixed;
+  z-index: 41;
+  inset: var(--nav-offset,4.5rem) 0 auto;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@media (min-width:64rem) { .scroll-tools > span { top: 4.5rem } }
+.scroll-tools button {
+  position: fixed;
+  right: .35rem;
+  bottom: calc(4rem + env(safe-area-inset-bottom));
+  z-index: 29;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--cream);
+  box-shadow: 0 3px 16px #0002, inset 0 0 0 2px var(--accent-soft);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (min-width:48rem) {
+  .scroll-tools button { right: 1.6rem; bottom: 6.25rem }
+}
+.scroll-tools[data-visible] button { opacity: 1; pointer-events: auto }
+.scroll-tools[data-obstructed] button:not(:focus-visible) { opacity: 0; pointer-events: none }
+.scroll-tools button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.scroll-tools i { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%) }
+.scroll-tools i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid;
+  border-radius: 50%;
+  clip-path: inset(0 50% 0 0);
+  transform: rotate(min(var(--angle,0deg),180deg));
+}
+.scroll-tools i + i { transform: rotate(180deg) }
+.scroll-tools i + i::before { transform: rotate(max(0deg,var(--angle,0deg) - 180deg)) }
+
+main > section:not(:first-of-type,#overview,#hero) {
+  position: relative;
+  isolation: isolate;
+}
+main > section:not(:first-of-type,#overview,#hero)::before,
+main > section:not(:first-of-type,#overview,#hero)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2rem;
+  border-radius: 0 0 70% 30% / 0 0 100% 65%;
+  background: linear-gradient(125deg,var(--accent-soft),transparent);
+  opacity: .5;
+}
+main > section:nth-of-type(odd)::before { transform: scaleX(-1) }
+main > section:not(:first-of-type,#overview,#hero)::after {
+  top: 1rem;
+  height: min(24rem, 80%);
+  background: radial-gradient(ellipse at 90% 42%,var(--accent-soft),transparent 54%);
+  opacity: .28;
+}
+main > section:nth-of-type(even)::after {
+  background: radial-gradient(ellipse at 10% 50%,var(--accent-soft),transparent 54%);
+}
+h2:has(> .heading-inner) { overflow: clip; overflow-clip-margin: .22em }
+.heading-inner { display: block }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(:has(:target)) { scroll-behavior: smooth }
+
+  .scroll-tools button { transition: opacity .22s }
+  .anchor-arrival { position: relative }
+  .anchor-arrival::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 4rem;
+    height: 3px;
+    background: currentColor;
+    transform-origin: left;
+    animation: land-here .85s both;
+  }
+  .text-center .anchor-arrival::after,.anchor-arrival.text-center::after { left: calc(50% - 2rem) }
+  @supports (animation-timeline: view()) {
+    main > section:not(:first-of-type,#overview,#hero)::after {
+      animation: section-drift linear both;
+      animation-timeline: view();
+    }
+    @media (min-width: 768px) {
+      [data-room-motion] {
+        animation: room-drift linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+}
+@keyframes land-here {
+  from { transform: scaleX(0); opacity: 0 }
+  35%,65% { transform: scaleX(1); opacity: 1 }
+  to { transform: scaleX(.8); opacity: 0 }
+}
+@keyframes section-drift { from { transform: translateY(7px) } to { transform: translateY(-7px) } }
+@keyframes room-drift {
+  from { transform: scale(1.08) translateY(-2.5%) }
+  to { transform: scale(1.08) translateY(2.5%) }
+}

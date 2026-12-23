@@ -35,3 +35,10 @@ export const charges = [
   "Advance applies", "Electricity recharged by you through an app",
   `${noticeDays} days’ notice before vacating`,
 ];
+
+export const chargeTileCopy = {
+  electricity: "Electricity",
+  electricityValue: "Recharged by you through an app",
+  beforeVacating: "Before vacating",
+  noticeValue: `${noticeDays} days’ notice`,
+};

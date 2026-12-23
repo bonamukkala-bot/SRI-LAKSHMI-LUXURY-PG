@@ -11,10 +11,10 @@ export function PgSection({ lang, id, title, children }: LocaleProps & {
 }) {
   const t = translator(lang);
   return (
-    <section id={id} className="scroll-mt-14 border-t border-border py-14 md:py-20">
+    <section id={id} className="py-14 md:py-20">
       <Container>
         <ScrollReveal>
-          <h2 className="mb-8 text-accent">{t(title ?? sections[id])}</h2>
+          <h2 className="mb-8 text-accent"><span className="heading-inner">{t(title ?? sections[id])}</span></h2>
           {children}
         </ScrollReveal>
       </Container>

@@ -9,7 +9,7 @@ export function FinalCta({ lang }: LocaleProps) {
   return (
     <section data-location="final_cta" className="bg-brand py-16 text-cream md:py-24">
       <Container className="text-center">
-        <h2>{t(home.ctaHeading)}</h2>
+        <h2><span className="heading-inner">{t(home.ctaHeading)}</span></h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-semibold *:inline-flex *:min-h-13 *:items-center *:justify-center *:gap-2 *:rounded-full *:px-6 *:focus-visible:outline-cream">
           <a href={telLink()} className="bg-cream text-brand hover:bg-white">
             <Phone size={18} aria-hidden />{t(home.call)}

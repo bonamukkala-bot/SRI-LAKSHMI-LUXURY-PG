@@ -1,0 +1,198 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--accent);
+  background: linear-gradient(115deg,var(--cream) 12%,white 56%,var(--accent-soft));
+  --edge: color-mix(in srgb,var(--accent) 18%,transparent);
+  --play: running;
+}
+.hero[data-paused="true"] { --play: paused }
+.hero::before,.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 72%;
+  height: 110%;
+  background: radial-gradient(ellipse,var(--accent-soft),transparent 69%);
+  top: -38%;
+  left: -22%;
+}
+.hero::after {
+  top: 18%;
+  left: 38%;
+  background: radial-gradient(ellipse,var(--edge),transparent 68%);
+}
+.layout {
+  display: grid;
+  align-items: center;
+  gap: 2.25rem;
+  padding-block: 2rem 4.5rem;
+}
+.kicker,.chips li > span,.actions a,.toggle a {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.kicker::before { content: ""; width: 1.75rem; height: 2px; background: currentColor; flex: none }
+.title {
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(1.88rem,8.55vw,3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.hero:lang(te) .title { font-size: clamp(1.65rem,7vw,2.6rem) !important }
+.line { display: block }
+.mark { position: relative; display: inline-block }
+.mark::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -.08em;
+  height: .14em;
+  border-top: .067em solid;
+  border-radius: 50%;
+  transform-origin: left;
+  opacity: .68;
+}
+.mask { display: inline-block; overflow: clip; vertical-align: top; padding: .17em .05em; margin: -.17em -.05em }
+.mask + .mask { margin-left: .16em }
+.mask > span { display: inline-block }
+.intro { max-width: 32rem; color: var(--ink); line-height: 1.6 }
+.chips,.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.15rem }
+.chips li:nth-child(2) { order: 2 }
+.chips li:nth-child(4) { order: 3 }
+.chips li > span {
+  font-size: .8rem;
+  border-radius: 2rem;
+  padding: .42rem .58rem;
+  border: 1px solid var(--edge);
+  background: #ffffffa8;
+}
+.actions { margin: 1.5rem 0 1rem; gap: .75rem }
+.actions a,.toggle,.toggle::before,.toggle a { border-radius: 3rem }
+.actions a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 3.1rem;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+}
+.actions a:first-child { background: var(--accent); color: white }
+.toggle {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(2,1fr);
+  background: var(--accent-soft);
+  padding: 4px;
+}
+.toggle::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  background: white;
+  box-shadow: 0 2px 6px #0001;
+  z-index: -1;
+}
+.toggle:has(a:last-child[aria-current])::before { transform: translateX(100%) }
+.toggle a { justify-content: center; min-height: 36px; padding-inline: .95rem }
+.hero a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.portrait { position: relative; width: min(94%,430px); margin-inline: auto }
+.arch {
+  position: relative;
+  aspect-ratio: 1.42;
+  border-radius: 50% 50% 7% 7% / 55% 55% 7% 7%;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px #ffffffcf,0 0 0 7px var(--edge),0 25px 55px -22px var(--edge);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover }
+.float { position: absolute; right: -4%; bottom: -2rem }
+.price {
+  position: relative;
+  background: #fffffff0;
+  border: 1px solid white;
+  border-radius: 1.2rem;
+  padding: .85rem 1.35rem;
+  font-size: .875rem;
+  font-weight: 600;
+  box-shadow: 0 12px 35px -10px var(--edge);
+}
+.price strong { display: inline-grid; }
+.price strong > span { grid-area: 1 / 1 }
+.price strong > span:first-child { opacity: 0 }
+.price strong { font: 500 2rem/1.2 var(--font-heading); font-variant-numeric: tabular-nums; margin-right: .2rem }
+.cue { display: none }
+
+@media (min-width:768px) {
+  .layout { grid-template-columns: 1.22fr 1fr; gap: 4%; padding-block: clamp(3rem,7vh,5rem) }
+  .title { font-size: clamp(2rem,4.15vw,3.35rem) }
+  .hero:lang(te) .title { font-size: clamp(1.4rem,2.88vw,2.32rem) !important }
+  .portrait { width: 94%; max-width: 448px }
+  .arch { aspect-ratio: .98; border-radius: 50% 50% 7% 7% / 49% 49% 7% 7% }
+  .price { padding: 1rem 1.6rem; backdrop-filter: blur(14px); background: #ffffffe6 }
+  .price strong {  font-size: clamp(2rem,3.3vw,2.65rem) }
+  .cue { display: block; position: absolute; bottom: .85rem; left: calc(50% - 12px) }
+}
+@media (min-width: 1100px) {
+  .chips li:nth-child(2) { order: 0 }
+  .chips li > span { gap: .32rem; padding-inline: .5rem }
+}
+@media (max-width: 767px) {
+  .layout { gap: 1.65rem; padding-block: 1.6rem 4rem }
+  .actions { margin: 1.1rem 0 .8rem }
+  .chips { margin-top: .9rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before,.hero::after { animation: drift 16s ease-in-out infinite alternate; animation-play-state: var(--play) }
+  .hero::after { animation-direction: alternate-reverse; animation-duration: 19s }
+  .kicker,.intro,.actions,.toggle { animation: rise .5s both }
+  .mask > span { animation: reveal .55s cubic-bezier(.2,.75,.25,1) backwards }
+
+  .intro { animation-delay: .72s }
+  .chips li { animation: pop .42s backwards }
+  .actions,.toggle { animation-delay: 1s }
+  .chips li > span { transition: transform .25s }
+  .chips li:is(:hover,:active) > span { transform: translateY(-3px); background: white }
+  .chips li:is(:hover,:active) svg { animation: wiggle .45s }
+}
+@media (min-width:769px) and (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .mark::after { animation: draw .65s .93s backwards }
+  .portrait { transition: transform .25s ease-out }
+  .arch img { animation: zoom 18s ease-in-out infinite alternate }
+  .float { animation: float 6s ease-in-out infinite }
+  .cue { animation: float 2.4s ease-in-out infinite }
+  .arch img,.float,.cue { animation-play-state: var(--play) }
+  .arch::after,.price::before,.actions a::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    transition: opacity .3s,transform .45s;
+  }
+  .arch::after { background: linear-gradient(115deg,transparent 33%,#fff4,transparent 66%); transform: translateX(var(--glare,0)) }
+  .portrait:hover .arch::after,.price:hover::before { opacity: 1 }
+  .price::before { border-radius: inherit; box-shadow: 0 16px 36px var(--edge) }
+  .price,.actions a,.actions svg,.toggle::before { transition: transform .3s }
+  .price:hover { transform: translateY(-5px) }
+  .actions a::before { z-index: -1; opacity: 1; background: var(--accent); transform: translateX(-105%) }
+  .actions a:first-child::before { background: linear-gradient(110deg,transparent 25%,#fff5,transparent 75%) }
+  .actions a:first-child:hover::before { transform: translateX(105%) }
+  .actions a:first-child:hover svg:last-child { transform: translate(3px,-3px) }
+  
+  .actions a:last-child::before { background: var(--accent-soft) }
+  .actions a:last-child:hover::before { transform: translateX(0) }
+  .actions a:active { transform: scale(.96) }
+  .toggle:has(a:first-child:is(:hover,:focus-visible))::before { transform: translateX(0) }
+  .toggle:has(a:last-child:is(:hover,:focus-visible))::before { transform: translateX(100%) }
+}
+@keyframes drift { to { transform: translate(24%,18%) } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) } }
+@keyframes reveal { from { transform: translateY(130%) } }
+@keyframes draw { from { transform: scaleX(0) } }
+@keyframes pop { from { transform: scale(.9); opacity: 0 } 75% { transform: scale(1.035) } }
+@keyframes wiggle { 35% { transform: rotate(-12deg) } 70% { transform: rotate(9deg) } }
+@keyframes zoom { to { transform: scale(1.045) } }
+@keyframes float { 50% { transform: translateY(-5px) } }

@@ -1,0 +1,440 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.headingWrap {
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.headingMask {
+  overflow: clip;
+  overflow-clip-margin: 0.25em;
+  color: var(--accent);
+}
+
+.headingInner {
+  display: block;
+}
+
+.headingLine {
+  display: block;
+  width: clamp(3.5rem, 7vw, 5.5rem);
+  height: 3px;
+  margin-top: 0.65rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent-soft) 95%, transparent));
+  transform-origin: left;
+}
+
+/* Gallery Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* Gallery Card Button */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  border-radius: 1.15rem;
+  text-align: left;
+  color: var(--accent);
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.72, 0.24, 1),
+    opacity 240ms ease;
+}
+
+.card:active {
+  transform: scale(0.972);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Photo Frame */
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    color-mix(in srgb, var(--accent) 45%, transparent)
+  );
+  box-shadow: 0 10px 24px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: box-shadow 300ms cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+.frameLarge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(64dvh, calc(100dvh - 11.5rem));
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--cream);
+}
+
+/* Inner parallax host (never conflicts with hover zoom on img) */
+.parallax {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photoLarge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--cream);
+}
+
+/* Bottom gradient scrim + expand icon on hover/focus */
+.scrim {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 22, 18, 0.56) 0%, rgba(16, 22, 18, 0.14) 38%, transparent 70%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.expandBadge {
+  position: absolute;
+  pointer-events: none;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--accent);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft moving light glare across photo (desktop fine pointer only) */
+.glare {
+  position: absolute;
+  pointer-events: none;
+  top: -120px;
+  left: -120px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.1) 42%, transparent 72%);
+  opacity: 0;
+  transform: translate(-999px, -999px);
+  transition: opacity 260ms ease;
+}
+
+/* Caption below photo with sliding underline highlight */
+.caption {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.65rem;
+  padding-bottom: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  transition: color 220ms ease;
+}
+
+.caption::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(html[lang="te"]) .caption {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Tabpanel quick cross-fade when switching tabs on /gallery */
+.tabPanel {
+  animation: panelFade 280ms ease-out;
+}
+
+/* Lightbox dialog transitions */
+.dialog {
+  margin: auto;
+  width: 94vw;
+  max-width: 56rem;
+  border-radius: 1.5rem;
+  background: var(--cream);
+  padding: 0.85rem;
+  color: var(--accent);
+  box-shadow: 0 28px 80px -24px rgba(0, 0, 0, 0.55);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialog::backdrop {
+  background: rgba(12, 16, 14, 0.78);
+  transition: opacity 220ms ease;
+  opacity: 1;
+}
+
+.dialog[data-state="closing"],
+.dialog[data-state="closing"]::backdrop {
+  opacity: 0;
+}
+
+.dialog[data-state="closing"] {
+  transform: scale(0.96);
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slideInNext {
+  animation: slideFromRight 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slideInPrev {
+  animation: slideFromLeft 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------- Scroll & Reveal Animations ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Heading masked slide-up + accent line draw */
+  .section[data-armed="true"]:not([data-shown="true"]) .headingInner {
+    opacity: 0;
+    transform: translateY(112%);
+  }
+  .section[data-armed="true"]:not([data-shown="true"]) .headingLine {
+    transform: scaleX(0);
+  }
+  .section[data-shown="true"] .headingInner {
+    animation: maskSlideUp 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .section[data-shown="true"] .headingLine {
+    animation: lineDraw 560ms 140ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  /* Card staggered reveal with soft bottom-to-top clip-path unveil */
+  .card[data-armed="true"]:not([data-revealed="true"]) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .card[data-armed="true"]:not([data-revealed="true"]) .frame {
+    clip-path: inset(100% 0 0 0 round 1.1rem);
+  }
+  .card[data-armed="true"]:not([data-revealed="true"]) .caption {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .card[data-revealed="true"] {
+    animation: cardRise 480ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation-delay: calc(var(--stagger, 0) * 70ms);
+  }
+  .card[data-revealed="true"] .frame {
+    animation: clipUnveil 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--stagger, 0) * 70ms);
+  }
+  .card[data-revealed="true"] .caption {
+    animation: captionFade 380ms ease-out both;
+    animation-delay: calc(200ms + var(--stagger, 0) * 70ms);
+  }
+
+  /* Subtle CSS scroll-driven parallax inside frame (tablet & desktop only) */
+  @media (min-width: 768px) {
+    @supports (animation-timeline: view()) {
+      .parallax {
+        animation: frameParallax linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  /* Keyboard focus matches hover highlight */
+  .card:focus-visible .frame {
+    box-shadow: 0 22px 42px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .card:focus-visible .photo {
+    transform: scale(1.08);
+  }
+  .card:focus-visible .scrim,
+  .card:focus-visible .expandBadge {
+    opacity: 1;
+  }
+  .card:focus-visible .expandBadge {
+    transform: scale(1);
+  }
+  .card:focus-visible .caption {
+    color: var(--accent);
+  }
+  .card:focus-visible .caption::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Desktop fine-pointer hover effects (disabled on mobile & touch) */
+@media (min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .grid:has(.card:is(:hover, :focus-visible)) .card:not(:hover):not(:focus-visible) {
+    opacity: 0.8;
+  }
+  .card:hover {
+    transform: var(--tilt, translateY(-5px));
+  }
+  .card:hover .frame {
+    box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--accent) 58%, transparent);
+  }
+  .card:hover .photo {
+    transform: scale(1.08);
+  }
+  .card:hover .scrim,
+  .card:hover .expandBadge {
+    opacity: 1;
+  }
+  .card:hover .expandBadge {
+    transform: scale(1);
+  }
+  .card:hover .glare {
+    opacity: 0.9;
+    transform: var(--glare, translate(-999px, -999px));
+  }
+  .card:hover .caption {
+    color: var(--accent);
+  }
+  .card:hover .caption::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Reduced motion & no-JS guarantees */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .headingInner,
+  .headingLine,
+  .card,
+  .frame,
+  .parallax,
+  .caption,
+  .tabPanel,
+  .slideInNext,
+  .slideInPrev {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .glare,
+  .expandBadge,
+  .scrim {
+    display: none;
+  }
+  .dialog {
+    transform: none !important;
+    transition: opacity 160ms ease !important;
+  }
+}
+
+@keyframes maskSlideUp {
+  from { opacity: 0; transform: translateY(112%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clipUnveil {
+  from { clip-path: inset(100% 0 0 0 round 1.1rem); }
+  to { clip-path: inset(0 0 0 0 round 1.1rem); }
+}
+
+@keyframes captionFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes frameParallax {
+  from { transform: scale(1.1) translateY(-3.2%); }
+  to { transform: scale(1.1) translateY(3.2%); }
+}
+
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
