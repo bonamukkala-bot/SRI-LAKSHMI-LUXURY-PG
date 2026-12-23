@@ -307,10 +307,10 @@
   margin-right: auto;
 }
 @media (max-width: 767px) {
-  /* Reserve bottom bar + floating button clearance so footer text and links stay unobstructed. */
+  /* Reserve only the mobile bar height + safe area within the footer background. */
   .content {
     padding-right: 1.25rem;
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
   .base p {
     width: 100%;
@@ -329,7 +329,7 @@
   .content {
     --controls: 12.5rem;
     max-width: 92rem;
-    padding: 3.5rem var(--controls) 5rem max(4vw, 5.5rem);
+    padding: 3rem var(--controls) 1.5rem max(4vw, 5.5rem);
   }
   .content:lang(te) {
     --controls: 15.5rem;
@@ -351,7 +351,7 @@
 }
 @media (min-width: 1100px) {
   .content {
-    padding-block: 4rem 5rem;
+    padding-block: 3.5rem 1.5rem;
   }
   .columns {
     grid-template-columns: minmax(13.5rem, 1fr) 2.5fr minmax(8rem, 0.66fr);
@@ -368,7 +368,7 @@
     min-height: 42px;
   }
   .base {
-    margin-top: 2.75rem;
+    margin-top: 2rem;
   }
 }
 @media (min-width: 1320px) {

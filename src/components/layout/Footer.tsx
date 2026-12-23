@@ -104,13 +104,6 @@ export function Footer({ lang }: LocaleProps) {
               <ArrowUp size={16} aria-hidden />
             </a>
           </div>
-          <p
-            aria-hidden="true"
-            data-motion
-            className="pointer-events-none mt-8 select-none overflow-hidden text-center font-heading text-[clamp(3rem,11vw,8.5rem)] leading-none tracking-[-0.04em] text-brand/[0.06]"
-          >
-            {site.shortName}
-          </p>
         </div>
       </ClosingMotion>
     </footer>
