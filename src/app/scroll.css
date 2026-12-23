@@ -19,10 +19,17 @@ html:has(header:focus-within) [data-section-nav] { top: 4.5rem }
   pointer-events: none;
 }
 @media (min-width:64rem) { .scroll-tools > span { top: 4.5rem } }
+/* Coordinate mobile bottom bar height with floating chatbot & back-to-top controls. */
+:root { --mobile-bar-offset: 0px }
+@media (max-width: 767px) {
+  html[data-mobile-bar="visible"] { --mobile-bar-offset: 64px }
+}
+
 .scroll-tools button {
   position: fixed;
-  right: .35rem;
-  bottom: calc(4rem + env(safe-area-inset-bottom));
+  left: 12px;
+  right: auto;
+  bottom: calc(var(--mobile-bar-offset, 0px) + 12px + env(safe-area-inset-bottom));
   z-index: 29;
   display: grid;
   place-items: center;
@@ -36,9 +43,11 @@ html:has(header:focus-within) [data-section-nav] { top: 4.5rem }
   opacity: 0;
 }
 @media (min-width:48rem) {
-  .scroll-tools button { right: 1.6rem; bottom: 6.25rem }
+  /* Bottom-left on desktop so only WhatsApp + Ask us sit on the right edge. */
+  .scroll-tools button { left: 24px; right: auto; bottom: 24px }
 }
 .scroll-tools[data-visible] button { opacity: 1; pointer-events: auto }
+html.scroll-locked .scroll-tools button { opacity: 0; pointer-events: none }
 .scroll-tools[data-obstructed] button:not(:focus-visible) { opacity: 0; pointer-events: none }
 .scroll-tools button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 .scroll-tools i { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%) }
@@ -87,7 +96,7 @@ h2:has(> .heading-inner) { overflow: clip; overflow-clip-margin: .22em }
 @media (prefers-reduced-motion:no-preference) {
   html:not(:has(:target)) { scroll-behavior: smooth }
 
-  .scroll-tools button { transition: opacity .22s }
+  .scroll-tools button { transition: opacity .22s, bottom .22s var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) }
   .anchor-arrival { position: relative }
   .anchor-arrival::after {
     content: "";

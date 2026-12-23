@@ -1,5 +1,34 @@
 .launcher {
-  transition: transform 200ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)), filter 200ms ease;
+  transition:
+    bottom 220ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 200ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 180ms ease,
+    filter 200ms ease;
+}
+
+@media (max-width: 767px) {
+  .launcher {
+    right: 12px;
+    bottom: calc(var(--mobile-bar-offset, 0px) + 12px + env(safe-area-inset-bottom));
+  }
+  .launcher[data-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Stack directly above the 56px floating WhatsApp button (24px bottom + 56px + 16px gap). */
+  .launcher {
+    right: 24px;
+    bottom: 96px;
+  }
+  .launcher[data-desktop-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
 }
 
 .launcher:active {
@@ -21,36 +50,57 @@
 .teaser {
   position: fixed;
   z-index: 30;
-  right: 1rem;
-  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  right: 12px;
+  bottom: calc(var(--mobile-bar-offset, 0px) + 72px + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  max-width: min(17rem, calc(100vw - 2rem));
-  padding: 0.55rem 0.65rem 0.55rem 0.9rem;
+  gap: 0.25rem;
+  max-width: min(17.5rem, calc(100vw - 24px));
+  padding: 0.55rem 0.25rem 0.55rem 0.9rem;
   border-radius: 1.15rem;
   border: 1px solid var(--border);
   background: var(--cream);
   color: var(--ink);
   box-shadow: 0 14px 32px -18px #14533f55;
+  transition: bottom 220ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
   animation: teaserIn 300ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
+/* Pointer tail aiming down at the chatbot launcher */
+.teaser::after {
+  content: "";
+  position: absolute;
+  right: 19px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  background: var(--cream);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
 @media (min-width: 768px) {
+  /* Above the Ask us button (96px bottom + ~60px height + 14px gap). */
   .teaser {
-    right: 1.5rem;
-    bottom: 8.75rem;
+    right: 24px;
+    bottom: 170px;
+  }
+  .teaser::after {
+    right: 32px;
   }
 }
 
 .teaserText {
   min-width: 0;
-  min-height: 0;
-  padding: 0;
+  min-height: 44px;
+  padding: 0.15rem 0;
+  display: flex;
+  align-items: center;
   text-align: left;
   font-size: 0.84rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--ink);
 }
 
@@ -58,11 +108,19 @@
   display: grid;
   place-items: center;
   flex: none;
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  color: var(--brand);
+}
+
+.teaserCloseDot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--brand);
 }
 
 @keyframes breathe {
@@ -76,6 +134,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .teaser {
+    transition: none !important;
+  }
   .launcher[data-pulse="true"]::after,
   .teaser {
     animation: none !important;

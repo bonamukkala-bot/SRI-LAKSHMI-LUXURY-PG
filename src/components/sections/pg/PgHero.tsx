@@ -6,7 +6,7 @@ import { buildingAlt } from "@/data/pg";
 import { serviceYears } from "@/lib/serviceYears";
 import { ServiceYears } from "./ServiceYears";
 import { HeroPortrait } from "./HeroPortrait";
-import { compactPrice, newOpening } from "@/data/pg";
+import { newOpening } from "@/data/pg";
 import Link from "next/link";
 import { AirVent, ArrowUpRight, CalendarDays, Cctv, ChevronDown, MessageCircle, Phone, Wifi } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -43,7 +43,7 @@ export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
   const price = Math.min(...pg.roomTypes.map(room => room.monthlyRent));
   const chips = [pg.theme === "mens" ? <ServiceYears key="years" opened={pg.openingDate} initial={serviceYears(pg.openingDate)} /> : t(newOpening), ...heroChips.map(t)];
   return (
-    <section data-location="hero" id="hero" data-price={t(compactPrice(price))} className={s.hero}>
+    <section data-location="hero" id="hero" className={s.hero}>
       <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 767.98px)" imageSrcSet={photo.mobile.avif} imageSizes={sizes} />
       <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(min-width: 768px)" imageSrcSet={photo.desktop.avif} imageSizes={sizes} />
       <div className={s.panel}>

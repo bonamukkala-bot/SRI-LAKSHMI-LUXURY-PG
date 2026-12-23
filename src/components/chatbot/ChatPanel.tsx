@@ -107,7 +107,7 @@ function ChatPanel({ questions, save, close, answers, setAnswers }: Props) {
       initial={hidden} animate={{ opacity: 1, y: 0, scale: 1 }} exit={hidden}
       transition={{ duration: reduced ? 0 : 0.2 }}
       data-theme={theme && theme + "s"}
-      className={"fixed font-body inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-cream text-base leading-relaxed text-ink shadow-2xl backdrop:bg-black/30 md:inset-auto md:right-6 md:bottom-6 md:h-[min(720px,90dvh)] md:w-[424px] md:rounded-3xl"}
+      className={"fixed font-body inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-cream text-base leading-relaxed text-ink shadow-2xl backdrop:bg-black/30 md:inset-auto md:right-6 md:bottom-[172px] md:h-[min(640px,calc(100dvh-196px))] md:w-[424px] md:rounded-3xl"}
       onCancel={event => { event.preventDefault(); close(); }}
       onClick={event => { if (event.target === event.currentTarget) close(); }}
       onKeyDown={containTab}>

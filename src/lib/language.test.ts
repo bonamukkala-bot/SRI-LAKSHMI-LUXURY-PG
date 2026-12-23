@@ -2,7 +2,7 @@ import { existsSync, writeFileSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { languageNames, languageOf, localPath, translate, translations, translator } from "@/data/language";
 import { home, pgs, choices, site, navigation, pages, allLabel, siteFaqs, chatbotKnowledge, labels,
-  sections, heroChips, newOpening, serviceSuffix, mealLabels, foodCopy, foodItems, foodAnswer, compactPrice,
+  sections, heroChips, newOpening, serviceSuffix, mealLabels, foodCopy, foodItems, foodAnswer,
   headline, mapTitle, startingPrice, roomSummary, openedFor, rentFor, amenitiesFor } from "@/data";
 import { groups } from "@/data/amenities";
 import { terms, charges } from "@/data/shared";
@@ -46,7 +46,6 @@ it("covers every English display value or explicitly preserves it", () => {
   for (const pg of pgs) {
     check([pg.tagline, pg.overview, pg.shortDescription, pg.amenities, pg.testimonials,
       headline(pg), mapTitle(pg), startingPrice(pg), openedFor(pg), rentFor(pg), amenitiesFor(pg),
-      compactPrice(Math.min(...pg.roomTypes.map(room => room.monthlyRent))),
       pg.gallery.map(photo => [photo.alt, photo.caption]), "Get Directions to " + pg.name,
       pg.roomTypes.map(r => [r.sharing, roomSummary(pg, r), roomCharges(r)])]);
   }

@@ -1,66 +1,111 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { MessageCircle, Phone } from "lucide-react";
 import { useLanguage } from "../useLanguage";
 import { englishPath } from "@/data/language";
-import { useEffect, useState } from "react";
-import { visitMessage } from "@/data/home";
-import { usePathname } from "next/navigation";
-import { site } from "@/data/site";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
-import { directionsLink, telLink, whatsappLink } from "@/lib/links";
+import { pgs, site } from "@/data";
+import { home, visitMessage } from "@/data/home";
+import { telLink, whatsappLink } from "@/lib/links";
 
 export function MobileActionBar() {
   const { t } = useLanguage();
   const path = englishPath(usePathname()).replace(/\/$/, "");
-  const current = site.properties.find(pg => pg.href === path + "/");
-  const [status, setStatus] = useState({ path: "", hidden: false, price: "" });
+  const currentPg = pgs.find(pg => `/${pg.slug}` === path);
+  const [state, setState] = useState({ path: "", visible: false });
 
   useEffect(() => {
     const hero = document.getElementById("hero");
     const enquiry = document.getElementById("enquiry");
     const footer = document.querySelector("footer");
-    const visible = new Set<Element>();
+    const root = document.documentElement;
+    const intersecting = new Set<Element>();
+    let enquiryFocused = false;
+
+    const compute = () => {
+      const pastHero = !hero || hero.getBoundingClientRect().bottom <= 0;
+      const modalOpen = root.classList.contains("scroll-locked");
+      const enquiryInView = Boolean(enquiry && intersecting.has(enquiry));
+      const footerInView = Boolean(footer && intersecting.has(footer));
+      const visible = pastHero && !modalOpen && !enquiryInView && !enquiryFocused && !footerInView;
+      root.dataset.mobileBar = visible ? "visible" : "hidden";
+      setState(prev =>
+        prev.path === path && prev.visible === visible ? prev : { path, visible },
+      );
+    };
+
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
+        if (entry.isIntersecting) intersecting.add(entry.target);
+        else intersecting.delete(entry.target);
       }
-      const hidden = !!((enquiry && visible.has(enquiry)) || (footer && visible.has(footer)));
-      const price = current && hero && hero.getBoundingClientRect().bottom <= 0
-        ? hero.dataset.price ?? "" : "";
-      setStatus({ path, hidden, price });
+      compute();
     });
-    for (const element of [hero, enquiry, footer]) {
-      if (element) observer.observe(element);
+    for (const el of [hero, enquiry, footer]) {
+      if (el) observer.observe(el);
     }
-    return () => observer.disconnect();
-  }, [path, current]);
 
-  if (status.path === path && status.hidden) return null;
-  const price = status.path === path && status.price;
+    const classObserver = new MutationObserver(compute);
+    classObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+    const onFocusIn = (e: FocusEvent) => {
+      if (enquiry && e.target instanceof Node && enquiry.contains(e.target)) {
+        enquiryFocused = true;
+        compute();
+      }
+    };
+    const onFocusOut = () => {
+      window.setTimeout(() => {
+        enquiryFocused = Boolean(enquiry && document.activeElement && enquiry.contains(document.activeElement));
+        compute();
+      }, 0);
+    };
+
+    window.addEventListener("scroll", compute, { passive: true });
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    compute();
+
+    return () => {
+      observer.disconnect();
+      classObserver.disconnect();
+      window.removeEventListener("scroll", compute);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+      root.dataset.mobileBar = "hidden";
+    };
+  }, [path]);
+
+  if (state.path !== path || !state.visible) return null;
+
+  const phone = currentPg ? currentPg.phone : site.phone;
+  const whatsapp = currentPg ? currentPg.whatsapp : site.whatsapp;
+  const waMessage = currentPg ? visitMessage(currentPg.name) : site.message;
+
   return (
-    <nav data-location="mobile_bar" aria-label={t("Quick actions")} className="fixed left-0 bottom-0 right-14 z-30 bg-brand pb-[env(safe-area-inset-bottom)] text-accent-contrast shadow-lg md:hidden">
-      {price && current ? (
-        <div className="flex h-12 items-center justify-around gap-1 px-1 text-sm font-semibold">
-          <span>{price}</span>
-          <a href={whatsappLink(visitMessage(current.name), current.whatsapp)}
-            className="flex min-h-11 items-center gap-1 rounded-full bg-cream px-3 text-brand">
-            <MessageCircle size={16} aria-hidden />WhatsApp
-          </a>
-        </div>
-      ) : (
-        <div className="grid h-12 grid-cols-3 divide-x divide-white/20">
-        {[
-          { label: "Call", href: telLink(), Icon: Phone },
-          { label: "WhatsApp", href: whatsappLink(), Icon: MessageCircle },
-          { label: "Directions", href: current ? directionsLink(current) : "#directions", Icon: MapPin },
-        ].map(({ label, href, Icon }) => (
-          <a key={label} href={href} className="flex flex-col items-center justify-center gap-1 text-xs font-semibold focus-visible:outline-white focus-visible:-outline-offset-4">
-            <Icon size={20} aria-hidden />{t(label)}
-          </a>
-        ))}
-        </div>
-      )}
+    <nav
+      data-location="mobile_bar"
+      data-theme={currentPg?.theme}
+      aria-label={t("Quick actions")}
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-cream/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_-16px_rgba(20,83,63,0.35)] backdrop-blur-md md:hidden"
+    >
+      <div className="grid grid-cols-2 gap-2">
+        <a
+          href={telLink(phone)}
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-contrast shadow-sm active:scale-[0.97] focus-visible:outline-accent focus-visible:-outline-offset-2 motion-safe:transition-transform"
+        >
+          <Phone size={18} aria-hidden />
+          <span>{t(home.call)}</span>
+        </a>
+        <a
+          href={whatsappLink(waMessage, whatsapp)}
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-accent bg-white px-4 text-sm font-semibold text-accent active:scale-[0.97] focus-visible:outline-accent focus-visible:-outline-offset-2 motion-safe:transition-transform"
+        >
+          <MessageCircle size={18} aria-hidden />
+          <span>{t(home.whatsapp)}</span>
+        </a>
+      </div>
     </nav>
   );
 }

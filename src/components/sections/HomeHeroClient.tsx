@@ -58,6 +58,7 @@ export function HomeHeroClient({
 
   return (
     <section
+      id="hero"
       ref={sectionRef}
       data-preview={preview ?? undefined}
       data-active="true"

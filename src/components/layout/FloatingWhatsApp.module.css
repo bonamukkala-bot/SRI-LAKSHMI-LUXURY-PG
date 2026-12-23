@@ -1,0 +1,112 @@
+.root {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .root {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: opacity 180ms ease, transform 200ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+}
+
+.root[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.root:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.root:active .circle {
+  transform: scale(0.94);
+}
+
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+  /* Accessible deep WhatsApp green (contrast ~6.4:1 with white icon/text) */
+  background: #146c43;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(20, 108, 67, 0.65);
+  transition: transform 200ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)), filter 200ms ease;
+}
+
+.root:hover .circle {
+  filter: brightness(1.08);
+}
+
+/* Expanding label revealed to the left using only transform and opacity */
+.label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(10px) scale(0.95);
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #146c43;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px -10px rgba(20, 108, 67, 0.55);
+  transition:
+    opacity 200ms ease,
+    transform 220ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.root:is(:hover, :focus-visible) .label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .circle::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 2px solid #146c43;
+    pointer-events: none;
+    animation: waPulse 1.6s ease-out 2;
+  }
+}
+
+@keyframes waPulse {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .circle,
+  .label {
+    transition: none !important;
+  }
+  .circle::after {
+    animation: none !important;
+  }
+}

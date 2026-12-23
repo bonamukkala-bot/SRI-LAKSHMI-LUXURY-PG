@@ -4,7 +4,7 @@ import { seo } from "./seo";
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
 import { charges, chargeTileCopy, maintenance, deposit, noticeDays, terms } from "./shared";
-import { roomPhotoLabel, commuteAnswer, compactPrice, headline, mapTitle, money, startingPrice } from "./pg";
+import { roomPhotoLabel, commuteAnswer, headline, mapTitle, money, startingPrice } from "./pg";
 import { chatbotKnowledge, rentFor, roomSummary, openedFor, amenitiesFor } from "./faqs";
 import { menuAnswer, foodAnswer } from "./food";
 import { chat } from "./chatbot";
@@ -55,7 +55,6 @@ for (const pg of hostels) {
   pair(mapTitle(pg), `${pg.name} మ్యాప్`);
   pair(`Get Directions to ${pg.name}`, `${pg.name}కి దారి చూడండి`);
   pair(startingPrice(pg), `నెల అద్దె ${price} నుంచి`);
-  pair(compactPrice(Math.min(...pg.roomTypes.map(r => r.monthlyRent))), `నెలకు ${price} నుంచి`);
   pair(seo[`/${pg.slug}/`].description, `హైదరాబాద్‌లో ${translate(headline(pg))}. షేరింగ్ గదులు, ${meta} ఉన్నాయి. ${translate(startingPrice(pg))}.`);
   pair(pg.shortDescription, `హైదరాబాద్‌లో గచ్చిబౌలి DLF Cyber City దగ్గర ${pg.name}. ${numbers} షేరింగ్ గదులు.`);
   const intro = men

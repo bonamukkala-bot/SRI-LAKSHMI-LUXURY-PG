@@ -59,7 +59,6 @@ export const hasGallery = (pg: Pg) => pg.gallery.filter(photo => photo.published
 export const headline = (pg: Pg) => pg.name.replace("Sri Lakshmi ", "") + " near DLF Cyber City, Gachibowli";
 export const serviceSuffix = "+ years of service";
 export const newOpening = "New in December 2026";
-export const compactPrice = (price: number) => `From ${money(price)}${labels.monthly}`;
 export const heroChips = [
   cooling, "Wi-Fi", cctv.name,
 ];

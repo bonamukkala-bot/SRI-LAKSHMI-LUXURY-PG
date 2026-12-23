@@ -343,7 +343,6 @@ Men's Hostel near DLF Cyber City, Gachibowli | గచ్చిబౌలిలో
 Map of Sri Lakshmi Men's Hostel in Gachibowli, Hyderabad | Sri Lakshmi Men's Hostel మ్యాప్
 Get Directions to Sri Lakshmi Men's Hostel | Sri Lakshmi Men's Hostelకి దారి చూడండి
 Starting from ₹8,000/month | నెల అద్దె ₹8,000 నుంచి
-From ₹8,000/month | నెలకు ₹8,000 నుంచి
 Men's Hostel near DLF Cyber City, Gachibowli, Hyderabad. Shared rooms with Wi-Fi, CCTV, water supply, tasty food and laundry. Starting from ₹8,000/month. | హైదరాబాద్‌లో గచ్చిబౌలిలో DLF Cyber City దగ్గర Sri Lakshmi Men's Hostel. షేరింగ్ గదులు, వైఫై, సీసీటీవీ, నీటి సౌకర్యం, రుచికరమైన భోజనం, బట్టలు ఉతికే సౌకర్యం ఉన్నాయి. నెల అద్దె ₹8,000 నుంచి.
 Sri Lakshmi Men's Hostel near DLF Cyber City, Gachibowli, Hyderabad with 2, 3, 4 sharing. | హైదరాబాద్‌లో గచ్చిబౌలి DLF Cyber City దగ్గర Sri Lakshmi Men's Hostel. 2, 3, 4 షేరింగ్ గదులు.
 Sri Lakshmi Men's Hostel has housed students and working professionals near DLF Cyber City since May 2021. Choose 2, 3 or 4 sharing rooms, AC or non-AC, with tasty food, Wi-Fi, power backup, CCTV, water supply, bike parking, and laundry. | DLF Cyber City దగ్గర Sri Lakshmi Men's Hostel మే 2021 నుంచి విద్యార్థులకు, ఉద్యోగులకు వసతి కల్పిస్తోంది. 2, 3, 4 షేరింగ్‌లో ఏసీ లేదా నాన్‌ ఏసీ గది ఎంచుకోవచ్చు. రుచికరమైన భోజనం, వైఫై, పవర్ బ్యాకప్, సీసీటీవీ, నీటి సౌకర్యం, బైక్ పార్కింగ్, బట్టలు ఉతికే సౌకర్యం ఉన్నాయి.
@@ -364,7 +363,6 @@ Women's Hostel near DLF Cyber City, Gachibowli | గచ్చిబౌలిల�
 Map of Sri Lakshmi Women's Hostel in Gachibowli, Hyderabad | Sri Lakshmi Women's Hostel మ్యాప్
 Get Directions to Sri Lakshmi Women's Hostel | Sri Lakshmi Women's Hostelకి దారి చూడండి
 Starting from ₹7,000/month | నెల అద్దె ₹7,000 నుంచి
-From ₹7,000/month | నెలకు ₹7,000 నుంచి
 Women's Hostel near DLF Cyber City, Gachibowli, Hyderabad. Shared rooms with Wi-Fi, CCTV, water supply, tasty food and laundry. Starting from ₹7,000/month. | హైదరాబాద్‌లో గచ్చిబౌలిలో DLF Cyber City దగ్గర Sri Lakshmi Women's Hostel. షేరింగ్ గదులు, వైఫై, సీసీటీవీ, నీటి సౌకర్యం, రుచికరమైన భోజనం, బట్టలు ఉతికే సౌకర్యం ఉన్నాయి. నెల అద్దె ₹7,000 నుంచి.
 Sri Lakshmi Women's Hostel near DLF Cyber City, Gachibowli, Hyderabad with 1, 2, 3, 4 sharing. | హైదరాబాద్‌లో గచ్చిబౌలి DLF Cyber City దగ్గర Sri Lakshmi Women's Hostel. 1, 2, 3, 4 షేరింగ్ గదులు.
 Sri Lakshmi Women's Hostel opened in December 2026 near DLF Cyber City for students and working professionals. Choose 1, 2, 3 or 4 sharing rooms, AC or non-AC, with tasty food, Wi-Fi, power backup, CCTV, water supply, bike parking, and laundry. | విద్యార్థులు, ఉద్యోగుల కోసం DLF Cyber City దగ్గర Sri Lakshmi Women's Hostel డిసెంబర్ 2026లో ప్రారంభమైంది. 1, 2, 3, 4 షేరింగ్‌లో ఏసీ లేదా నాన్‌ ఏసీ గది ఎంచుకోవచ్చు. రుచికరమైన భోజనం, వైఫై, పవర్ బ్యాకప్, సీసీటీవీ, నీటి సౌకర్యం, బైక్ పార్కింగ్, బట్టలు ఉతికే సౌకర్యం ఉన్నాయి.

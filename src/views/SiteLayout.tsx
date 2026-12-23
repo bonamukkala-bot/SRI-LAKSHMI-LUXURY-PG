@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Chatbot } from "@/components/chatbot/Chatbot";
 import { CustomCursor, PageTransition } from "@/components/ui/motion";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -38,6 +39,7 @@ export default function SiteLayout({ children, lang }: LocaleProps & { children:
           <PageTransition>{children}</PageTransition>
           <Footer lang={lang} />
           <MobileActionBar />
+          <FloatingWhatsApp />
           <Chatbot />
           <CustomCursor />
         </SmoothScroll>
