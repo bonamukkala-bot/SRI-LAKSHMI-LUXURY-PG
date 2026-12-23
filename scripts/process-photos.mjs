@@ -1,3 +1,4 @@
+import { mensPhotoReview } from "../src/data/mens-photo-review.ts";
 import sharp from "sharp";
 import { mkdir, writeFile } from "node:fs/promises";
 
@@ -18,6 +19,8 @@ const womensShots = {
 
 // Card offsets measured from the top of each portrait, in source pixels.
 const mensShots = {
+  ...Object.fromEntries(Object.entries(mensPhotoReview).filter(([, shot]) => shot.published)),
+  // Earlier photos remain unpublished pending confirmation.
   "mens-room-wardrobe": { source: "Warm Bedroom with Floral Beds and Wardrobe (1).png", cardTop: 696 },
   "mens-room-twin": { source: "Maroon Floral Bed in Yellow Bedroom (1).png", cardTop: 681 },
 };
@@ -27,22 +30,23 @@ if (!["mens", "womens"].includes(group)) throw new Error("Choose mens or womens"
 const shots = group === "mens" ? mensShots : womensShots;
 const dir = "/images/" + group + "-pg";
 
-async function processPhoto(name, { enhanced, focus, source, cardTop }) {
-  const file = source ? 'source-photos/mens/' + source : enhanced
+async function processPhoto(name, { enhanced, focus, source, cardTop, published = group === "womens" }) {
+  const file = name in mensPhotoReview ? "source-photos/mens-new/" + source : source ? 'source-photos/mens/' + source : enhanced
     ? "source-photos/womens-enhanced/" + enhanced
     : "source-photos/womens/" + name + ".jpeg";
   const photo = sharp(file).autoOrient();
   const { width, height } = (await photo.metadata()).autoOrient;
   const unit = Math.min(300, Math.floor(width / 4), Math.floor(height / 3));
-  const entry = { published: true };
+  const entry = { published };
+  if (source && published && Math.max(width, height) < 1000) throw new Error("Undersized photo: " + name);
 
   for (const variant of ["full", "card"]) {
     const frame = photo.clone();
     if (variant === "full") {
-      if (source) {
+      if (source && !published) {
         frame.extract({ left: 0, top: 0, width, height: Math.round(height * 0.93) });
       }
-      frame.resize(1600, 1600, { fit: "inside", withoutEnlargement: true });
+      if (!source || !published) frame.resize(1600, 1600, { fit: "inside", withoutEnlargement: true });
     } else {
       if (cardTop !== undefined) {
         frame.extract({ left: Math.floor((width - unit * 4) / 2), top: cardTop, width: unit * 4, height: unit * 3 });

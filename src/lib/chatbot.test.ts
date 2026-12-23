@@ -3,9 +3,22 @@ import { answerQuestion, conversation, detectPg, matchFaq } from "./chatbot";
 import { chat } from "@/data/chatbot";
 import { siteFaqs, chatbotKnowledge } from "@/data/faqs";
 
+import { womensPg } from "@/data/womens-pg";
 import { foodAnswer, foodItems } from "@/data/food";
 
-it("keeps one card per dish across meal filters", () => {
+it.each(["DLF distance", "how far is HITEC City?", "is it near Mindspace?", "distance to Financial District"].map((q, i) => [q, womensPg.commute![i]] as const))(
+  "answers %s locally after hostel selection", (question, route) => {
+    const [choose, women, men] = conversation([question, chat.women, chat.men]);
+    expect(choose.pending).toBe(question);
+    expect(women.route).toEqual(route);
+    expect(women.text).toContain(route.distance.slice(1));
+    expect(women.text).toContain(route.time.slice(1));
+    expect(men).toMatchObject({ handoff: true, text: "Please ask the owner on WhatsApp for exact distances" });
+    expect(men.route).toBeUndefined();
+  },
+);
+
+it("keeps one menu entry per dish across meals", () => {
   expect(foodItems).toHaveLength(15);
   for (const key of ["id", "name"] as const) {
     expect(new Set(foodItems.map(item => item[key])).size).toBe(foodItems.length);
@@ -19,16 +32,28 @@ it("keeps one card per dish across meal filters", () => {
 it.each(["food", "menu", "khana", "bhojanam", "breakfast", "lunch", "dinner"])(
   "groups dishes by meal for %s", question => {
     expect(answerQuestion(question).text).toContain(foodAnswer);
-    expect(foodAnswer).toMatch(/Breakfast: Dosa.*Chapati.*\nLunch: Fry Curry.*Rasam.*\nDinner: Chapati.*Rasam.*Roti.*\nSpecial: Chicken Curry. Chicken is served twice a week./);
+    expect(foodAnswer).toMatch(/Breakfast: Dosa.*Chapati.*\nLunch: Fry Curry.*Rasam.*\nDinner: Chapati.*Rasam.*Roti.*\nSpecial: Chicken Curry./);
   },
 );
 
+it.each(["CCTV?", "is it safe?", "women’s hostel safety", "security?"])("answers %s with the confirmed fact", q => {
+  expect(answerQuestion(q).text).toBe("CCTV is available.");
+});
+
+it.each(["is water available?", "water supply", "men’s water"])("answers %s", q => {
+  expect(answerQuestion(q).text).toBe("Water supply is available.");
+});
+
+it.each(["hot water", "geyser?", "hot-water amenities", "water heater", "guards?", "required documents", "visitor policy", "gate timings"])("routes %s directly to WhatsApp", q => {
+  expect(conversation([q])[0]).toMatchObject({ handoff: true, text: chat.unsure, question: q });
+});
+
 it("keeps the public list ordered and separate from chatbot knowledge", () => {
   expect(siteFaqs.map(item => item.id)).toEqual([
-    "meals-included", "visitors", "deposit", "wifi", "laundry", "documents", "notice", "safety",
+    "meals-included", "wifi", "cctv", "water", "laundry",
   ]);
   expect(chatbotKnowledge.every(item => item.chatbotOnly)).toBe(true);
-  expect(siteFaqs.filter(item => item.needsConfirmation).map(item => item.id)).toEqual(["visitors", "documents"]);
+  expect(siteFaqs.filter(item => item.needsConfirmation).map(item => item.id)).toEqual([]);
 });
 
 it.each(siteFaqs)("answers the displayed question for $id", item => {
@@ -47,7 +72,7 @@ describe("FAQ matching", () => {
     ["what is the rent?", "rent"], ["KIRAYA!", "rent"], ["adde", "rent"],
     ["food kya hai", "meals"], ["bhojanam", "meals"], ["khana", "meals"],
     ["women’s gate timings", "women-gate"], ["boys gate timings", "men-gate"],
-    ["women's opening date", "opened"], ["men's hot water", "amenities"],
+    ["women's opening date", "opened"], ["men's facilities", "amenities"],
     ["washing machine", "laundry"], ["visiting hours", "visitors"], ["rent", "rent"],
     ["book a visit", "visit"], ["security deposit", "deposit"],
   ])("%s", (input, id) => expect(matchFaq(input)?.id).toBe(id));
@@ -72,14 +97,14 @@ describe("FAQ matching", () => {
     ["who can stay", "professionals and students"],
     ["laundry", "dhobi (laundry) service"],
     ["menu", "Uttapam"],
-    ["women opening date", "1 December 2026"],
+    ["women opening date", "December 2026"],
   ])("returns verified details for %s", (question, expected) => {
     expect(answerQuestion(question).text).toContain(expected);
   });
 
   it.each(["gate timings", "visitor policy", "documents required", "refund", "advance amount",
     "maintenance monthly", "is the maintenance charge monthly?", "AC extra", "how much extra is A/C?",
-    "advance payment amount", "which days is chicken served?", "meal timings", "chicken days", "rent due date", "DLF distance"])(
+    "advance payment amount", "which days is chicken served?", "meal timings", "chicken days", "rent due date"])(
     "hands off unconfirmed details for %s", question => {
       expect(answerQuestion(question).handoff).toBe(true);
     },
@@ -175,6 +200,7 @@ describe("hostel selection", () => {
     expect(turns[5].room?.monthlyRent).toBe(8000);
     expect(turns[6].text).toBe(chat.choose);
     expect(turns[7].room?.monthlyRent).toBe(10000);
+    expect(conversation(["photos", chat.men])[1].gallery).toBe("/mens-pg/#gallery");
     expect(conversation(["photos", chat.women])[1].gallery).toBe("/womens-pg/#gallery");
   });
 });

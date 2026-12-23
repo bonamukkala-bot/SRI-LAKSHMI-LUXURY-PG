@@ -20,9 +20,6 @@ export const chat = {
   share: "Choose a sharing option.",
   book: "Book on WhatsApp",
   reveal: "Show full answer",
-  maintenance: "Maintenance",
-  advance: "Advance required",
-  askAmount: "Ask owner",
   owner: "Hostel owner",
   amenities: "Amenities",
   unavailable: "That sharing option is not listed.",
@@ -31,14 +28,14 @@ export const chat = {
   choose: "Which hostel are you asking about?",
   directions: "Directions",
   whatsapp: "Ask on WhatsApp",
-  rent: "Rent and deposit",
-  rules: "Rules",
+  rent: "Rent",
   location: "Location",
   men: "Men's Hostel",
   women: "Women's Hostel",
   switch: "Switch",
+  pendingPhotos: "Ask us on WhatsApp for room photos.",
   photos: "View photos",
   commonAmenities: amenities.map(item => item.name).join(", ") + ".",
 };
 
-export const initialChips = [chat.find, chat.budget, chat.rent, chat.food, chat.amenities, chat.rules, chat.location];
+export const initialChips = [chat.find, chat.budget, chat.rent, chat.food, chat.amenities, chat.location];

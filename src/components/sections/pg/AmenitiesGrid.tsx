@@ -1,26 +1,27 @@
-import type { Pg } from "@/lib/types";
-import { BedDouble, Brush, Cctv, ShieldCheck, Shirt, Utensils, CircleCheck, Droplets, Motorbike, WashingMachine, Wifi, Zap, type LucideIcon } from "lucide-react";
+import { translator, type LocaleProps } from "@/data/language";
+import { Brush, Cctv, Droplets, Shirt, Utensils, Motorbike, WashingMachine, Wifi, Zap } from "lucide-react";
+import { amenities, groups } from "@/data/amenities";
 import { PgSection } from "./PgSection";
 
-const icons = new Map<string, LucideIcon>(Object.entries({
-  BedDouble, Brush, Cctv, ShieldCheck, Shirt, Utensils, Droplets, Motorbike, WashingMachine, Wifi, Zap,
-}));
+const icons = { Brush, Cctv, Droplets, Shirt, Utensils, Motorbike, WashingMachine, Wifi, Zap };
 
-export function AmenitiesGrid({ pg }: { pg: Pg }) {
+export function AmenitiesGrid({ lang }: LocaleProps) {
+  const t = translator(lang);
   return (
-    <PgSection id="amenities">
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {pg.amenities.map(({ name, description, icon }) => {
-          const Icon = icons.get(icon) ?? CircleCheck;
-          return (
-            <li key={name} className="rounded-2xl bg-accent-soft p-6">
-              <Icon aria-hidden className="text-accent" />
-              <h3 className="mb-2 mt-4 text-2xl text-accent">{name}</h3>
-              <p className="text-sm">{description}</p>
-            </li>
-          );
-        })}
-      </ul>
+    <PgSection lang={lang} id="amenities">
+      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+        {groups.map(group => (
+          <div key={group.title}>
+            <h3 className="mb-3 text-xl text-accent">{t(group.title)}</h3>
+            <ul className="space-y-3 text-sm">
+              {group.icons.map(key => {
+                const Icon = icons[key];
+                return <li className="flex items-center gap-2" key={key}><Icon aria-hidden size={18} className="shrink-0 text-accent" />{t(amenities.find(a => a.icon === key)?.name ?? "")}</li>;
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </PgSection>
   );
 }

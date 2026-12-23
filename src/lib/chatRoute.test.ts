@@ -117,3 +117,22 @@ it("requests a choice without sending an unscoped question to Gemini", async () 
   expect(reply.pending).toBe("airport shuttle?");
   expect(reply.text).toBe("Which hostel are you asking about?");
 });
+
+it.each(["en", "te"] as const)("carries %s through the stream to Gemini", async language => {
+  vi.stubEnv("GEMINI_API_KEY", "test-only");
+  const content = language === "te" ? "సమాధానం" : "Answer";
+  const records = "data: " + JSON.stringify({
+    candidates: [{ content: { parts: [{ text: "[OK] " + content }] }, finishReason: "STOP" }],
+  }) + "\n\n";
+  let prompt = "";
+  vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+    if (url.startsWith("/api/chat")) return POST(new Request("http://localhost" + url, init));
+    prompt = JSON.parse(String(init.body)).systemInstruction.parts[0].text;
+    return new Response(records);
+  });
+  const result = await streamAnswer(["shuttle"], { language, text: "", chips: [], audience: "women" },
+    undefined, new AbortController().signal, vi.fn());
+  expect(prompt).toContain(language === "te" ? "Telugu script" : "Reply in English");
+  expect(prompt).toContain("only from FACTS");
+  expect(result.text).toBe(content);
+});

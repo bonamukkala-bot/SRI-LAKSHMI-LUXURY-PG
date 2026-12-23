@@ -17,6 +17,6 @@ export function frontDeskFacts(hostel: "men" | "women") {
       landmarks: pg.landmarks.map(l => l.name),
     },
     residents: site.residents, terms, cooling: labels.cooling, menu: foodAnswer,
-    answers: siteFaqs.filter(f => !f.needsConfirmation && f.id !== "safety").map(f => f.answer),
+    answers: siteFaqs.filter(f => !f.needsConfirmation).map(f => f.answer),
   };
 }

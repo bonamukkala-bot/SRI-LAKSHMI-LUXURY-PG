@@ -43,23 +43,18 @@ export const foodItems: FoodItem[] = [
 ];
 
 export const foodCopy = {
-  title: "Our Food",
+  title: "Meal plan",
   credits: {
     label: "Photo credits",
     photos: [
       { title: "Tomato Rasam", author: "Hayati123", url: "https://commons.wikimedia.org/wiki/File:Tomato_Rasam.jpg" },
-      { title: "Sambar Rice", author: "Dr Suryakanta Acharya", url: "https://commons.wikimedia.org/wiki/File:Samar_rice_curd_rice-Bengaluru-Karnataka-8.jpg" },
     ],
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     changes: "Cropped, resized and converted to WebP.",
   },
-  intro: "Home-style South and North Indian meals, cooked fresh daily.",
-  filters: "Filter dishes by meal",
-  diet: { veg: "Vegetarian", "non-veg": "Non-vegetarian" },
-  frequency: "Chicken is served twice a week.",
-  note: "Menu may change. Ask us for today's meals on WhatsApp.",
-  message: (name: string) => `Hi, what meals are being served today at ${name}?`,
+  note: "Photos are for illustration",
+  featured: ["dosa", "poori", "idli", "rasam", "roti", "chicken-curry"],
 };
 
 export const mealKeys = Object.keys(mealLabels) as Meal[];
@@ -67,6 +62,4 @@ export function dishesFor(meal: Meal) {
   return foodItems.filter(item => item.meals.includes(meal)).map(item => item.name).join(", ");
 }
 
-export const foodAnswer = [
-  ...mealKeys.map(meal => `${mealLabels[meal]}: ${dishesFor(meal)}.`),
-].join("\n") + " " + foodCopy.frequency;
+export const foodAnswer = mealKeys.map(meal => `${mealLabels[meal]}: ${dishesFor(meal)}.`).join("\n");

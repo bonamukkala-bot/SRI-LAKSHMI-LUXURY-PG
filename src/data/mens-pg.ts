@@ -1,17 +1,23 @@
+import { overviewAmenities } from "./amenities";
 import type { GalleryImage } from "@/lib/types";
+import { mensPhotoReview } from "./mens-photo-review";
 import { photos } from "./mens-pg-photos.generated";
-import { labels } from "./pg";
 import { foodItems } from "./food";
 import { directionsLink } from "@/lib/links";
 import { site } from "./site";
-import { amenities, landmarks, policies, room, type HostelPg } from "./shared";
+import { amenities, landmarks, room, type HostelPg } from "./shared";
 
 function roomPhoto(key: keyof typeof photos, caption: string): GalleryImage {
   const photo = photos[key];
-  return { ...photo, confirmed: true, category: "Rooms", src: photo.full.src, caption, alt: caption };
+  return { ...photo, confirmed: false, category: "Rooms", src: photo.full.src, caption, alt: caption };
 }
 
-export const mensTwin = roomPhoto("mens-room-twin", "Room with two cots and a window");
+const reviewed: GalleryImage[] = Object.entries(mensPhotoReview).flatMap(([key, review]) => {
+  if (!review.published) return [];
+  const asset = photos[key as keyof typeof photos];
+  return [{ ...asset, confirmed: true, category: review.category, src: asset.full.src,
+    caption: review.caption, alt: review.caption }];
+});
 
 const property = site.properties[0];
 
@@ -28,36 +34,31 @@ export const mensPg: HostelPg = {
   openingDate: property.openingDate,
   slug: "mens-pg",
   theme: property.theme,
-  tagline: "Home-style South and North Indian food and room cleaning.",
+  tagline: "Since 2021",
   shortDescription: `${property.name} near DLF Cyber City, Gachibowli, Hyderabad with ${sharing} sharing.`,
-  overview: [
-    `${property.name} welcomes students and working professionals. Choose from ${sharing} sharing. ${labels.cooling}`,
-    "Residents have access to hot water, free Wi-Fi, power backup and bike parking. Laundry options include a washing machine and a dhobi service.",
-  ],
+  overview: [`${property.name} has housed students and working professionals near DLF Cyber City since May 2021. Choose 2, 3 or 4 sharing rooms, AC or non-AC, with ${overviewAmenities}.`],
   addressConfirmed: false,
   fullAddress: property.address,
   area: "Gachibowli",
   city: "Hyderabad",
-  // TODO: confirm with client — street, area and PIN code.
+  // TODO: client to confirm — street, area and PIN code.
   latitude: property.latitude,
   longitude: property.longitude,
   googleMapsUrl: directionsLink(property),
   phone: site.phone,
   secondaryPhone: property.secondaryPhone,
-  whatsapp: site.whatsapp,
+  whatsapp: property.whatsapp,
   landmarks,
   rentsConfirmed: true,
   roomTypes,
-  amenities: [
-    ...amenities,
-    { name: "Hot Water", description: "Hot water is available.", icon: "Droplets" },
-  ],
+  amenities,
   food: foodItems,
-  rules: policies,
   gallery: [
+    ...reviewed,
+    // Earlier photos await confirmation that they are genuine and current.
     roomPhoto("mens-room-wardrobe", "Room with beds and a six-door wardrobe"),
-    mensTwin,
+    roomPhoto("mens-room-twin", "Room with two cots and a window"),
   ],
-  // TODO: confirm with client — genuine resident testimonials approved for publication.
+  // TODO: client to confirm — genuine resident testimonials approved for publication.
   testimonials: [],
 };

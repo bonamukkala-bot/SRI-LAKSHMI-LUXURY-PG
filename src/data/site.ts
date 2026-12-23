@@ -1,3 +1,4 @@
+import { cctv, water } from "./amenities";
 import { dishesFor, mealLabels } from "./food";
 const primaryPhone = "+919700066105";
 const womensStreet = "Plot No. 208, APHB Colony, Near DLF, Cyber City, Gachibowli";
@@ -5,18 +6,20 @@ const womensStreet = "Plot No. 208, APHB Colony, Near DLF, Cyber City, Gachibowl
 export const site = {
   addressPending: "Hyderabad · Call to confirm the address.",
   residents: "Working professionals and students",
-  // TODO: confirm with client — production domain for NEXT_PUBLIC_SITE_URL.
+  // TODO: client to confirm — production domain for NEXT_PUBLIC_SITE_URL.
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://example.com").replace(/\/+$/, ""),
-  // TODO: confirm with client — official social links, if any.
+  // TODO: client to confirm — official social links, if any.
   socialLinks: [] as string[],
-  logoSubtitle: "Men's & Women's Hostel",
+  logoSubtitle: "MEN'S & WOMEN'S HOSTELS",
   homeLabel: "Sri Lakshmi Hostels home",
   shortName: "Sri Lakshmi",
   whyChooseUs: [
-    { icon: "Wifi", title: "Free Wi-Fi", description: "Available at both hostels." },
-    { icon: "ShieldCheck", title: "CCTV", description: "Both hostels have CCTV." },
+    { icon: cctv.icon, title: cctv.name, description: cctv.description },
+    { icon: water.icon, title: water.name, description: water.description },
+    { icon: "Wifi", title: "Wi-Fi", description: "Available at both hostels." },
+    { icon: "Motorbike", title: "Bike parking", description: "Available at both hostels." },
     { icon: "Brush", title: "Room cleaning", description: "Available at both hostels." },
-    { icon: "Utensils", title: "Home-style food", description: "South and North Indian meals." },
+    { icon: "Utensils", title: "Tasty food", description: "Breakfast, lunch and dinner." },
     { icon: "Zap", title: "Power backup", description: "Available at both hostels." },
     { icon: "MapPin", title: "Nearby landmark", description: "DLF Cyber City." },
   ],
@@ -28,16 +31,18 @@ export const site = {
   phone: primaryPhone,
   whatsapp: primaryPhone,
   message: "Hi, I'd like to know about room availability at Sri Lakshmi PGs.",
-  // TODO: confirm with client — email address
+  // TODO: client to confirm — email address
   email: "",
   properties: [
     {
       name: "Sri Lakshmi Men's Hostel",
       displayName: "Sri Lakshmi Men's Hostel (PG)",
-      shortName: "Men's PG",
+      shortName: "Men's Hostel",
+      chip: "Men's",
+      whatsapp: primaryPhone,
       secondaryPhone: "+919494931990",
       openingDate: "2021-05-01",
-      // TODO: confirm with client — full men's address, area and PIN code
+      // TODO: client to confirm — exact men's street address
       address: "Near DLF Cyber City, Gachibowli, Hyderabad",
       latitude: 17.447819,
       longitude: 78.3599678,
@@ -47,13 +52,15 @@ export const site = {
     {
       name: "Sri Lakshmi Women's Hostel",
       displayName: "Sri Lakshmi Women's Hostel (PG)",
-      shortName: "Women's PG",
+      shortName: "Women's Hostel",
+      chip: "Women's",
+      whatsapp: primaryPhone,
       secondaryPhone: "+918500792763",
       openingDate: "2026-12-01",
       streetAddress: womensStreet,
       address: `${womensStreet}, Hyderabad 500032`,
-      latitude: 17.4467586,
-      longitude: 78.3600712,
+      latitude: 17.4468629,
+      longitude: 78.360022,
       href: "/womens-pg/",
       theme: "womens",
     },

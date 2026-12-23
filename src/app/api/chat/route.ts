@@ -1,3 +1,4 @@
+import { translator, type Language } from "@/data/language";
 import { chat } from "@/data/chatbot";
 import { requestGemini, readGemini } from "./gemini";
 import { chatLimits } from "@/lib/chatLimits";
@@ -32,7 +33,7 @@ async function readInput(req: Request) {
     }
     body += decoder.decode(value, { stream: true });
   }
-  const { questions, previous, hostel } = JSON.parse(body + decoder.decode());
+  const { questions, previous, hostel, language } = JSON.parse(body + decoder.decode());
   if (!Array.isArray(questions) || !questions.length || questions.length > chatLimits.turns ||
     questions.some(q => typeof q !== "string" || !q.trim() || q.length > chatLimits.length)) return;
   const input = JSON.stringify({
@@ -41,7 +42,8 @@ async function readInput(req: Request) {
     previousReply: typeof previous === "string" ? previous.slice(0, 600) : undefined,
     currentQuestion: questions.at(-1),
   }).replace(/[\w.+-]+@[\w.-]+\.[a-z]+/gi, "[email]").replace(/(?:\+?91[ -]?)?[6-9](?:[ -]?\d){9}\b/g, "[phone]");
-  return { input, hostel };
+  const lang: Language = language === "te" ? "te" : "en";
+  return { input, hostel, lang };
 }
 
 export async function POST(req: Request) {
@@ -51,15 +53,15 @@ export async function POST(req: Request) {
   if (!allowed(req)) return fail(429);
   const parsed = await readInput(req).catch(() => undefined);
   if (!parsed) return fail(400);
-  const { input, hostel } = parsed;
+  const { input, hostel, lang } = parsed;
   if (hostel !== "men" && hostel !== "women") {
-    const choice = JSON.stringify({ text: "[CHOOSE] " + chat.choose });
+    const choice = JSON.stringify({ text: "[CHOOSE] " + translator(lang)(chat.choose) });
     return new Response(choice + '\n{"done":true}\n', { headers: { "Content-Type": "application/x-ndjson" } });
   }
   const abort = new AbortController();
   const signal = AbortSignal.any([req.signal, abort.signal, AbortSignal.timeout(15000)]);
   const deadline = setTimeout(() => abort.abort(), 6000);
-  const response = await requestGemini(input, hostel, signal).catch(() => null);
+  const response = await requestGemini(input, hostel, signal, lang).catch(() => null);
   if (!response?.ok || !response.body) {
     clearTimeout(deadline);
     return fail(response?.status === 429 ? 429 : 503);

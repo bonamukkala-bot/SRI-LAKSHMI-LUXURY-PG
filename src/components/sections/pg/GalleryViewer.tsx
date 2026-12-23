@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/useLanguage";
+
 import { useRef, useState } from "react";
 import { GalleryPhoto, type Photo } from "./GalleryPhoto";
 import dynamic from "next/dynamic";
@@ -7,6 +9,7 @@ import dynamic from "next/dynamic";
 const Lightbox = dynamic(() => import("./Lightbox").then(module => module.Lightbox), { ssr: false });
 
 export function GalleryViewer({ photos }: { photos: Photo[] }) {
+  const { t } = useLanguage();
   const [selected, select] = useState<number | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   return (
@@ -16,7 +19,7 @@ export function GalleryViewer({ photos }: { photos: Photo[] }) {
           className="flex h-full flex-col rounded-2xl text-left text-sm font-semibold text-accent motion-safe:transition-transform motion-safe:hover:-translate-y-1"
           onClick={event => { trigger.current = event.currentTarget; select(i); }}>
           <GalleryPhoto photo={photo} />
-          <span className="mt-3 block">{photo.caption}</span>
+          <span className="mt-3 block">{t(photo.caption)}</span>
         </button>
       ))}
       {selected !== null && (

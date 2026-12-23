@@ -2,6 +2,7 @@ import { navigation, site } from "@/data/site";
 import { seo } from "@/data/seo";
 import { siteFaqs } from "@/data/faqs";
 import type { HostelPg } from "@/data/shared";
+import { localPath, translator, type Language } from "@/data/language";
 import { absoluteUrl } from "./metadata";
 
 // Resolve against the document until a real deployment origin is configured.
@@ -24,28 +25,29 @@ export const website = {
   publisher: { "@id": organization["@id"] },
 };
 
-export function breadcrumb({ name, href }: { name: string; href: string }) {
+export function breadcrumb({ name, href }: { name: string; href: string }, lang: Language = "en") {
   return {
     "@type": "BreadcrumbList",
     itemListElement: [navigation[0], { name, href }].map((item, i) => ({
-      "@type": "ListItem", position: i + 1, name: item.name, item: url(item.href),
+      "@type": "ListItem", position: i + 1, name: translator(lang)(item.name), item: url(localPath(item.href, lang)),
     })),
   };
 }
 
-export function lodging(pg: HostelPg) {
+export function lodging(pg: HostelPg, lang: Language = "en") {
+  const t = translator(lang);
   const href = `/${pg.slug}/`;
   const rents = pg.roomTypes.map(room => room.monthlyRent);
   const photos = pg.gallery.filter(photo => photo.published && photo.confirmed).map(photo => url(photo.src));
   return {
     "@type": "LodgingBusiness",
     name: pg.name,
-    url: url(href),
-    description: seo[href].description,
+    url: url(localPath(href, lang)),
+    description: t(seo[href].description),
     telephone: pg.phone,
     makesOffer: pg.roomTypes.map(room => ({
       "@type": "Offer",
-      name: room.sharing,
+      name: t(room.sharing),
       priceSpecification: {
         "@type": "UnitPriceSpecification", price: room.monthlyRent, priceCurrency: "INR", unitCode: "MON",
       },
@@ -63,16 +65,17 @@ export function lodging(pg: HostelPg) {
     priceRange: pg.rentsConfirmed ? `₹${Math.min(...rents)}–₹${Math.max(...rents)}` : undefined,
     image: photos.length ? photos : undefined,
     amenityFeature: pg.amenities.map(({ name }) => ({
-      "@type": "LocationFeatureSpecification", name, value: true,
+      "@type": "LocationFeatureSpecification", name: t(name), value: true,
     })),
   };
 }
 
-export function faqSchema() {
+export function faqSchema(lang: Language = "en") {
+  const t = translator(lang);
   const mainEntity = siteFaqs.filter(item => !item.needsConfirmation && item.answer.trim())
     .map(({ question, answer }) => ({
-      "@type": "Question", name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
+      "@type": "Question", name: t(question),
+      acceptedAnswer: { "@type": "Answer", text: t(answer) },
     }));
-  return mainEntity.length ? { "@type": "FAQPage", mainEntity } : null;
+  return mainEntity.length ? { "@type": "FAQPage", inLanguage: lang, mainEntity } : null;
 }

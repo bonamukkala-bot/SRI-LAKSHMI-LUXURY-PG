@@ -1,6 +1,6 @@
 # Food image credits
 
-The local WebP photos allow commercial use. The two Wikimedia Commons crops below are shared under CC BY-SA 4.0 with attribution on both PG pages.
+The local WebP photos allow commercial use. The Rasam crop is credited on both hostel pages. The old Sambar Rice image is unused.
 
 | Local file in `public/images/food/` | Source | Licence |
 | --- | --- | --- |

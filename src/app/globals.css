@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+html[lang="te"] body { line-height: 1.75; }
+html[lang="te"] :is(em, .italic) { font-style: normal; }
+html[lang="te"] :is(h1,h2,h3,p,li,button,a,select,option,textarea,input,label,dt,dd) {
+  line-height: 1.75;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+html[lang="te"] :is(h1,h2,h3) { line-height: 1.45; }
+html[lang="te"] #hero h1 { font-size: clamp(2rem, 4.1vw, 3.65rem); }
+html[lang="te"] [data-logo] span { line-height: 1.2; }
+a[lang="te"] { font-family: var(--telugu), sans-serif; }
+@media (max-width: 639px) {
+  [data-logo="header"] > span:first-of-type { width: 115px; }
+  [data-logo="header"] > span > span:first-child { font-size: 20px; }
+  [data-logo="header"] > span > span:last-child { font-size: 8px; letter-spacing: 0; }
+  html[lang="te"] [data-logo="header"] > span > span:last-child { font-size: 9px; }
+  [data-logo="chat"] > span:first-of-type { width: 124px; }
+  [data-logo="chat"] > span > span:last-child { white-space: normal; font-size: 10px; }
+}
+
 .hero-mesh {
   background:
     radial-gradient(ellipse at 12% 58%, #cce5dc 0%, transparent 43%),
@@ -67,17 +87,20 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
-  --font-heading: var(--fraunces), Georgia, serif;
-  --font-body: var(--dm-sans), Arial, sans-serif;
+  --font-heading: var(--fraunces), var(--telugu), Georgia, serif;
+  --font-body: var(--dm-sans), var(--telugu), Arial, sans-serif;
 }
 
 @layer base {
   html {
-    --bottom-reserve: calc(9.5rem + env(safe-area-inset-bottom));
+    --bottom-reserve: calc(3.5rem + env(safe-area-inset-bottom));
     scroll-padding-block: 5rem var(--bottom-reserve);
   }
   @media (min-width: 48rem) {
     html { --bottom-reserve: calc(6rem + env(safe-area-inset-bottom)); }
+  }
+  body:has(button[aria-haspopup="dialog"][aria-expanded="true"]) [data-location="mobile_bar"] {
+    display: none;
   }
   body { padding-bottom: var(--bottom-reserve); }
   a, button, input { min-width: 44px; min-height: 44px; }

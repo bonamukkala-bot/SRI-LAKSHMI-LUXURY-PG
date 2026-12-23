@@ -4,22 +4,15 @@ import { hostelToday, prepareEnquiry } from "./enquiry";
 
 const today = "2026-12-21";
 const valid = {
-  hostel: "mens", name: "Test Visitor", phone: "9876543210", room: "2 sharing",
+  hostel: "mens", name: "Test Visitor", room: "2 sharing",
   ac: "Non-AC", date: today, message: "Food & AC? + details",
 };
 
-it.each(["9876543210", "+919876543210", "+91 98765 43210"])("normalizes %s", phone => {
-  const result = prepareEnquiry({ ...valid, phone }, today);
+it("allows an unspecified AC preference", () => {
+  const result = prepareEnquiry({ ...valid, ac: "" }, today);
   const text = new URL(result.url!).searchParams.get("text");
-  for (const value of [valid.name, "+919876543210", valid.ac, "21 December 2026", valid.message]) {
-    expect(text).toContain(value);
-  }
-});
-
-it.each(["", "1234567890", "987654321", "98765432100", "+449876543210", "98765abcd0"])("rejects %s", phone => {
-  const result = prepareEnquiry({ ...valid, phone }, today);
-  expect(result.errors.phone).toBeTruthy();
-  expect(result.url).toBeUndefined();
+  expect(text).toContain(valid.message);
+  expect(text).not.toContain("AC preference:");
 });
 
 it.each(["", "2026-12-20", "2027-02-29", "invalid"])("rejects date %s", date => {

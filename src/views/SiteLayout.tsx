@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from "next";
+import { Fraunces, DM_Sans, Noto_Sans_Telugu } from "next/font/google";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { Chatbot } from "@/components/chatbot/Chatbot";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { Clarity } from "@/components/analytics/Clarity";
+import "lenis/dist/lenis.css";
+import { site } from "@/data/site";
+import { brandColors } from "@/data/brand";
+import "@/app/globals.css";
+import { translator, type LocaleProps } from "@/data/language";
+
+const telugu = Noto_Sans_Telugu({ subsets: ["telugu"], display: "swap", variable: "--telugu", preload: false });
+
+// One variable file per family covers the weights used across the site.
+const heading = Fraunces({ weight: "variable", subsets: ["latin"], variable: "--fraunces" });
+const body = DM_Sans({ weight: "variable", subsets: ["latin"], variable: "--dm-sans" });
+
+export const viewport: Viewport = { viewportFit: "cover" };
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.siteUrl),
+  title: { default: site.name, template: `%s | ${site.name}` },
+};
+
+export default function SiteLayout({ children, lang }: LocaleProps & { children: React.ReactNode }) {
+  return (
+    <html lang={lang === "te" ? "te" : "en-IN"} className={`${telugu.variable} ${heading.variable} ${body.variable}`}
+      style={{ "--brand": brandColors.brand, "--cream": brandColors.cream } as React.CSSProperties}>
+      <body className="flex min-h-dvh flex-col">
+        <a href="#main-content" className="skip-link">{translator(lang)("Skip to content")}</a>
+        <SmoothScroll>
+          <Navbar />
+          {children}
+          <Footer lang={lang} />
+          <MobileActionBar />
+          <Chatbot />
+        </SmoothScroll>
+        <GoogleAnalytics />
+        <Clarity />
+      </body>
+    </html>
+  );
+}

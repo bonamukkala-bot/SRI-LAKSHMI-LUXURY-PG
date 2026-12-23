@@ -1,38 +1,33 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { MessageCircle } from "lucide-react";
+import { translator, type LocaleProps } from "@/data/language";
+import Image from "next/image";
+import { foodCopy, mealKeys, mealLabels, dishesFor } from "@/data/food";
 import type { Pg } from "@/lib/types";
-import { whatsappLink } from "@/lib/links";
-import { foodCopy } from "@/data/food";
-import { home } from "@/data/home";
 import { PgSection } from "./PgSection";
-import { FoodGrid } from "./FoodGrid";
 
-export function FoodMenu({ pg }: { pg: Pg }) {
-  const { credits } = foodCopy;
-  const items = pg.food.map(item => ({
-    ...item, available: existsSync(join(process.cwd(), "public", item.image)),
-  }));
-
+export function FoodMenu({ lang, pg }: LocaleProps & { pg: Pg }) {
+  const t = translator(lang);
+  const { credits, featured } = foodCopy;
   return (
-    <PgSection id="food" title={foodCopy.title}>
-      <p className="-mt-4 mb-6 text-muted">{foodCopy.intro}</p>
-      <FoodGrid items={items} />
-      <p className="mt-4 text-xs leading-relaxed text-muted">
-        {credits.label} ? {credits.photos.map(photo => (
-          <span key={photo.url}>
-            <a className="underline" href={photo.url}>{photo.title}</a> by {photo.author} ? {" "}
-          </span>
-        ))}
-        <a className="underline" href={credits.licenseUrl}>{credits.license}</a> ? {credits.changes}
-      </p>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-accent-soft p-5 text-accent">
-        <p>{foodCopy.note}</p>
-        <a href={whatsappLink(foodCopy.message(pg.name), pg.whatsapp)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-contrast">
-          <MessageCircle size={18} aria-hidden />{home.whatsapp}
-        </a>
+    <PgSection lang={lang} id="food" title={foodCopy.title}>
+      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+        {mealKeys.map(key => <div key={key}>
+          <h3 className="text-xl text-accent">{t(mealLabels[key])}</h3>
+          <p className="mt-2 text-sm leading-6">{dishesFor(key)}</p>
+        </div>)}
       </div>
+      <p className="mt-6 text-sm text-muted">{t(foodCopy.note)}</p>
+      <div className="mt-3 flex snap-x gap-4 overflow-x-auto pb-4" tabIndex={0}>
+        {pg.food.filter(item => featured.includes(item.id)).map(item => (
+          <figure key={item.id} className="w-52 shrink-0 snap-start">
+            <Image src={item.image} alt={item.imageAlt} width={208} height={156} loading="lazy" className="aspect-4/3 rounded-2xl object-cover" />
+            <figcaption className="mt-2 text-sm font-semibold">{item.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted">{t(credits.label)}
+        {credits.photos.map(photo => <span key={photo.url}> | <a className="underline" href={photo.url}>{photo.title} — {photo.author}</a></span>)}
+        {" | "}<a className="underline" href={credits.licenseUrl}>{credits.license}</a> | {t(credits.changes)}
+      </p>
     </PgSection>
   );
 }

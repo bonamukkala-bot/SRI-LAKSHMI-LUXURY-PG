@@ -1,42 +1,30 @@
-import Image from "next/image";
+import { translator, type LocaleProps } from "@/data/language";
+import { enquiry, labels, money } from "@/data/pg";
+import { charges } from "@/data/shared";
 import type { Pg } from "@/lib/types";
-import { MessageCircle } from "lucide-react";
-import { terms } from "@/data/shared";
-import { enquiry, labels, money, roomName } from "@/data/pg";
 import { whatsappLink } from "@/lib/links";
 import { PgSection } from "./PgSection";
 
-export function RoomsPricing({ pg }: { pg: Pg }) {
+export function RoomsPricing({ lang, pg }: LocaleProps & { pg: Pg }) {
+  const t = translator(lang);
   return (
-    <PgSection id="rooms" title={labels.rooms}>
-      <div className={`grid gap-4 md:grid-cols-2 ${pg.roomTypes.length === 3 ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
+    <PgSection lang={lang} id="rooms" title={labels.rooms}>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
         {pg.roomTypes.map(room => (
-          <article key={room.sharing} className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white/60 p-5">
-            {room.image?.published && room.image.card && (
-              <div className="-mx-5 -mt-5 mb-5">
-                <Image {...room.image.card} alt={room.image.alt} placeholder="blur" loading="lazy"
-                  sizes="(min-width: 1280px) 252px, (min-width: 1152px) 520px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 40px)"
-                  className="aspect-[4/3] w-full object-cover" />
-              </div>
-            )}
-            <h3 className="text-2xl">{roomName(room)}</h3>
-            <p className="mt-6 text-sm text-muted">
-              <strong className="text-3xl text-accent">{money(room.monthlyRent)}</strong>{labels.monthly}
-            </p>
-            <p className="mt-2 text-sm">{labels.deposit} · {money(room.securityDeposit)}</p>
-            <div className="mb-6 mt-5 grow space-y-3 border-t border-border pt-4 text-sm text-muted">
-              <p>{terms.maintenance}</p>
-              <p>{terms.advance}</p>
-              <p>{terms.electricity}</p>
-              <p>{terms.notice}</p>
-            </div>
-            <a data-location="room_card" data-room={room.sharing} href={whatsappLink(enquiry(pg, room), pg.whatsapp)}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-contrast hover:brightness-110">
-              <MessageCircle size={16} aria-hidden />{labels.enquire}
-            </a>
+          <article key={room.sharing} className="rounded-2xl border border-border bg-white/70 p-5">
+            <h3 className="text-accent">{t(room.sharing)}</h3>
+            <p className="my-2"><strong className="text-2xl">{money(room.monthlyRent)}</strong>{t(labels.monthly)}</p>
+            <p className="text-sm text-muted">{t(labels.cooling)}</p>
+            <a className="mt-4 inline-block rounded-full bg-accent px-4 py-3 text-sm font-semibold text-accent-contrast"
+              href={whatsappLink(enquiry(pg, room), pg.whatsapp)}>{t(labels.ask)}</a>
           </article>
         ))}
       </div>
+      <p className="mt-5 rounded-2xl bg-accent-soft p-5 text-sm leading-7">
+        {charges.map((charge, i) => <span key={charge}>{i > 0 && " · "}{t(charge)}
+          {i === 2 && <> (<a className="font-semibold text-accent underline" href={whatsappLink(labels.askAdvance(pg.name), pg.whatsapp)}>{t(labels.ask)}</a>)</>}
+        </span>)}
+      </p>
     </PgSection>
   );
 }

@@ -28,10 +28,10 @@ it("resumes the original request and remembers a change of hostel", () => {
 it.each([
   ["ladies hostel fees", "17,000"], ["womens 2 shring prce", "10,000"],
   ["mens depsoit", "3,000"], ["maintenence", "1,000"], ["bijli", "app"],
-  ["pwr bkp", "backup"], ["boys opening date", "1 May 2021"],
+  ["pwr bkp", "backup"], ["boys opening date", "May 2021"],
   ["ladies hostel address", "Plot No. 208"], ["men location", "Near DLF"],
   ["students", "professionals"], ["wifi unda", "Wi-Fi"], ["bike parking", "bike"],
-  ["washing machine", "dhobi"], ["notice period", "15 days"], ["ac", "owner"],
+  ["washing machine", "dhobi"], ["notice period", "15 days"], ["ac", "AC and non-AC available"],
 ])("understands %s", (q, fact) => expect(answerQuestion(q).text.toLowerCase()).toContain(fact.toLowerCase()));
 
 it("answers every part after clarification", () => {

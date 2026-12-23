@@ -15,11 +15,6 @@ export interface Amenity {
 }
 
 
-export interface Rule {
-  checklist?: string[];
-  title: string;
-  description: string;
-}
 
 interface FaqEntry {
   id: string;
@@ -72,14 +67,24 @@ export interface Landmark {
   approximateDistanceKm?: number;
 }
 
+export interface Commute {
+  name: string;
+  aliases: string[];
+  distance: string;
+  time: string;
+  mode: "walk" | "drive";
+  mapsUrl: string;
+}
+
 export interface Pg {
+  commute?: Commute[];
   slug: "mens-pg" | "womens-pg";
   name: string;
   theme: "mens" | "womens";
   openingDate: string;
   tagline: string;
   shortDescription: string;
-  overview: [string, string];
+  overview: string[];
   fullAddress: string;
   area: string;
   city: string;
@@ -93,8 +98,6 @@ export interface Pg {
   roomTypes: [RoomType, ...RoomType[]];
   amenities: Amenity[];
   food: FoodItem[];
-  rules: Rule[];
   gallery: GalleryImage[];
   testimonials: Testimonial[];
-  safetyPoints?: Rule[];
 }

@@ -1,9 +1,12 @@
+import { localAnswer, matchingQuestion, replyLanguage } from "@/data/chatLanguage";
+import { translator, type Language } from "@/data/language";
+import { commuteCopy, hasGallery } from "@/data/pg";
 import { siteFaqs, chatbotKnowledge, rentFor, roomSummary, openedFor, amenitiesFor } from "@/data/faqs";
 import { mensPg } from "@/data/mens-pg";
 import { womensPg } from "@/data/womens-pg";
 import { terms } from "@/data/shared";
 import { chat, initialChips } from "@/data/chatbot";
-import type { Faq, RoomType } from "./types";
+import type { Commute, Faq, RoomType } from "./types";
 
 const hostels = { men: mensPg, women: womensPg };
 export type Audience = keyof typeof hostels;
@@ -79,7 +82,6 @@ function score(faq: Faq, text: string, audience?: Audience) {
   }
   if (faq.id === "maintenance-cycle" && phrase("maintenance") && /\b(monthly|frequency|often|once|1 time)\b/.test(text)) points += 15;
   if (faq.id === "ac-price" && phrase("ac") && /\b(price|cost|charges?|extra|rate|surcharge)\b/.test(text)) points += 18;
-  if (faq.id === "safety" && text === "security") points += 5;
   if (faq.id === "chicken-days" && phrase("chicken") && /\b(when|days?|date)\b/.test(text)) points += 15;
   if (faq.id === "electricity" && phrase("electricity")) points += 5;
   if (faq.id === "cooling" && phrase("ac")) points += 3;
@@ -96,10 +98,12 @@ export function matchFaq(input: string, audience = detectPg(input)) {
 }
 
 export type Reply = {
+  language?: Language;
   text: string;
   chips: string[];
   property?: typeof mensPg;
   room?: RoomType;
+  route?: Commute;
   gallery?: string;
   hostel?: string;
   handoff?: boolean;
@@ -117,12 +121,12 @@ const hostelTopics = new Set(["rent", "sharing", "opened", "amenities"]);
 const queryTopics = [
   ["deposit", /\bdeposit\b/], ["maintenance", /\bmaintenance\b/],
   ["advance", /\badvance\b/], ["electricity", /\b(electricity|current bill|recharge)\b/],
+  ["cctv", /\b(cctv|safe|safety|security(?! deposit))\b/], ["water", /\bwater\b/],
   ["wifi", /\bwifi\b/], ["laundry", /\b(washing|laundry|dhobi)\b/],
   ["notice", /\bnotice\b/], ["parking", /\bbike parking\b/],
   ["backup", /\bpower backup\b/], ["cleaning", /\bcleaning\b/],
   ["meals", /\b(food|menu|khana|bhojanam)\b/], ["cooling", /\bac\b/],
   ["residents", /\b(students?|professionals?|working|who can stay)\b/],
-  ["safety", /\b(safety|security(?! deposit))\b/],
 ] as const;
 
 function parts(input: string) {
@@ -136,7 +140,19 @@ export function answerQuestion(input: string, context?: Audience): Reply {
   const audience = detectPg(text) ?? context;
   const pg = audience && hostels[audience];
   const base = { audience, hostel: pg?.name };
+  // Check unconfirmed requests before matching general amenities or splitting questions.
+  if (/\b(hot ?water|warm water|heated water|water heaters?|geysers?|geisers?|guards?|gate|curfew|visitors?|guest policy|visiting hours|documents?|id proof)\b/.test(text)) {
+    return { ...base, text: chat.unsure, chips: pick, handoff: true, question: input };
+  }
   const choose = { ...base, text: chat.choose, chips: pick, pending: input };
+  const route = womensPg.commute?.find(({ aliases }) =>
+    aliases.some(alias => (" " + text + " ").includes(" " + alias + " ")));
+  if (route && /\b(far|distance|near|nearby|close|reach|commute|route|directions|long|time|km|walk|drive|travel)\b/.test(text)) {
+    if (!pg) return choose;
+    if (audience === "men") return { ...base, text: commuteCopy.owner, handoff: true, question: input, chips: pick };
+    return { ...base, route, question: input, chips: pick,
+      text: `${route.name} · ${route.distance} · ${route.time} ${route.mode}. Distances and times are approximate and vary with traffic.` };
+  }
   const general = (text: string) => ({ ...base, text, chips: initialChips });
   if (/^(hello+|hey+|hi+|namaste|namaskaram|good (morning|afternoon|evening))( there| sir| team)?$/.test(text)) return general(chat.hello);
   if (/what is (a )?pg$|pg meaning/.test(text)) return general(chat.definition);
@@ -169,6 +185,7 @@ export function answerQuestion(input: string, context?: Audience): Reply {
   }
 
   if (/\b(photos?|pictures?|pics?|images?|gallery)\b/.test(text) && !/\b(documents?|id proof)\b/.test(text)) {
+    if (pg && !hasGallery(pg)) return { ...general(chat.pendingPhotos), handoff: true, question: input };
     return pg ? { ...general(pg.shortDescription), question: input, gallery: "/" + pg.slug + "/#gallery" } : choose;
   }
   if (/^(?:tell me |tell us )?about (?:the |your |this )?(?:mens? |womens? |ladies )?(?:hostel|pg)$|^(?:hostel|pg)(?: details| overview)?$/.test(text)) {
@@ -245,7 +262,7 @@ export function answerQuestion(input: string, context?: Audience): Reply {
     chips: handoff ? pick : [chat.find, chat.rent, chat.food, chat.location].filter(c => normalize(c) !== text) };
 }
 
-export function nextReply(input: string, previous?: Reply): Reply {
+function followUp(input: string, previous?: Reply): Reply {
   const chosen = detectPg(input);
   const audience = chosen ?? previous?.audience;
   const text = normalize(input);
@@ -263,7 +280,19 @@ export function nextReply(input: string, previous?: Reply): Reply {
     : reply.question };
 }
 
-export function conversation(questions: readonly string[]): Reply[] {
+export function nextReply(input: string, previous?: Reply, page: Language = "en"): Reply {
+  const question = matchingQuestion(input);
+  const reply = followUp(question, previous);
+  const choosing = previous?.pending && (input === chat.men || input === chat.women);
+  const language = choosing ? previous.language ?? page : replyLanguage(input, page);
+  const text = language === "te" ? reply.text.split("\n\n").map(localAnswer).join("\n\n") : reply.text;
+  return {
+    ...reply, language, text, chips: reply.chips.map(translator(page)),
+    question: reply.handoff ? (previous?.pending && detectPg(input) ? previous.pending : input) : reply.question,
+  };
+}
+
+export function conversation(questions: readonly string[], page: Language = "en"): Reply[] {
   let previous: Reply | undefined;
-  return questions.map(input => previous = nextReply(input, previous));
+  return questions.map(input => previous = nextReply(input, previous, page));
 }

@@ -1,10 +1,10 @@
+import { overviewAmenities } from "./amenities";
 import type { GalleryImage } from "@/lib/types";
 import { photos } from "./womens-pg-photos.generated";
-import { labels } from "./pg";
 import { foodItems } from "./food";
 import { directionsLink } from "@/lib/links";
 import { site } from "./site";
-import { amenities, landmarks, policies, room, type HostelPg } from "./shared";
+import { amenities, landmarks, room, type HostelPg } from "./shared";
 
 function photo(key: keyof typeof photos, category: GalleryImage["category"], caption: string): GalleryImage {
   const asset = photos[key];
@@ -28,13 +28,33 @@ export const womensPg: HostelPg = {
   displayName: property.displayName,
   openingDate: property.openingDate,
   slug: "womens-pg",
-  theme: property.theme,
-  tagline: "Safe • Comfortable • Homely Stay",
-  shortDescription: `${property.name} near DLF Cyber City, Gachibowli, Hyderabad with ${sharing} sharing.`,
-  overview: [
-    `${property.name} welcomes students and working professionals. Choose from ${sharing} sharing. ${labels.cooling}`,
-    "The hostel offers spacious rooms, 24x7 security and CCTV. Residents have access to free Wi-Fi, power backup and bike parking.",
+  // Approximate estimates, verify in Google Maps before launch.
+  commute: [
+    {
+      name: "DLF Cyber City", aliases: ["dlf"],
+      distance: "~0.7 km", mode: "walk", time: "~10 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.4468629,78.360022&destination=DLF+Cyber+City,+Gachibowli,+Hyderabad&travelmode=walking",
+    },
+    {
+      name: "HITEC City", aliases: ["hitec city", "hi tech city", "hitech city"],
+      distance: "~3.5 km", mode: "drive", time: "~15 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.4468629,78.360022&destination=HITEC+City,+Hyderabad&travelmode=driving",
+    },
+    {
+      name: "Mindspace Madhapur", aliases: ["mindspace", "mind space"],
+      distance: "~5 km", mode: "drive", time: "~20 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.4468629,78.360022&destination=Raheja+Mindspace,+HITEC+City,+Madhapur,+Hyderabad&travelmode=driving",
+    },
+    {
+      name: "Financial District", aliases: ["financial district"],
+      distance: "~5 km", mode: "drive", time: "~20 min",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=17.4468629,78.360022&destination=Financial+District,+Nanakramguda,+Hyderabad&travelmode=driving",
+    },
   ],
+  theme: property.theme,
+  tagline: "Opened December 2026",
+  shortDescription: `${property.name} near DLF Cyber City, Gachibowli, Hyderabad with ${sharing} sharing.`,
+  overview: [`${property.name} opened in December 2026 near DLF Cyber City for students and working professionals. Choose 1, 2, 3 or 4 sharing rooms, AC or non-AC, with ${overviewAmenities}.`],
   addressConfirmed: true,
   fullAddress: property.address,
   area: "Gachibowli",
@@ -46,31 +66,24 @@ export const womensPg: HostelPg = {
   googleMapsUrl: directionsLink(property),
   phone: site.phone,
   secondaryPhone: property.secondaryPhone,
-  whatsapp: site.whatsapp,
+  whatsapp: property.whatsapp,
   landmarks,
   rentsConfirmed: true,
   roomTypes,
-  amenities: [
-    ...amenities,
-    { name: "24x7 Security", description: "Security is available around the clock.", icon: "ShieldCheck" },
-    { name: "Spacious Rooms", description: "Spacious rooms with 1 to 4 sharing.", icon: "BedDouble" },
-  ],
+  amenities,
   food: foodItems,
-  rules: policies,
-  safetyPoints: [
-    { title: "24x7 Security", description: "Security is available around the clock." },
-    { title: "CCTV", description: "The hostel has CCTV surveillance." },
-  ],
   gallery: [
+    photo("exterior-tall", "Building", "Women’s hostel exterior"),
+    photo("exterior-gate", "Building", "Women’s hostel entrance"),
     threeCots,
     photo("room-double-bed", "Rooms", "Room with a double bed and a wardrobe"),
     photo("lobby", "Common areas", "Ground-floor reception and seating area"),
-    photo("bathroom-shower", "Bathrooms", "Bathroom with shower and water heater"),
+    photo("bathroom-shower", "Bathrooms", "Bathroom with shower"),
     photo("bathroom-basin", "Bathrooms", "Bathroom wash basin with mirror"),
-    photo("utility-generator", "Facilities", "Ground-floor utility area with backup generator and drinking water dispenser"),
+    photo("utility-generator", "Facilities", "Ground-floor utility area with backup generator"),
     photo("bathroom-toilet", "Bathrooms", "Toilet and tap area"),
     photo("room-wardrobes", "Rooms", "Room with three wardrobes and cots"),
   ],
-  // TODO: confirm with client — genuine resident testimonials approved for publication.
+  // TODO: client to confirm — genuine resident testimonials approved for publication.
   testimonials: [],
 };

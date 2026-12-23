@@ -1,4 +1,4 @@
-import { mensPg, mensTwin } from "./mens-pg";
+import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
 import { locationLabel, startingPrice, trustBadge } from "./pg";
 import { site } from "./site";
@@ -10,8 +10,8 @@ export const home = {
   previous: "Previous testimonial",
   next: "Next testimonial",
   showReview: "Show testimonials starting at",
-  locationsHeading: "Visit our PGs",
-  nearby: "Nearby landmarks",
+  locationsHeading: "Visit our hostels",
+  nearby: "Nearby",
   distanceUnit: "km",
   call: "Call",
   whatsapp: "WhatsApp",
@@ -20,8 +20,8 @@ export const home = {
   location: "PG accommodation in Hyderabad",
   heading: ["Sri Lakshmi PGs", "in Hyderabad"],
   subline: "Hostels for working professionals and students near DLF Cyber City, with A/C and non-A/C rooms.",
-  trust: ["Home-style food", "Room cleaning", "Free Wi-Fi"],
-  choiceHeading: "Choose your PG",
+  trust: ["Tasty food", "Room cleaning", "Wi-Fi"],
+  choiceHeading: "Choose your hostel",
   details: "View details",
 };
 
@@ -34,7 +34,7 @@ export const choices = [mensPg, womensPg].map((pg) => {
   const property = site.properties.find(({ theme }) => theme === pg.theme)!;
   return {
     ...property,
-    image: pg.theme === "mens" ? mensTwin : pg.roomTypes.find(room => room.image?.published)?.image,
+    image: pg.gallery.find(photo => photo.published && photo.card),
     name: pg.name,
     explore: `Explore ${property.shortName}`,
     price: startingPrice(pg),

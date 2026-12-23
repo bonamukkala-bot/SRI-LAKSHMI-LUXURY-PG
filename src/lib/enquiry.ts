@@ -15,12 +15,10 @@ export function prepareEnquiry(values: Enquiry, today = hostelToday()) {
   const copy = enquiryCopy.errors;
   const hostel = enquiryHostels.find(pg => pg.id === values.hostel);
   const room = hostel?.rooms.find(r => r.sharing === values.room);
-  const phone = values.phone.trim().replace(/[\s-]/g, "");
   const date = new Date(values.date + "T00:00:00Z");
 
   if (!hostel) errors.hostel = copy.hostel;
   if (!values.name.trim()) errors.name = copy.name;
-  if (!/^(?:\+91)?[6-9]\d{9}$/.test(phone)) errors.phone = copy.phone;
   if (!room) errors.room = copy.room;
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== values.date || values.date < today) {
     errors.date = copy.date;
@@ -32,9 +30,8 @@ export function prepareEnquiry(values: Enquiry, today = hostelToday()) {
     "*" + hostel.name + " | Room enquiry*",
     "",
     fields.name + ": " + values.name.trim(),
-    fields.phone + ": +91" + phone.slice(-10),
     fields.room + ": " + room.sharing,
-    fields.ac + ": " + values.ac,
+    ...(values.ac ? [fields.ac + ": " + values.ac] : []),
     fields.date + ": " + date.toLocaleDateString("en-IN", { dateStyle: "long", timeZone: "UTC" }),
     "",
     ...roomCharges(room).map(([label, price]) => label + ": " + price),

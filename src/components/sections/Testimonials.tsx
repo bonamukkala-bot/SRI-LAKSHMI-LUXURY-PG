@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/useLanguage";
+
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { home } from "@/data/home";
@@ -13,6 +15,7 @@ export function Testimonials({ testimonials = allReviews }: { testimonials?: Tes
 }
 
 function ReviewCarousel({ testimonials }: { testimonials: Testimonial[] }) {
+  const { t } = useLanguage();
   const track = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [last, setLast] = useState(testimonials.length - 1);
@@ -44,10 +47,10 @@ function ReviewCarousel({ testimonials }: { testimonials: Testimonial[] }) {
 
   const button = "grid size-11 place-items-center rounded-full border border-brand/40 text-brand hover:bg-cream disabled:opacity-40";
   return (
-    <section className="bg-accent-soft/55 py-16 md:py-24" aria-label={home.reviewsHeading}>
+    <section className="bg-accent-soft/55 py-16 md:py-24" aria-label={t(home.reviewsHeading)}>
       <Container>
-        <SectionHeading>{home.reviewsHeading}</SectionHeading>
-        <ul ref={track} tabIndex={0} aria-label={home.reviewsHeading}
+        <SectionHeading>{t(home.reviewsHeading)}</SectionHeading>
+        <ul ref={track} tabIndex={0} aria-label={t(home.reviewsHeading)}
           className="relative mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth">
           {testimonials.map(({ name, role, quote }) => (
             <li key={name} className="flex grow shrink-0 basis-full snap-start flex-col rounded-2xl bg-cream p-7 md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
@@ -59,16 +62,16 @@ function ReviewCarousel({ testimonials }: { testimonials: Testimonial[] }) {
           ))}
         </ul>
         {last > 0 && <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" className={button} aria-label={home.previous} disabled={!active} onClick={() => show(active - 1)}>
+          <button type="button" className={button} aria-label={t(home.previous)} disabled={!active} onClick={() => show(active - 1)}>
             <ArrowLeft size={18} aria-hidden />
           </button>
           {testimonials.slice(0, last + 1).map(({ name }, i) => (
-            <button type="button" key={name} onClick={() => show(i)} aria-label={`${home.showReview} ${name}`}
+            <button type="button" key={name} onClick={() => show(i)} aria-label={`${t(home.showReview)} ${name}`}
               aria-current={i === active ? "true" : undefined} className="grid size-11 place-items-center rounded-full">
               <span className={`h-2 rounded-full bg-brand ${i === active ? "w-5" : "w-2 opacity-40"}`} />
             </button>
           ))}
-          <button type="button" className={button} aria-label={home.next} disabled={active === last} onClick={() => show(active + 1)}>
+          <button type="button" className={button} aria-label={t(home.next)} disabled={active === last} onClick={() => show(active + 1)}>
             <ArrowRight size={18} aria-hidden />
           </button>
         </div>}

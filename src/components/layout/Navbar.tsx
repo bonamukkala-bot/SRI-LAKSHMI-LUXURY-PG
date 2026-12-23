@@ -1,5 +1,8 @@
 "use client";
 
+import { LanguageToggle } from "./LanguageToggle";
+import { useLanguage } from "../useLanguage";
+import { englishPath, localPath } from "@/data/language";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -12,16 +15,17 @@ import { pauseScroll, resumeScroll } from "./SmoothScroll";
 import { containTab } from "@/lib/dialogFocus";
 
 function NavLinks({ close }: { close?: () => void }) {
-  const path = usePathname().replace(/\/$/, "");
+  const { lang, t } = useLanguage();
+  const path = englishPath(usePathname()).replace(/\/$/, "");
   return (
-    <nav aria-label="Primary" className={close ? "flex flex-col py-6" : "hidden items-center gap-5 md:flex lg:gap-8"}>
+    <nav aria-label={t("Primary")} className={close ? "flex flex-col py-6" : "hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-5"}>
       {navigation.map(({ name, href }) => {
         const active = path === href.slice(0, -1);
         return (
-          <Link prefetch={false} key={href} href={href} onClick={close} aria-current={active ? "page" : undefined}
+          <Link prefetch={false} key={href} href={localPath(href, lang)} onClick={close} aria-current={active ? "page" : undefined}
             className={`${close ? "rounded-xl px-4 py-3 font-heading text-2xl" : "border-b-2 py-2 text-sm font-semibold"}
               ${active ? "border-brand text-brand " + (close ? "bg-accent-soft" : "") : "border-transparent text-muted hover:text-brand"}`}>
-            {name}
+            {t(name)}
           </Link>
         );
       })}
@@ -30,6 +34,7 @@ function NavLinks({ close }: { close?: () => void }) {
 }
 
 function MobileMenu() {
+  const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [drawer, animate] = useAnimate<HTMLDivElement>();
@@ -42,7 +47,7 @@ function MobileMenu() {
   }
 
   useEffect(() => {
-    const desktop = matchMedia("(min-width: 48rem)");
+    const desktop = matchMedia("(min-width: 64rem)");
     const element = dialog.current;
     function resize() {
       if (desktop.matches) {
@@ -59,8 +64,8 @@ function MobileMenu() {
 
   return (
     <>
-      <button type="button" className="grid size-12 place-items-center rounded-full text-brand md:hidden"
-        aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu"
+      <button type="button" className="grid size-12 place-items-center rounded-full text-brand lg:hidden"
+        aria-label={t("Open menu")} aria-expanded={open} aria-controls="mobile-menu"
         onClick={() => {
           dialog.current?.showModal();
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -72,7 +77,7 @@ function MobileMenu() {
         }}>
         <Menu aria-hidden />
       </button>
-      <dialog id="mobile-menu" ref={dialog} aria-label="Site menu" onKeyDown={containTab}
+      <dialog id="mobile-menu" ref={dialog} aria-label={t("Site menu")} onKeyDown={containTab}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent backdrop:bg-black/35"
         onCancel={(event) => { event.preventDefault(); close(); }}
         onClose={resumeScroll}
@@ -81,13 +86,14 @@ function MobileMenu() {
           className="ml-auto flex h-full w-[88%] max-w-sm flex-col overflow-y-auto bg-cream p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between border-b border-border pb-4">
             <Logo placement="menu" onClick={close} />
-            <button type="button" className="grid size-12 place-items-center rounded-full bg-accent-soft text-brand" aria-label="Close menu" onClick={close}>
+            <button type="button" className="grid size-12 place-items-center rounded-full bg-accent-soft text-brand" aria-label={t("Close menu")} onClick={close}>
               <X aria-hidden />
             </button>
           </div>
+          <LanguageToggle menu />
           <NavLinks close={close} />
           <div className="mt-auto flex gap-2 text-sm font-semibold *:flex *:min-h-12 *:flex-1 *:items-center *:justify-center *:gap-2 *:rounded-full">
-            <a href={telLink()} onClick={close} className="bg-accent-soft text-brand"><Phone size={16} aria-hidden />Call</a>
+            <a href={telLink()} onClick={close} className="bg-accent-soft text-brand"><Phone size={16} aria-hidden />{t("Call")}</a>
             <a href={whatsappLink()} onClick={close} className="bg-brand text-accent-contrast"><MessageCircle size={16} aria-hidden />WhatsApp</a>
           </div>
         </div>
@@ -99,17 +105,24 @@ function MobileMenu() {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 12);
+    let last = window.scrollY;
+    const update = () => {
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > 12);
+      if (last !== y) document.documentElement.style.setProperty("--nav-offset", y > 72 && y > last && window.innerWidth < 1024 ? "0px" : "4.5rem");
+      last = y;
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
-    <header data-location="navbar" className={`sticky top-0 z-40 ${scrolled ? "bg-cream/95 shadow-sm backdrop-blur-md" : "bg-transparent"}`}>
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 sm:px-12">
+    <header data-location="navbar" className={`sticky top-[calc(var(--nav-offset,4.5rem)-4.5rem)] z-40 focus-within:top-0 lg:top-0 ${scrolled ? "bg-cream/95 shadow-sm backdrop-blur-md" : "bg-transparent"}`}>
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-3 sm:px-8">
         <Logo placement="header" />
         <NavLinks />
+        <LanguageToggle />
         <MobileMenu />
       </div>
     </header>

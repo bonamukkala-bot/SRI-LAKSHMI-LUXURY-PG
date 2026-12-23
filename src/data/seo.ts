@@ -1,6 +1,7 @@
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
-import { startingPrice } from "./pg";
+import { metaAmenities } from "./amenities";
+import { headline, startingPrice } from "./pg";
 
 export const seo: Record<string, { title: string; description: string }> = {
   "/privacy/": {
@@ -9,23 +10,23 @@ export const seo: Record<string, { title: string; description: string }> = {
   },
   "/": {
     title: "Men’s and Women’s PGs in Hyderabad",
-    description: "Men’s and women’s PGs near DLF Cyber City in Hyderabad for students and working professionals, with home-style meals, free Wi-Fi and room cleaning.",
+    description: `Men’s and women’s hostels near DLF Cyber City in Hyderabad for students and working professionals, with ${metaAmenities}.`,
   },
   "/mens-pg/": {
-    title: "Men’s Hostel (PG) in Hyderabad",
-    description: `${mensPg.shortDescription} ${startingPrice(mensPg)}.`,
+    title: headline(mensPg),
+    description: `${headline(mensPg)}, Hyderabad. Shared rooms with ${metaAmenities}. ${startingPrice(mensPg)}.`,
   },
   "/womens-pg/": {
-    title: "Women’s Hostel in Gachibowli, Hyderabad",
-    description: `${womensPg.shortDescription} ${startingPrice(womensPg)}.`,
+    title: headline(womensPg),
+    description: `${headline(womensPg)}, Hyderabad. Shared rooms with ${metaAmenities}. ${startingPrice(womensPg)}.`,
   },
   "/gallery/": {
     title: "Hyderabad Hostel Gallery",
-    description: "Browse the gallery for Sri Lakshmi men’s and women’s PGs in Hyderabad. Filter by hostel to explore rooms, dining areas and entrances.",
+    description: "Browse published photos of rooms and common areas at Sri Lakshmi hostels in Hyderabad.",
   },
   "/faq/": {
-    title: "Hyderabad PG FAQs: Meals, Deposits & Policies",
-    description: "Read about meals, guest visits, deposits, Wi-Fi, laundry, admission documents, notice periods and safety at Sri Lakshmi PGs in Hyderabad.",
+    title: "Hyderabad PG FAQs: Meals and Amenities",
+    description: `Find answers about ${metaAmenities} at Sri Lakshmi hostels in Hyderabad.`,
   },
   "/about/": {
     title: "About Our Hostels in Hyderabad",

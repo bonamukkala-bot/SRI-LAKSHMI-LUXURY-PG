@@ -22,7 +22,8 @@ export function trackClick(event: MouseEvent) {
     if (location === "chatbot") trackEvent("chatbot_whatsapp_click", params);
   }
   if (href === "#directions" || href.startsWith("https://www.google.com/maps/dir/")) {
-    trackEvent("directions_click", params);
+    const { place } = el.dataset;
+    trackEvent("directions_click", place ? { ...params, place } : params);
   }
   if (action === "pg_card") trackEvent("pg_card_click", params);
   if (photo) trackEvent("gallery_open", { ...params, photo });

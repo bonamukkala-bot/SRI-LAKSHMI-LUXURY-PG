@@ -111,7 +111,7 @@ Google Gemini returned these answers in one evaluation batch on gemini-3.5-flash
 
 ### 25. వైఫై ఉందా? భోజనం ఎలా ఉంటుంది?
 
-[OK] Free Wi-Fi is available, and we serve home-style South and North Indian meals including breakfast, lunch, and dinner with chicken twice a week.
+[OK] Wi-Fi and tasty food are available.
 
 ### 26. Laundry, cleaning and power backup?
 

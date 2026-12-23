@@ -1,3 +1,4 @@
+import { translator } from "@/data/language";
 import { chatLimits } from "./chatLimits";
 import { chat } from "@/data/chatbot";
 import type { Reply } from "./chatbot";
@@ -14,8 +15,8 @@ export async function streamAnswer(
   const question = questions.at(-1)!;
   const history = questions.slice(-chatLimits.turns);
   const repeated = history.at(-2) === question;
-  const body = JSON.stringify({ questions: history, hostel: local.audience, previous });
-  const key = JSON.stringify([local.audience, question]);
+  const body = JSON.stringify({ questions: history, hostel: local.audience, previous, language: local.language ?? "en" });
+  const key = JSON.stringify([local.audience, local.language, question]);
   const cached = cache.get(key);
   if (local.unknown && cached && cached.expires > Date.now() && (repeated || cache.get(body) === cached)) {
     update(cached.reply.text);
@@ -24,7 +25,7 @@ export async function streamAnswer(
   const controller = new AbortController();
   const deadline = setTimeout(() => controller.abort(), 6000);
   try {
-    const reply = await readAnswer(body, question, AbortSignal.any([signal, controller.signal, AbortSignal.timeout(15000)]), text => {
+    const reply = await readAnswer(body, question, translator(local.language ?? "en"), AbortSignal.any([signal, controller.signal, AbortSignal.timeout(15000)]), text => {
       clearTimeout(deadline);
       update(text);
     });
@@ -41,7 +42,7 @@ export async function streamAnswer(
 }
 
 async function readAnswer(
-  body: string, question: string,
+  body: string, question: string, t: (text: string) => string,
   signal: AbortSignal, update: (text: string) => void,
 ): Promise<ModelAnswer> {
   const response = await fetch("/api/chat/", {
@@ -66,14 +67,14 @@ async function readAnswer(
       else if (typeof event.text === "string") output += event.text;
       const match = output.trimStart().match(/^\[(OK|CHOOSE|OWNER)\]\s*/);
       if (match?.[1] === "CHOOSE") {
-        update(chat.choose);
-        return { text: chat.choose, chips: [chat.men, chat.women], pending: question, handoff: false };
+        update(t(chat.choose));
+        return { text: t(chat.choose), chips: [chat.men, chat.women], pending: question, handoff: false };
       }
       if (!complete && !match && /^\[[A-Z]{0,6}$/.test(output.trimStart())) continue;
       const text = output.trimStart().slice(match?.[0].length ?? 0);
       if (text) update(text);
       if (complete && text.trim()) {
-        const chips = [chat.find, chat.rent, chat.food, chat.location];
+        const chips = [chat.find, chat.rent, chat.food, chat.location].map(t);
         return { text: text.trim(), handoff: match?.[1] === "OWNER" || /\b(refund|vacancy|car parking|advance amount|visiting hours|id proof)\b/i.test(question), chips };
       }
     }
