@@ -1,3 +1,4 @@
+import { FinalCta } from "@/components/sections/FinalCta";
 import { translator, type LocaleProps } from "@/data/language";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { LocationMap } from "@/components/sections/LocationMap";
@@ -47,6 +48,7 @@ export default function ContactPage({ lang }: LocaleProps) {
         </div>
       </Container>
       <EnquiryForm />
+      <FinalCta lang={lang} />
     </main>
   );
 }

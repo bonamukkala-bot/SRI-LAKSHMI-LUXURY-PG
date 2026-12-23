@@ -1,0 +1,382 @@
+﻿.pg-map,
+.pg-questions,
+#enquiry form[data-motion] {
+  --wash: color-mix(in srgb, var(--accent-soft) 54%, white);
+  --rim: linear-gradient(
+    124deg,
+    var(--accent),
+    var(--accent-soft) 36%,
+    #fff7de 60%,
+    #c09850
+  );
+  --shade: 0 14px 38px color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.atlas,
+#enquiry form[data-motion] {
+  background: var(--rim);
+  padding: 4px;
+  border-radius: 2rem;
+  box-shadow: var(--shade);
+}
+.atlas {
+  border-radius: 2rem 2rem 8px 8px;
+}
+.atlas-window {
+  position: relative;
+  /* Leave the attribution along the bottom edge intact. */
+  border-radius: 28px 28px 4px 4px;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+.atlas iframe {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 36vw, 455px);
+  display: block;
+}
+.streets,
+.streets:before {
+  position: absolute;
+  inset: 0;
+}
+.streets {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.streets:before {
+  content: "";
+  filter: blur(3px);
+  background:
+    linear-gradient(54deg, transparent 44%, #fff4cb 44% 47%, transparent 47%),
+    repeating-linear-gradient(112deg, transparent 0 68px, white 68px 75px),
+    repeating-linear-gradient(22deg, transparent 0 44px, white 44px 50px),
+    radial-gradient(ellipse at 24% 30%, #bcdfc2, transparent 46%);
+}
+.streets svg {
+  position: relative;
+}
+.atlas-window[data-loaded="false"] iframe,
+.atlas-window[data-loaded="true"] .streets {
+  opacity: 0;
+}
+.pg-ticket {
+  background: linear-gradient(
+    110deg,
+    var(--accent-soft),
+    var(--wash) 62%,
+    white
+  );
+  border: 1px solid var(--accent-soft);
+  box-shadow: var(--shade);
+}
+.pg-map .pg-ticket a {
+  text-align: center;
+  justify-self: stretch;
+}
+.previous-room {
+  display: none;
+}
+.beacon,
+.pg-go,
+.query,
+.writing {
+  position: relative;
+}
+.beacon:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.pg-go,
+#enquiry form[data-motion] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
+  font-weight: 600;
+  background: linear-gradient(
+    118deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 82%, black)
+  );
+  color: white;
+  box-shadow: 0 6px 15px #19162317;
+}
+.pg-go:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, #fff5, transparent 65%);
+  transform: translateX(-110%);
+}
+.pg-questions {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+.query {
+  border: 1px solid var(--accent-soft);
+  border-radius: 1.3rem;
+  background: #fff;
+  box-shadow: 0 3px 12px #36230e06;
+}
+.query[data-active="true"] {
+  background: var(--wash);
+  box-shadow: var(--shade);
+}
+.query:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 4px;
+  height: 32px;
+  border-radius: 0 6px 6px 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.query[data-active="true"]:before {
+  transform: scaleY(1);
+}
+.query button {
+  padding-inline: clamp(0.8rem, 3vw, 1.6rem);
+  border-radius: 1rem;
+}
+.ordinal {
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+.query[data-active="true"] .ordinal {
+  background: var(--accent);
+  color: white;
+}
+.response {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-inline: clamp(1rem, 3vw, 1.6rem);
+}
+.response p {
+  line-height: 1.8;
+  color: var(--ink);
+}
+.response a {
+  margin: 4px 6px 20px;
+}
+@media (min-width: 640px) {
+  .response {
+    padding-left: 4.6rem;
+  }
+}
+@media (scripting: enabled) {
+  .query[data-active="false"] .response {
+    grid-template-rows: 0fr;
+  }
+  .query[data-active="false"] .response > div {
+    opacity: 0;
+    transform: translateY(6px);
+    visibility: hidden;
+  }
+}
+#enquiry form[data-motion] {
+  padding: clamp(1.15rem, 4vw, 3rem);
+  padding-top: 2.4rem;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(#7949200a 0.8px, transparent 1px) 0 0/5px 5px padding-box,
+    linear-gradient(164deg, var(--wash), #fffcf6 33%, white) padding-box,
+    var(--rim) border-box;
+}
+#enquiry form[data-motion] em {
+  display: inline-block;
+  position: relative;
+  color: var(--accent) !important;
+}
+#enquiry form[data-motion] em:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 9px;
+  border-radius: 50%;
+  border-top: 3px solid #bd944c;
+  transform: rotate(-5deg);
+}
+.paper-field label {
+  display: inline-block;
+}
+.paper-field:focus-within label {
+  color: var(--accent);
+}
+.writing {
+  display: flow-root;
+}
+.writing :is(input, select, textarea) {
+  box-shadow: inset 0 2px 5px #34291905;
+  min-height: 52px;
+}
+.writing input[type="date"] {
+  background: linear-gradient(105deg, white 65%, var(--wash));
+  color: var(--accent);
+  font-weight: 600;
+}
+.writing:after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  inset-inline: 12px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.writing:focus-within:after {
+  transform: scaleX(1);
+}
+@keyframes pg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+@keyframes pg-unfold {
+  from {
+    clip-path: inset(0 0 100% round 2rem);
+  }
+  to {
+    clip-path: inset(0 round 2rem 2rem 8px 8px);
+  }
+}
+@keyframes pg-float {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes pg-ring {
+  to {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+@keyframes pg-pin {
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes pg-shake {
+  25%,
+  75% {
+    transform: translateX(3px);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes pg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas[data-seen] {
+    animation:
+      pg-unfold 0.75s ease backwards,
+      pg-float 5s ease-in-out infinite alternate;
+  }
+  .atlas iframe,
+  .streets {
+    transition: opacity 0.45s;
+  }
+  .atlas-window[data-loaded="false"] .streets svg {
+    animation: pg-pin 0.9s ease-in-out infinite alternate;
+  }
+  .beacon:before {
+    animation: pg-ring 2s ease-out infinite;
+  }
+  .pg-map .pg-ticket[data-seen] {
+    animation: pg-rise 0.55s 0.6s both;
+  }
+  .pg-map .atlas:not([data-running]) {
+    animation-play-state: running, paused;
+  }
+  .pg-map [data-motion]:not([data-running]) svg,
+  .pg-map [data-motion]:not([data-running]) .beacon:before,
+  #enquiry form[data-motion]:not([data-running]) :is(em, svg) {
+    animation-play-state: paused !important;
+  }
+  .pg-questions > [data-seen],
+  #enquiry form[data-seen] {
+    animation: pg-rise 0.48s var(--delay) both;
+  }
+  #enquiry form[data-motion] em {
+    animation: pg-float 3s ease-in-out infinite alternate;
+  }
+  .response {
+    transition: grid-template-rows 0.32s ease;
+  }
+  .response > div {
+    transition:
+      opacity 0.25s,
+      transform 0.28s,
+      visibility 0s;
+  }
+  .query[data-active="false"] .response > div {
+    transition-delay: 0s, 0s, 0.3s;
+  }
+  .query,
+  .query:before,
+  .pg-go,
+  .pg-go svg,
+  .writing:after,
+  .paper-field label,
+  #enquiry form[data-motion] button {
+    transition: transform 0.25s;
+  }
+  .paper-field:focus-within label {
+    transform: translateY(-2px);
+  }
+  .pg-go:active,
+  #enquiry form[data-motion] button:active {
+    transform: scale(0.98);
+  }
+  .tick,
+  .quote {
+    animation: pg-rise 0.32s both;
+  }
+  .writing:has(.previous-room) select {
+    animation: pg-fade 0.28s;
+  }
+  .previous-room {
+    display: block;
+    animation: pg-fade 0.28s reverse forwards;
+  }
+  .paper-field:has([role="alert"]) {
+    animation: pg-shake 0.32s;
+  }
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .query:hover {
+      transform: translateY(-2px);
+      background: var(--wash);
+    }
+    .pg-go:hover:before {
+      transform: translateX(110%);
+      transition: transform 0.68s;
+    }
+    .pg-go:hover svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}

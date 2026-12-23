@@ -1,14 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
-import type { GalleryImage } from "@/lib/types";
 import { money } from "@/data/pg";
 import s from "./PgHero.module.css";
 
-type Props = { asset?: GalleryImage["card"]; alt: string; price: number; start: string; monthly: string };
+type Props = { price: number; start: string; monthly: string };
 
-export function HeroPortrait({ asset, alt, price, start, monthly }: Props) {
+export function HeroPortrait({ price, start, monthly }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const amount = useRef<HTMLSpanElement>(null);
 
@@ -22,7 +20,6 @@ export function HeroPortrait({ asset, alt, price, start, monthly }: Props) {
     let raf = 0;
     function reset() {
       box.style.removeProperty("transform");
-      box.style.removeProperty("--glare");
     }
     function tilt(event: PointerEvent) {
       if (event.pointerType !== "mouse") return;
@@ -30,11 +27,20 @@ export function HeroPortrait({ asset, alt, price, start, monthly }: Props) {
       const x = (event.clientX - rect.left) / rect.width - .5;
       const y = (event.clientY - rect.top) / rect.height - .5;
       box.style.transform = `perspective(950px) rotateX(${-y * 7}deg) rotateY(${x * 8}deg)`;
-      box.style.setProperty("--glare", `${x * 70}%`);
+    }
+    const motion = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    function parallax() {
+      hero.style.setProperty("--offset", Math.min(8, Math.max(0, -hero.getBoundingClientRect().top / 80)) + "px");
     }
     function update() {
       const active = visible && !document.hidden;
       hero.dataset.paused = String(!active);
+      if (active && motion.matches) {
+        parallax();
+        window.addEventListener("scroll", parallax, { passive: true });
+      } else {
+        window.removeEventListener("scroll", parallax);
+      }
       if (active && desktop.matches) {
         box.addEventListener("pointermove", tilt);
         box.addEventListener("pointerleave", reset);
@@ -61,10 +67,12 @@ export function HeroPortrait({ asset, alt, price, start, monthly }: Props) {
     });
     observer.observe(hero);
     document.addEventListener("visibilitychange", update);
+    motion.addEventListener("change", update);
     desktop.addEventListener("change", update);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
+      motion.removeEventListener("change", update);
       desktop.removeEventListener("change", update);
       visible = false;
       update();
@@ -73,10 +81,6 @@ export function HeroPortrait({ asset, alt, price, start, monthly }: Props) {
 
   return (
     <div className={s.portrait} ref={frame}>
-      {asset && <div className={s.arch}>
-        <Image {...asset} alt={alt} preload fetchPriority="high" placeholder="blur"
-          sizes="(min-width: 1152px) 448px, (min-width: 768px) 39vw, (min-width: 500px) 430px, 86vw" />
-      </div>}
       <div className={s.float}>
         <div className={s.price}>
           <p>{start}</p>

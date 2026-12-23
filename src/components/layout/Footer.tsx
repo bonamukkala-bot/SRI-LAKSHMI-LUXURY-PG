@@ -1,53 +1,109 @@
-import { translator, localPath, type LocaleProps } from "@/data/language";
-import { Logo } from "@/components/Logo";
+﻿import { ArrowUp, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Logo } from "@/components/Logo";
+import { home } from "@/data/home";
+import { translator, localPath, type LocaleProps } from "@/data/language";
 import { navigation, site } from "@/data/site";
 import { privacy } from "@/data/privacy";
-import { directionsLink, formatPhone, telLink, whatsappLink } from "@/lib/links";
+import {
+  directionsLink,
+  formatPhone,
+  telLink,
+  whatsappLink,
+} from "@/lib/links";
+import { ClosingMotion, CopyrightYear } from "./ClosingMotion";
+import { LanguageToggle } from "./LanguageToggle";
+import styles from "./Closing.module.css";
+
+function Locations({ lang }: LocaleProps) {
+  const t = translator(lang);
+  return (
+    <section
+      id="directions"
+      tabIndex={-1}
+      data-motion
+      className={styles.locations}
+    >
+      <h2>{t("Our locations")}</h2>
+      <div className={styles.cards}>
+        {site.properties.map((property) => {
+          const { name, theme, address, whatsapp } = property;
+          return (
+            <div className={styles.card} key={theme} data-theme={theme}>
+              <h3>{t(name)}</h3>
+              <address>{address || t(site.addressPending)}</address>
+              <a href={whatsappLink(name, whatsapp)}>
+                <span>{home.whatsapp}</span>{" "}
+                <span>{formatPhone(whatsapp)}</span>
+              </a>
+              <a
+                href={directionsLink(property)}
+                aria-label={t(`Get Directions to ${name}`)}
+              >
+                {t(home.directions)} <ArrowUpRight size={16} aria-hidden />
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export function Footer({ lang }: LocaleProps) {
   const t = translator(lang);
   return (
-    <footer data-location="footer" className="mt-auto border-t border-border bg-cream">
-      <div className="mx-auto max-w-6xl px-6 py-12 sm:px-12">
-        <div className="grid gap-10 md:grid-cols-[1fr_1fr_auto]">
-          <div>
-            <Logo placement="footer" />
-            <p className="mb-5 mt-2 text-muted">{t(site.tagline)}</p>
-            <div className="flex flex-col items-start text-brand *:py-2 hover:*:underline">
-              <a href={telLink()}>{formatPhone(site.phone)}</a>
-              <a href={whatsappLink()}>WhatsApp</a>
+    <footer data-location="footer" className={styles.footer}>
+      <ClosingMotion>
+        <div className={styles.rule} data-motion aria-hidden />
+        <div className={styles.content}>
+          <div className={styles.columns}>
+            <div className={styles.brand} data-motion>
+              <Logo placement="footer" />
+              <p>{t(site.tagline)}</p>
+              <a href={telLink()}>
+                <Phone aria-hidden size={17} />
+                {formatPhone(site.phone)}
+              </a>
+              <a className={styles.button} href={whatsappLink()}>
+                <MessageCircle aria-hidden size={18} />
+                {home.whatsapp}
+              </a>
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             </div>
-          </div>
-          <section id="directions" tabIndex={-1} className="space-y-5">
-            <h2 className="text-xl">{t("Our locations")}</h2>
-            {site.properties.map(property => {
-              const { name, theme, address, whatsapp } = property;
-              return (
-              <div key={theme} data-theme={theme}>
-                <h3 className="font-body text-base font-semibold tracking-normal text-accent">{t(name)}</h3>
-                <address className="mt-1 not-italic text-muted">{address || t(site.addressPending)}</address>
-                <a className="block py-2 text-sm font-semibold text-accent hover:underline" href={whatsappLink(name, whatsapp)}>WhatsApp {formatPhone(whatsapp)}</a>
-                <a className="inline-flex items-center gap-1 py-2 text-sm font-semibold text-accent hover:underline" href={directionsLink(property)} aria-label={t(`Get Directions to ${name}`)}>
-                  {t("Get Directions")} <ArrowUpRight size={16} aria-hidden />
-                </a>
+            <Locations lang={lang} />
+            <nav
+              aria-label={t("Quick links")}
+              data-motion
+              className={styles.quick}
+            >
+              <h2>{t("Quick links")}</h2>
+              <div>
+                {[...navigation, privacy].map(({ name, href }) => (
+                  <Link
+                    prefetch={false}
+                    key={href}
+                    href={localPath(href, lang)}
+                  >
+                    <span>{t(name)}</span>
+                  </Link>
+                ))}
               </div>
-              );
-            })}
-          </section>
-          <nav aria-label={t("Quick links")} className="flex flex-col items-start">
-            <h2 className="mb-3 text-xl">{t("Quick links")}</h2>
-            {[...navigation, privacy].map(({ name, href }) => (
-              <Link prefetch={false} key={href} href={localPath(href, lang)} className="py-2 text-sm text-muted hover:text-brand hover:underline">{t(name)}</Link>
-            ))}
-          </nav>
+            </nav>
+          </div>
+          <div className={styles.base} data-motion>
+            <p>
+              © <CopyrightYear year={new Date().getFullYear()} />{" "}
+              {site.hostelName}. {t("All rights reserved.")}
+            </p>
+            <LanguageToggle menu />
+            <a href="#main-content">
+              {t("Back to top")}
+              <ArrowUp size={16} aria-hidden />
+            </a>
+          </div>
         </div>
-        <p className="mt-10 border-t border-border pt-6 text-sm text-muted">
-          © {new Date().getFullYear()} {site.name}. {t("All rights reserved.")}
-        </p>
-      </div>
+      </ClosingMotion>
     </footer>
   );
 }

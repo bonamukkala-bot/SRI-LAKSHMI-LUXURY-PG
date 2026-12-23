@@ -4,6 +4,7 @@ const primaryPhone = "+919700066105";
 const womensStreet = "Plot No. 208, APHB Colony, Near DLF, Cyber City, Gachibowli";
 
 export const site = {
+  hostelName: "Sri Lakshmi Hostels",
   addressPending: "Hyderabad · Call to confirm the address.",
   residents: "Working professionals and students",
   // TODO: client to confirm — production domain for NEXT_PUBLIC_SITE_URL.

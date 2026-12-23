@@ -1,24 +1,66 @@
-import { translator, type LocaleProps } from "@/data/language";
-import { Container } from "@/components/ui/Container";
-import { home } from "@/data/home";
+﻿import { MessageCircle, Navigation, Phone } from "lucide-react";
+import { localPath, translator, type LocaleProps } from "@/data/language";
+import { home, labels, visitMessage } from "@/data";
+import { site } from "@/data/site";
 import { telLink, whatsappLink } from "@/lib/links";
-import { MessageCircle, Phone } from "lucide-react";
+import type { Pg } from "@/lib/types";
+import { ClosingMotion } from "../layout/ClosingMotion";
+import styles from "../layout/Closing.module.css";
 
-export function FinalCta({ lang }: LocaleProps) {
+export function FinalCta({ lang, pg }: LocaleProps & { pg?: Pg }) {
   const t = translator(lang);
+  const actions = [
+    { Icon: Phone, label: t(home.call), href: telLink(pg?.phone) },
+    {
+      Icon: MessageCircle,
+      label: home.whatsapp,
+      href: pg
+        ? whatsappLink(visitMessage(pg.name), pg.whatsapp)
+        : whatsappLink(),
+    },
+    {
+      Icon: Navigation,
+      label: t(home.directions),
+      href: pg?.googleMapsUrl ?? "#directions",
+    },
+  ];
   return (
-    <section data-location="final_cta" className="bg-brand py-16 text-cream md:py-24">
-      <Container className="text-center">
-        <h2><span className="heading-inner">{t(home.ctaHeading)}</span></h2>
-        <div className="mt-8 flex flex-wrap justify-center gap-3 font-semibold *:inline-flex *:min-h-13 *:items-center *:justify-center *:gap-2 *:rounded-full *:px-6 *:focus-visible:outline-cream">
-          <a href={telLink()} className="bg-cream text-brand hover:bg-white">
-            <Phone size={18} aria-hidden />{t(home.call)}
-          </a>
-          <a href={whatsappLink()} className="border border-cream hover:bg-white/10">
-            <MessageCircle size={18} aria-hidden />{home.whatsapp}
-          </a>
+    <ClosingMotion>
+      <section
+        id={pg ? "contact" : undefined}
+        data-motion
+        data-location={pg ? "pg_cta" : "final_cta"}
+        className={styles.band}
+      >
+        <div aria-hidden className={styles.art}>
+          <div className={styles.light} />
         </div>
-      </Container>
-    </section>
+        <p className={styles.kicker}>
+          {t(pg ? labels.contact : home.ctaHeading)}
+        </p>
+        <h2>
+          <span>{pg?.name ?? site.hostelName}</span>
+        </h2>
+        {!pg && (
+          <div className={styles.choices}>
+            {site.properties.map((property) => (
+              <a key={property.theme} href={localPath(property.href, lang)}>
+                {t(property.shortName)}
+              </a>
+            ))}
+          </div>
+        )}
+        <div className={styles.actions}>
+          {actions.map(({ Icon, label, href }) => (
+            <div key={label}>
+              <a className={styles.button} href={href}>
+                <Icon size={19} aria-hidden />
+                {label}
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </ClosingMotion>
   );
 }

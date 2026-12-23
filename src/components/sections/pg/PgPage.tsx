@@ -14,7 +14,7 @@ import { PgGallery } from "./PgGallery";
 import { LocationSection } from "./LocationSection";
 import { PgFaqs } from "./PgFaqs";
 import { PgTestimonials } from "./PgTestimonials";
-import { PgContactCta } from "./PgContactCta";
+import { FinalCta } from "../FinalCta";
 
 export function PgPage({ lang, pg }: LocaleProps & { pg: HostelPg }) {
   return (
@@ -32,7 +32,7 @@ export function PgPage({ lang, pg }: LocaleProps & { pg: HostelPg }) {
       <PgFaqs lang={lang} />
       <PgTestimonials pg={pg} />
       <EnquiryForm initialHostel={pg.theme} />
-      <PgContactCta lang={lang} pg={pg} />
+      <FinalCta lang={lang} pg={pg} />
     </main>
   );
 }

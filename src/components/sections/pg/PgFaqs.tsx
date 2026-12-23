@@ -9,7 +9,7 @@ export function PgFaqs({ lang }: LocaleProps) {
   return (
     <PgSection lang={lang} id="faqs">
       <JsonLd data={faqSchema(lang)} />
-      <FaqAccordion items={siteFaqs} />
+      <FaqAccordion hostel items={siteFaqs} />
     </PgSection>
   );
 }

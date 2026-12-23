@@ -1,3 +1,4 @@
+import { FinalCta } from "@/components/sections/FinalCta";
 import { translator, localPath, type LocaleProps } from "@/data/language";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -50,6 +51,7 @@ export default function AboutPage({ lang }: LocaleProps) {
           <p className="mt-4 text-muted">{t(copy.owner)}</p>
         </ScrollReveal>
       </Container>
+      <FinalCta lang={lang} />
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { FinalCta } from "@/components/sections/FinalCta";
 import { translator, type LocaleProps } from "@/data/language";
 import { JsonLd } from "@/components/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -28,6 +29,7 @@ export default function PrivacyPage({ lang }: LocaleProps) {
           </ul>
         </ScrollReveal>
       </Container>
+      <FinalCta lang={lang} />
     </main>
   );
 }

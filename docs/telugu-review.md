@@ -4,6 +4,13 @@ The table includes the labels, page copy, metadata, accessibility text and local
 
 English | తెలుగు
 --- | ---
+Sri Lakshmi Men's Hostel building | శ్రీ లక్ష్మి పురుషుల హాస్టల్ భవనం
+Sri Lakshmi Women's Hostel building | శ్రీ లక్ష్మి మహిళల హాస్టల్ భవనం
+Copy address | చిరునామా కాపీ చేయండి
+Copied | కాపీ అయింది
+Open in Google Maps | Google Mapsలో తెరవండి
+Didn't find your answer? | మీ ప్రశ్నకు సమాధానం దొరకలేదా?
+Opening WhatsApp... | WhatsApp తెరుస్తున్నాం...
 Dark door and wall mirror reflecting a tripod | ముదురు రంగు తలుపు, ట్రైపాడ్ కనిపించే అద్దం
 Red floral bedding and a mirror on a yellow wall | ఎరుపు పూల పరుపు, పసుపు గోడపై అద్దం
 Two beds opposite a wall-mounted TV | గోడకు అమర్చిన టీవీ ఎదురుగా రెండు మంచాలు

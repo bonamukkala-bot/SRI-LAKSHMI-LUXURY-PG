@@ -1,6 +1,8 @@
 import { translator, localPath, type LocaleProps } from "@/data/language";
 import type { Pg } from "@/lib/types";
-import { galleryPhotos } from "@/lib/gallery";
+import Image from "next/image";
+import { buildings } from "@/data/buildings.generated";
+import { buildingAlt } from "@/data/pg";
 import { serviceYears } from "@/lib/serviceYears";
 import { ServiceYears } from "./ServiceYears";
 import { HeroPortrait } from "./HeroPortrait";
@@ -36,11 +38,27 @@ function HeroTitle({ title, lang }: LocaleProps & { title: string }) {
 
 export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
   const t = translator(lang);
-  const photo = galleryPhotos(pg).find(item => item.available && item.category === "Rooms");
+  const photo = buildings[pg.theme];
+  const sizes = "(max-width: 767px) max(610px, 100vw), clamp(820px, 100vw, 1772px)";
   const price = Math.min(...pg.roomTypes.map(room => room.monthlyRent));
   const chips = [pg.theme === "mens" ? <ServiceYears key="years" opened={pg.openingDate} initial={serviceYears(pg.openingDate)} /> : t(newOpening), ...heroChips.map(t)];
   return (
     <section data-location="hero" id="hero" data-price={t(compactPrice(price))} className={s.hero}>
+      <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 767.98px)" imageSrcSet={photo.mobile.avif} imageSizes={sizes} />
+      <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(min-width: 768px)" imageSrcSet={photo.desktop.avif} imageSizes={sizes} />
+      <div className={s.panel}>
+        <picture>
+          {(["mobile", "desktop"] as const).map(mode => {
+            const media = mode === "mobile" ? "(max-width: 767.98px)" : undefined;
+            return (["avif","webp"] as const).map(format =>
+              <source key={mode + format} media={media} type={"image/" + format} sizes={sizes} srcSet={photo[mode][format]} />
+            );
+          })}
+          {/* Inline fallback prevents a second download for a different crop. */}
+          <Image src={photo.blur} alt={t(buildingAlt[pg.theme])} fill priority fetchPriority="high"
+            sizes={sizes} placeholder="blur" blurDataURL={photo.blur} />
+        </picture>
+      </div>
       <Container className={s.layout}>
         <div className="min-w-0">
           <p className={s.kicker}>{pg.name} · {t(pg.tagline)}</p>
@@ -61,7 +79,7 @@ export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
               aria-current={pg.theme === item.theme ? "page" : undefined}>{t(item.chip)}</Link>)}
           </div>
         </div>
-        <HeroPortrait price={price} asset={photo?.card} alt={photo ? t(photo.alt) : ""} start={t(labels.start)} monthly={t(labels.monthly)} />
+        <HeroPortrait price={price} start={t(labels.start)} monthly={t(labels.monthly)} />
       </Container>
       <ChevronDown className={s.cue} aria-hidden />
     </section>

@@ -1,3 +1,4 @@
+import { FinalCta } from "@/components/sections/FinalCta";
 import { translator, type LocaleProps } from "@/data/language";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -26,6 +27,7 @@ export default function GalleryPage({ lang }: LocaleProps) {
         <PageIntro lang={lang} {...pages.gallery} />
         <ScrollReveal><GalleryTabs groups={groups} /></ScrollReveal>
       </Container>
+      <FinalCta lang={lang} />
     </main>
   );
 }

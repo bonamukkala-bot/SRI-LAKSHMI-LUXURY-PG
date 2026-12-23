@@ -67,3 +67,8 @@ export function trustBadge(pg: Pg) {
   return pg.theme === "mens" ? "Serving residents since 2021" : "Opened December 2026";
 }
 export const locationLabel = (pg: Pg) => [pg.area, pg.city].filter(Boolean).join(", ");
+
+export const buildingAlt = {
+  mens: "Sri Lakshmi Men's Hostel building",
+  womens: "Sri Lakshmi Women's Hostel building",
+};
