@@ -21,8 +21,7 @@ export function CommuteStrip({ routes, lang }: LocaleProps & { routes: Commute[]
   const root = useEntrance<HTMLDivElement>();
   const id = useId();
   const svg = useRef<SVGSVGElement>(null);
-  // Non-scaling strokes repeat normalized dashes under non-uniform SVG scaling.
-  // Use real viewport units so each trip has exactly one moving dot.
+  // Fit curves to the live aspect ratio without distorting the dashes.
   const [size, setSize] = useState([100, 100]);
   useEffect(() => {
     const observer = new ResizeObserver(([{ contentRect }]) => {
@@ -55,10 +54,9 @@ export function CommuteStrip({ routes, lang }: LocaleProps & { routes: Commute[]
               return (
                 <g key={routes[i].name} data-active={active === i}>
                   <mask id={id + i} x="0" y="0" width={size[0]} height={size[1]} maskUnits="userSpaceOnUse">
-                    <path d={d} pathLength="1" stroke="white" strokeWidth="10" strokeDasharray="1" className={s.draw} />
+                    <path d={d} pathLength="1" stroke="white" strokeWidth="10" strokeDasharray="1" className={routes[i].distanceVerified ? s.draw : undefined} />
                   </mask>
                   <path d={d} mask={`url(#${id + i})`} stroke="currentColor" strokeWidth="2" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
-                  <path d={d} pathLength="1" className={s.dot} stroke="currentColor" strokeWidth="7" strokeDasharray="0 1" vectorEffect="non-scaling-stroke" />
                 </g>
               );
             })}

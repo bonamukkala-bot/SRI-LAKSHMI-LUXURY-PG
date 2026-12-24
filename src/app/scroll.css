@@ -18,7 +18,7 @@ html:has(header:focus-within) [data-section-nav] { top: 4.5rem }
   transform: scaleX(0);
   pointer-events: none;
 }
-@media (min-width:64rem) { .scroll-tools > span { top: 4.5rem } }
+html.lenis { scroll-behavior: auto !important }
 /* Coordinate mobile bottom bar height with floating chatbot & back-to-top controls. */
 :root { --mobile-bar-offset: 0px }
 @media (max-width: 767px) {
@@ -96,7 +96,7 @@ h2:has(> .heading-inner) { overflow: clip; overflow-clip-margin: .22em }
 @media (prefers-reduced-motion:no-preference) {
   html:not(:has(:target)) { scroll-behavior: smooth }
 
-  .scroll-tools button { transition: opacity .22s, bottom .22s var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) }
+  .scroll-tools button { transition: opacity .22s }
   .anchor-arrival { position: relative }
   .anchor-arrival::after {
     content: "";
@@ -110,26 +110,49 @@ h2:has(> .heading-inner) { overflow: clip; overflow-clip-margin: .22em }
     animation: land-here .85s both;
   }
   .text-center .anchor-arrival::after,.anchor-arrival.text-center::after { left: calc(50% - 2rem) }
-  @supports (animation-timeline: view()) {
-    main > section:not(:first-of-type,#overview,#hero)::after {
-      animation: section-drift linear both;
-      animation-timeline: view();
-    }
-    @media (min-width: 768px) {
-      [data-room-motion] {
-        animation: room-drift linear both;
-        animation-timeline: view();
-      }
-    }
-  }
 }
 @keyframes land-here {
   from { transform: scaleX(0); opacity: 0 }
   35%,65% { transform: scaleX(1); opacity: 1 }
   to { transform: scaleX(.8); opacity: 0 }
 }
-@keyframes section-drift { from { transform: translateY(7px) } to { transform: translateY(-7px) } }
-@keyframes room-drift {
-  from { transform: scale(1.08) translateY(-2.5%) }
-  to { transform: scale(1.08) translateY(2.5%) }
+
+[data-location=navbar]:not(:focus-within) { transform: translateY(calc(var(--nav-offset,4.5rem) - 4.5rem)) }
+[data-primary=bar] { position: relative }
+[data-primary=bar] a { border-color: transparent }
+[data-primary=bar]::after {
+  content: ""; position: absolute; bottom: 0; left: 0; width: 1px; height: 2px;
+  background: var(--brand); transform-origin: left; transform: var(--line,scaleX(0));
 }
+.menu-lines { display: grid; gap: 4px }
+.menu-lines i { width: 20px; height: 2px; background: currentColor; border-radius: 2px }
+[aria-expanded=true] .menu-lines i:first-child { transform: translateY(6px) rotate(45deg) }
+[aria-expanded=true] .menu-lines i:nth-child(2) { opacity: 0 }
+[aria-expanded=true] .menu-lines i:last-child { transform: translateY(-6px) rotate(-45deg) }
+@media (prefers-reduced-motion:no-preference) {
+  [data-primary=bar]::after, .menu-lines i, [data-location=navbar] { transition: transform 240ms cubic-bezier(.2,.75,.25,1), opacity 200ms }
+  dialog[open] [data-primary=drawer] a { animation: drawer-in 320ms cubic-bezier(.2,.75,.25,1) backwards }
+}
+@keyframes drawer-in { from { opacity: 0; transform: translateX(16px) } }
+
+#enquiry button[data-state=opening] { background: var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  #enquiry :is(input,textarea,select):focus-visible { animation: field-in .24s ease-out; }
+  #enquiry button[type=submit][data-seen] svg:first-child { animation: attention .68s .3s ease-out; }
+}
+@keyframes field-in { from { transform: translateY(2px); } }
+@keyframes attention { 50% { transform: scale(1.22); } }
+
+@media (max-width: 767px) {
+  .scroll-tools button { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost-key svg { transform-origin: 75% 25%; animation: unlock .68s var(--ease-settle) backwards; }
+  main p a.underline { text-decoration: none; position: relative; }
+  main p a.underline::after {
+    content: ""; position: absolute; bottom: .45em; inset-inline: 0; height: 1px;
+    background: currentColor; transform-origin: left; transition: transform .24s var(--ease-settle);
+  }
+  main p a.underline:is(:hover,:focus-visible)::after { transform: scaleX(.65); }
+}
+@keyframes unlock { from { transform: rotate(-45deg); opacity: 0; } }

@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/useLanguage";
 import type { GalleryImage } from "@/lib/types";
 import s from "./Gallery.module.css";
 
-export type Photo = GalleryImage & { available: boolean; theme: "mens" | "womens" };
+export type Photo = GalleryImage & { available: boolean; thumbnail?: string; theme: "mens" | "womens" };
 
 export function GalleryPhoto({
   photo,
@@ -32,8 +32,6 @@ export function GalleryPhoto({
             src={asset?.src ?? photo.src}
             width={asset?.width ?? 1200}
             height={asset?.height ?? 900}
-            placeholder={asset ? "blur" : "empty"}
-            blurDataURL={asset?.blurDataURL}
             alt={t(photo.alt)}
             onError={() => setFailed(true)}
             sizes="(min-width: 954px) 872px, calc(94vw - 24px)"
@@ -48,20 +46,19 @@ export function GalleryPhoto({
     <span className={s.frame}>
       {(!photo.available || failed) && <Images aria-hidden className="text-accent" />}
       {photo.available && !failed && (
-        <span className={s.parallax}>
+        <picture className={s.parallax}>
+          {photo.thumbnail && <source media="(max-width: 767px)" srcSet={photo.thumbnail} />}
           <Image
-            loading={eager ? "eager" : "lazy"}
+            loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"}
             src={asset?.src ?? photo.src}
             width={asset?.width ?? 1200}
             height={asset?.height ?? 900}
-            placeholder={asset ? "blur" : "empty"}
-            blurDataURL={asset?.blurDataURL}
             alt={t(photo.alt)}
             onError={() => setFailed(true)}
             sizes="(min-width: 1152px) 342px, (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(50vw - 56px), calc(50vw - 28px)"
             className={s.photo}
           />
-        </span>
+        </picture>
       )}
       <span className={s.scrim} aria-hidden="true" />
       <span className={s.glare} aria-hidden="true" />

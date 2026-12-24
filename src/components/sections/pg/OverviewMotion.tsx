@@ -29,7 +29,6 @@ export function OverviewMotion({ children }: { children: ReactNode }) {
     }
     function update() {
       const active = visible && !document.hidden;
-      section.dataset.active = String(active);
       if (active && !section.dataset.shown) {
         const words = [...section.querySelectorAll<HTMLElement>("h2 > span")];
         const lines = words.map(word => word.offsetTop);

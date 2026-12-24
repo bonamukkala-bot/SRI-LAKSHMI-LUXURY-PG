@@ -38,21 +38,10 @@ export function AmenitiesMotion({ children }: { children: ReactNode }) {
 
     function revealNow() {
       section!.dataset.shown = "true";
-      delete section!.dataset.armed;
       playIntro();
     }
 
-    // Arm only when below the viewport and motion is enabled so no-JS stays visible.
-    const rect = section.getBoundingClientRect();
-    if (reduced.matches) {
-      section.dataset.shown = "true";
-    } else if (rect.top >= window.innerHeight - 24) {
-      section.dataset.armed = "true";
-    } else {
-      revealNow();
-    }
-
-    // One-time reveal + active toggle to pause looping background animations off-screen/hidden tab.
+    // Let the observer measure the initial viewport without forcing layout on mount.
     const observer = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
@@ -61,7 +50,7 @@ export function AmenitiesMotion({ children }: { children: ReactNode }) {
           revealNow();
         }
       },
-      { threshold: 0.08 },
+      { rootMargin: "60px 0px" },
     );
     observer.observe(section);
 
@@ -129,7 +118,6 @@ export function AmenitiesMotion({ children }: { children: ReactNode }) {
     }
 
     function updateActive() {
-      section!.dataset.active = String(inView && !document.hidden && !reduced.matches);
       bindPointer();
     }
 
@@ -160,7 +148,7 @@ export function AmenitiesMotion({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section id="amenities" ref={ref} className={s.section} data-active="false">
+    <section id="amenities" ref={ref} className={s.section}>
       {children}
     </section>
   );

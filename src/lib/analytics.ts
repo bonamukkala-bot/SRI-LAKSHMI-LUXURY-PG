@@ -1,6 +1,6 @@
 export type AnalyticsEvent =
   | "page_view" | "call_click" | "whatsapp_click" | "directions_click"
-  | "pg_card_click" | "room_enquiry_click" | "gallery_open" | "faq_expand"
+  | "why_filter_click" | "pg_card_click" | "room_enquiry_click" | "gallery_open" | "faq_expand"
   | "section_nav_click" | "chatbot_open" | "chatbot_question"
   | "chatbot_chip_click" | "chatbot_whatsapp_click";
 

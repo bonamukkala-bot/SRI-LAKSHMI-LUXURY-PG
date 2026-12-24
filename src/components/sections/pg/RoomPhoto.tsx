@@ -32,7 +32,6 @@ export function RoomPhoto({ photos, initial, label, children }: {
         className={s.roomPhoto} onClick={event => setOrigin(event.currentTarget.getBoundingClientRect())}>
         <Image fill src={asset.src} alt={t(photo.alt)} loading="lazy" className="object-cover"
           sizes={desktop + ", (min-width: 640px) calc(50vw - 103px), calc(100vw - 85px)"}
-          placeholder={asset.blurDataURL ? "blur" : "empty"} blurDataURL={asset.blurDataURL}
           onError={() => setFailed(true)} />
       </button>
       {origin && <Lightbox photos={photos} initial={initial} originRect={origin} onDismiss={() => {

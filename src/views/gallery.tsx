@@ -20,8 +20,10 @@ export default function GalleryPage({ lang }: LocaleProps) {
       photos: galleryPhotos(pg).map(photo => ({ ...photo, caption: `${label} · ${t(photo.caption)}` })),
     };
   }).filter(group => group.photos.length > 0);
+  const cover = groups[0]?.photos[0];
   return (
     <main id="main-content" tabIndex={-1} data-location="gallery_page">
+      {cover?.thumbnail && <link rel="preload" as="image" fetchPriority="high" media="(max-width: 767px)" href={cover.thumbnail} />}
       <JsonLd data={breadcrumb(pages.gallery, lang)} />
       <Container className="pb-20">
         <PageIntro lang={lang} {...pages.gallery} />

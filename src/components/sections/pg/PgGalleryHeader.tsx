@@ -20,23 +20,16 @@ export function PgGalleryHeader({
 
     const reveal = () => {
       section.dataset.shown = "true";
-      delete section.dataset.armed;
     };
 
-    const rect = section.getBoundingClientRect();
-    if (reduced.matches || rect.top < window.innerHeight - 24) {
-      reveal();
-      return;
-    }
-
-    section.dataset.armed = "true";
+    if (reduced.matches) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         reveal();
       },
-      { threshold: 0.08 },
+      { rootMargin: "60px 0px" },
     );
     observer.observe(section);
 

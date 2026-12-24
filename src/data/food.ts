@@ -86,7 +86,7 @@ export const foodCopy = {
 };
 
 export const mealKeys = Object.keys(mealLabels) as Meal[];
-export function dishesFor(meal: Meal, t: (text: string) => string = text => text) {
+function dishesFor(meal: Meal, t: (text: string) => string) {
   return foodItems.filter(item => item.meals.includes(meal)).map(item => t(item.name)).join(", ");
 }
 

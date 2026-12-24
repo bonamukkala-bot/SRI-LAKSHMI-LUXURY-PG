@@ -3,18 +3,14 @@
   --edge-strong: color-mix(in srgb, var(--accent) 42%, transparent);
   --soft-wash: color-mix(in srgb, var(--accent-soft) 52%, white);
   --dot: color-mix(in srgb, var(--accent) 10%, transparent);
-  --play: paused;
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
 }
 
-.section[data-active="true"] {
-  --play: running;
-}
 
-/* Faint drifting decorative pattern + soft ambient shape behind the bento grid */
+/* Faint decorative pattern + soft ambient shape behind the bento grid */
 .bgDots {
   position: absolute;
   pointer-events: none;
@@ -411,31 +407,6 @@
 
 /* ---------------- Animations (reduced-motion safe) ---------------- */
 @media (prefers-reduced-motion: no-preference) {
-  .bgDots {
-    animation: dotsDrift 28s ease-in-out infinite alternate;
-    animation-play-state: var(--play);
-  }
-  .bgBlob {
-    animation: blobDrift 22s ease-in-out infinite alternate;
-    animation-play-state: var(--play);
-  }
-
-  /* Armed state (JS active, below fold) */
-  .section[data-armed="true"]:not([data-shown="true"]) .headingInner {
-    opacity: 0;
-    transform: translateY(112%);
-  }
-  .section[data-armed="true"]:not([data-shown="true"]) .groupLine {
-    transform: scaleX(0);
-  }
-  .section[data-armed="true"]:not([data-shown="true"]) .groupTitle {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  .section[data-armed="true"]:not([data-shown="true"]) .tile {
-    opacity: 0;
-    transform: translateY(16px) scale(0.95);
-  }
 
   /* One-time scroll-into-view reveals */
   .section[data-shown="true"] .headingInner {
@@ -450,7 +421,7 @@
     animation-delay: calc(170ms + var(--g, 0) * 90ms);
   }
   .section[data-shown="true"] .tile {
-    animation: tilePop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: tilePop 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     animation-delay: calc(180ms + var(--i, 0) * 60ms);
   }
 
@@ -595,15 +566,9 @@
 }
 
 /* Keyframes (transform & opacity only) */
-@keyframes dotsDrift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(18px, -14px, 0); }
-}
 
-@keyframes blobDrift {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(4%, -5%, 0) rotate(-14deg); }
-}
+
+
 
 @keyframes maskSlideUp {
   from { opacity: 0; transform: translateY(112%); }

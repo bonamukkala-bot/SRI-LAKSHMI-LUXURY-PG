@@ -28,29 +28,11 @@ a[lang="te"] { font-family: var(--telugu), sans-serif; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .timeline-line {
-      animation: grow-line linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-  }
   .faq-answer { animation: reveal-answer 180ms ease-out; }
-  .hero-mesh { animation: drift 16s ease-in-out infinite alternate; }
-}
-
-@keyframes grow-line {
-  from { transform: scale(0); }
-  to { transform: scale(1); }
 }
 
 @keyframes reveal-answer {
   from { opacity: 0; transform: translateY(-4px); }
-}
-
-@keyframes drift {
-  from { transform: translate(-2%, -2%); }
-  to { transform: translate(3%, 3%); }
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {
@@ -150,10 +132,7 @@ a[lang="te"] { font-family: var(--telugu), sans-serif; }
   }
   @media (prefers-reduced-motion: no-preference) {
     :where(a, button) {
-      transition: color var(--dur-fast) var(--ease-soft),
-        background-color var(--dur-fast) var(--ease-soft),
-        border-color var(--dur-fast) var(--ease-soft),
-        opacity var(--dur-fast) var(--ease-soft),
+      transition: opacity var(--dur-fast) var(--ease-soft),
         transform var(--dur-fast) var(--ease-soft);
     }
     :where(button, a[class*="rounded-full"]):active:not(:disabled) {

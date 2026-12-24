@@ -29,18 +29,13 @@
   transform-origin: left;
 }
 
-/* Gallery Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
+/* Column flow keeps each caption with its photograph. */
+.grid { columns: 2; column-gap: 1rem; }
+.grid .card { break-inside: avoid; width: 100%; margin-bottom: 1rem; }
+.grid .card:nth-of-type(4n+1) .frame { aspect-ratio: 1; }
+.grid .card:nth-of-type(4n+3) .frame { aspect-ratio: 5 / 4; }
 @media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
+  .grid { columns: 3; column-gap: 1.25rem; }
 }
 
 /* Gallery Card Button */
@@ -48,7 +43,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
   min-width: 0;
   border-radius: 1.15rem;
   text-align: left;
@@ -261,13 +255,6 @@
 /* ---------------- Scroll & Reveal Animations ---------------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Heading masked slide-up + accent line draw */
-  .section[data-armed="true"]:not([data-shown="true"]) .headingInner {
-    opacity: 0;
-    transform: translateY(112%);
-  }
-  .section[data-armed="true"]:not([data-shown="true"]) .headingLine {
-    transform: scaleX(0);
-  }
   .section[data-shown="true"] .headingInner {
     animation: maskSlideUp 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
@@ -276,20 +263,8 @@
   }
 
   /* Card staggered reveal with soft bottom-to-top clip-path unveil */
-  .card[data-armed="true"]:not([data-revealed="true"]) {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  .card[data-armed="true"]:not([data-revealed="true"]) .frame {
-    clip-path: inset(100% 0 0 0 round 1.1rem);
-  }
-  .card[data-armed="true"]:not([data-revealed="true"]) .caption {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
   .card[data-revealed="true"] {
-    animation: cardRise 480ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation: cardRise 480ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
     animation-delay: calc(var(--stagger, 0) * 70ms);
   }
   .card[data-revealed="true"] .frame {
@@ -299,16 +274,6 @@
   .card[data-revealed="true"] .caption {
     animation: captionFade 380ms ease-out both;
     animation-delay: calc(200ms + var(--stagger, 0) * 70ms);
-  }
-
-  /* Subtle CSS scroll-driven parallax inside frame (tablet & desktop only) */
-  @media (min-width: 768px) {
-    @supports (animation-timeline: view()) {
-      .parallax {
-        animation: frameParallax linear both;
-        animation-timeline: view();
-      }
-    }
   }
 
   /* Keyboard focus matches hover highlight */
@@ -419,10 +384,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes frameParallax {
-  from { transform: scale(1.1) translateY(-3.2%); }
-  to { transform: scale(1.1) translateY(3.2%); }
-}
+
 
 @keyframes panelFade {
   from { opacity: 0; transform: translateY(8px); }

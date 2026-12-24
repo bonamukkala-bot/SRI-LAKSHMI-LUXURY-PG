@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
+import { MagneticButton } from "../ui/motion/MagneticButton";
 import { Logo } from "@/components/Logo";
 import { home } from "@/data/home";
 import { translator, localPath, type LocaleProps } from "@/data/language";
@@ -66,10 +67,12 @@ export function Footer({ lang }: LocaleProps) {
                 <Phone aria-hidden size={17} />
                 {formatPhone(site.phone)}
               </a>
+              <MagneticButton>
               <a className={styles.button} href={whatsappLink()}>
                 <MessageCircle aria-hidden size={18} />
                 {home.whatsapp}
               </a>
+              </MagneticButton>
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             </div>
             <Locations lang={lang} />
@@ -93,6 +96,7 @@ export function Footer({ lang }: LocaleProps) {
               </div>
             </nav>
           </div>
+          <div aria-hidden className={styles.wordmark} data-motion><span>{site.shortName}</span></div>
           <div className={styles.base} data-motion>
             <p>
               © <CopyrightYear year={new Date().getFullYear()} />{" "}

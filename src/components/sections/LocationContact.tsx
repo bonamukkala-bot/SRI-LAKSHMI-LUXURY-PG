@@ -9,7 +9,7 @@ import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 export function LocationContact({ lang }: LocaleProps) {
   const t = translator(lang);
   return (
-    <section data-location="location_contact" className="py-16 md:py-24">
+    <section data-location="location_contact" className="pt-8 pb-16 md:pt-12 md:pb-24">
       <Container>
         <SectionHeading>{t(home.locationsHeading)}</SectionHeading>
         <div className="mt-10 grid gap-6 md:grid-cols-2">

@@ -12,6 +12,12 @@ type Group = { label: string; theme: string; photos: Photo[] };
 export function GalleryTabs({ groups }: { groups: Group[] }) {
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
+  const [switched, setSwitched] = useState(false);
+  function select(index: number) {
+    if (index === active) return;
+    setSwitched(true);
+    setActive(index);
+  }
   if (!groups.length) return null;
   if (groups.length === 1) return <GalleryViewer photos={groups[0].photos} />;
   const tabs = [{ label: allLabel, theme: "", photos: groups.flatMap(group => group.photos) }, ...groups];
@@ -33,7 +39,7 @@ export function GalleryTabs({ groups }: { groups: Group[] }) {
             aria-controls={`photos-${i}`}
             tabIndex={active === i ? 0 : -1}
             className="min-h-11 rounded-full px-3 text-sm font-semibold text-accent motion-safe:transition-colors aria-selected:bg-accent aria-selected:text-accent-contrast sm:px-6"
-            onClick={() => setActive(i)}
+            onClick={() => select(i)}
             onKeyDown={event => {
               const n = tabs.length;
               const next = new Map([
@@ -44,7 +50,7 @@ export function GalleryTabs({ groups }: { groups: Group[] }) {
               ]).get(event.key);
               if (next === undefined) return;
               event.preventDefault();
-              setActive(next);
+              select(next);
               document.getElementById(`filter-${next}`)?.focus();
             }}
           >
@@ -60,7 +66,7 @@ export function GalleryTabs({ groups }: { groups: Group[] }) {
           hidden={active !== i}
           aria-labelledby={`filter-${i}`}
           data-theme={theme}
-          className={active === i ? s.tabPanel : undefined}
+          className={switched && active === i ? s.tabPanel : undefined}
         >
           {active === i && (
             <>

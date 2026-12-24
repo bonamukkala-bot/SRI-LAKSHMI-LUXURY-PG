@@ -36,6 +36,7 @@ function PageChat({ storageKey }: { storageKey: string }) {
   const [questions, setQuestions] = useState<string[] | null>(null);
   const [answers, setAnswers] = useState<Record<number, ModelAnswer>>({});
   const reduced = useMotionReduced();
+  const greeted = useRef(false);
   const [showTeaser, setShowTeaser] = useState(false);
   const [pulse, setPulse] = useState(true);
   const [modalLocked, setModalLocked] = useState(false);
@@ -43,6 +44,7 @@ function PageChat({ storageKey }: { storageKey: string }) {
   const launcher = useRef<HTMLButtonElement>(null);
 
   const dismissTeaser = useCallback(() => {
+    greeted.current = true;
     setShowTeaser(false);
     try {
       sessionStorage.setItem(TEASER_KEY, "1");
@@ -88,6 +90,9 @@ function PageChat({ storageKey }: { storageKey: string }) {
     const showTimer = dismissed
       ? 0
       : window.setTimeout(() => {
+          if (greeted.current) return;
+          greeted.current = true;
+          try { sessionStorage.setItem(TEASER_KEY, "1"); } catch { /* In-memory fallback. */ }
           setShowTeaser(true);
         }, TEASER_DELAY_MS);
     return () => {
@@ -124,7 +129,7 @@ function PageChat({ storageKey }: { storageKey: string }) {
 
   return (
     <>
-      {showTeaser && !hidden && !mapInView && (
+      {showTeaser && !reduced && !hidden && !mapInView && (
         <div className={s.teaser} role="status" aria-live="polite">
           <button type="button" className={s.teaserText} onClick={openChat}>
             {t(chat.greeting)}

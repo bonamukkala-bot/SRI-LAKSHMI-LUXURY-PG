@@ -7,16 +7,64 @@ import { useLanguage } from "../useLanguage";
 import { cancelJourney, observeAnchors, scrollToSection } from "./anchorScroll";
 import { observeSections } from "./sectionMotion";
 
+import type Lenis from "lenis";
+
+let engine: Lenis | undefined;
+
+function useSmoothWheel() {
+  useEffect(() => {
+    const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let disposed = false;
+    async function sync() {
+      engine?.destroy();
+      engine = undefined;
+      if (!enabled.matches) return;
+      const { default: Lenis } = await import("lenis");
+      if (disposed || !enabled.matches || engine) return;
+      engine = new Lenis({
+        autoRaf: true, lerp: 0.16, allowNestedScroll: true,
+        prevent: el => el.tagName === "DIALOG" || el.hasAttribute("data-section-nav"),
+      });
+      if (document.documentElement.classList.contains("scroll-locked")) engine.stop();
+    }
+    function interrupt() {
+      if (engine?.isScrolling === "smooth" && !engine.isStopped) {
+        engine.stop();
+        engine.start();
+      }
+    }
+    sync();
+    window.addEventListener("pointerdown", interrupt, true);
+    window.addEventListener("keydown", interrupt, true);
+    enabled.addEventListener("change", sync);
+    return () => {
+      disposed = true;
+      window.removeEventListener("pointerdown", interrupt, true);
+      window.removeEventListener("keydown", interrupt, true);
+      enabled.removeEventListener("change", sync);
+      engine?.destroy();
+      engine = undefined;
+    };
+  }, []);
+}
+
 export function pauseScroll() {
   cancelJourney();
+  engine?.stop();
   document.documentElement.classList.add("scroll-locked");
 }
 
 export function resumeScroll() {
+  engine?.start();
   document.documentElement.classList.remove("scroll-locked");
 }
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
+  useSmoothWheel();
+  return <>{children}<ScrollProgress /></>;
+}
+
+export function ScrollProgress() {
   const pathname = usePathname();
   const { t } = useLanguage();
   const controls = useRef<HTMLDivElement>(null);
@@ -35,7 +83,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       const fraction = Math.min(1, Math.max(0, scrollY / max));
       progress.style.transform = `scaleX(${fraction})`;
       box.style.setProperty("--angle", `${fraction * 360}deg`);
-      const show = scrollY > height;
+      const show = innerWidth >= 768 && scrollY > 1.5 * height;
       if (show !== box.hasAttribute("data-visible")) {
         box.toggleAttribute("data-visible", show);
         button.inert = !show;
@@ -53,6 +101,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     let collisions: IntersectionObserver;
     function watchLinks() {
       collisions?.disconnect();
+      if (innerWidth < 768) return;
       const rect = button.getBoundingClientRect();
       const overlapping = new Set<Element>();
       collisions = new IntersectionObserver(entries => {
@@ -73,7 +122,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", schedule, { passive: true });
     return () => {
       size.disconnect();
-      collisions.disconnect();
+      collisions?.disconnect();
       window.removeEventListener("resize", watchLinks);
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", measure);
@@ -83,8 +132,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  return <>
-    {children}
+  return (
     <div ref={controls} className="scroll-tools">
       <span aria-hidden />
       <button type="button" inert aria-label={t("Back to top")} onClick={() => {
@@ -96,5 +144,5 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         <ArrowUp size={19} aria-hidden />
       </button>
     </div>
-  </>;
+  );
 }

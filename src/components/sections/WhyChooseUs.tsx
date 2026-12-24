@@ -1,50 +1,31 @@
-import { Brush, Cctv, Droplets, MapPin, Motorbike, Utensils, Wifi, Zap } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { translator, type LocaleProps } from "@/data/language";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Stagger } from "@/components/ui/motion";
-import { home } from "@/data/home";
-import { site } from "@/data/site";
-import s from "./HomeSections.module.css";
-
-const icons = { Brush, Cctv, Droplets, MapPin, Motorbike, Utensils, Wifi, Zap };
-
-// Varied 4-column editorial bento spans with zero empty gaps:
-// Row 1: [2, 1, 1], Row 2: [1, 1, 2], Row 3: [2, 2]
-const BENTO_SPANS = [
-  "lg:col-span-2",
-  "",
-  "",
-  "",
-  "",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-];
+import { whyContent, whyTiles } from "@/data/why";
+import { Facilities } from "./Facilities";
+import s from "./Why.module.css";
 
 export function WhyChooseUs({ lang }: LocaleProps) {
   const t = translator(lang);
+  const { photo, caption, buildings, links, location, directions } = whyTiles;
   return (
-    <section className="bg-accent-soft/55 py-16 md:py-24">
-      <Container>
-        <SectionHeading>{t(home.whyHeading)}</SectionHeading>
-        <Stagger step={0.06} className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {site.whyChooseUs.map(({ icon, title, description }, index) => {
-            const Icon = icons[icon];
-            return (
-              <div key={title} className={BENTO_SPANS[index] ?? ""}>
-                <div className={s.bentoCard}>
-                  <span className={s.bentoIcon} aria-hidden="true">
-                    <Icon size={21} strokeWidth={2} />
-                  </span>
-                  <h3 className="text-2xl">{t(title)}</h3>
-                  <p className="mt-2 text-sm text-muted">{t(description)}</p>
-                </div>
-              </div>
-            );
-          })}
-        </Stagger>
-      </Container>
-    </section>
+    <Facilities content={whyContent(t)}>
+      <figure className={s.tile}>
+        <Image src={photo.src} alt={t(photo.alt)} fill sizes="(min-width: 640px) 340px, 90vw" />
+        <figcaption>{t(caption).replace(/\.$/, "")}</figcaption>
+      </figure>
+      <div className={s.tile}>
+        <div className={s.buildings}>
+          {buildings.map(src => <Image key={src} src={src} alt="" width={320} height={320} />)}
+        </div>
+        <span className={s.pin}><MapPin size={22} aria-hidden /></span>
+        <h3>{t(location)}</h3>
+        {links.map(({ href, label, theme }) => (
+          <a key={theme} href={href} data-pg={theme} target="_blank" rel="noopener noreferrer">
+            {t(directions)} · {t(label)} <ArrowUpRight size={16} aria-hidden />
+          </a>
+        ))}
+      </div>
+    </Facilities>
   );
 }

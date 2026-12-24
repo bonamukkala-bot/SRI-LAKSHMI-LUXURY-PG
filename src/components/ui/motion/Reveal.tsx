@@ -130,14 +130,15 @@ export function Reveal({
     );
   }
 
+  const Wrapper = variant === "words" || variant === "lines" ? "span" : "div";
   return (
-    <div
+    <Wrapper
       ref={ref}
       data-variant={variant}
       className={`${s.reveal} reveal ${className}`.trim()}
       style={style}
     >
       {content}
-    </div>
+    </Wrapper>
   );
 }

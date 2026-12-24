@@ -45,7 +45,7 @@ export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 export const FINE_POINTER_QUERY =
   "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 export const DESKTOP_MOTION_QUERY =
-  "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
+  "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 function useMediaFlag(query: string, initial = false) {
   const [matches, setMatches] = useState(initial);

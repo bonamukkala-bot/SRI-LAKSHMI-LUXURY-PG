@@ -7,14 +7,16 @@ export interface ParallaxProps {
   children: ReactNode;
   /** Total pixel travel (moves from -offset/2 to +offset/2). */
   offset?: number;
+  speed?: number;
   className?: string;
 }
 
 /**
  * Lightweight scroll-linked vertical parallax (transform only, zero Framer Motion bundle).
- * Disabled below 768px and under prefers-reduced-motion.
+ * Disabled below 1024px and under prefers-reduced-motion.
  */
-export function Parallax({ children, offset = 24, className = "" }: ParallaxProps) {
+export function Parallax({ children, offset: distance = 24, speed = 1, className = "" }: ParallaxProps) {
+  const offset = distance * speed;
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 

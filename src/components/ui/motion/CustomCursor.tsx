@@ -31,7 +31,7 @@ export function CustomCursor() {
       rafId = 0;
       rx += (x - rx) * 0.24;
       ry += (y - ry) * 0.24;
-      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${hovered ? 1.45 : 1})`;
       ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${hovered ? 1.55 : 1})`;
       if (Math.abs(x - rx) > 0.3 || Math.abs(y - ry) > 0.3) {
         rafId = requestAnimationFrame(tick);

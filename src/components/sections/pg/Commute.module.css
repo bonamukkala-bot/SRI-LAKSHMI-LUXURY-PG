@@ -25,7 +25,6 @@
 .lines g { opacity: .67 }
 .lines g[data-active=true] { opacity: 1 }
 .lines g[data-active=true] > path:first-of-type { stroke-width: 4 }
-.dot { display: none }
 .pin, .node {
   position: absolute;
   translate: -50% -50%;
@@ -83,8 +82,6 @@
   .explorer h3[data-seen] span { animation: slide .55s backwards }
   .explorer li[data-seen] { animation: rise .5s var(--delay) backwards }
   .canvas[data-seen] .draw { animation: draw 1s ease-out backwards }
-  .canvas[data-seen] .dot { display: block; animation: draw 5s 1s linear infinite backwards }
-  .canvas:not([data-running]) .dot { animation-play-state: paused }
   .card, .card b svg { transition: transform .25s }
   .card[data-active=true] { transform: translateY(-3px) }
   .card[data-active=true] b svg { transform: translate(3px,-3px) }

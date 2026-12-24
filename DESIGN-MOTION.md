@@ -1,6 +1,6 @@
 # Motion System (`DESIGN-MOTION.md`)
 
-Shared creative motion foundation for **Sri Lakshmi PGs** ("settling in" rather than showing off).
+Shared motion for **Sri Lakshmi PGs**.
 
 ## Tokens (`src/lib/motion.ts` & `src/app/globals.css`)
 
@@ -26,14 +26,14 @@ Reactive helpers in `src/lib/motion.ts`:
 
 - **`Reveal`**: Once-only `IntersectionObserver` reveal with `variant="fade" | "rise" | "words" | "lines"`. Never hides SSR markup; only arms below-the-fold elements on the client when motion is allowed.
 - **`Stagger`**: Sets sequential `--stagger-i` delays on direct children for calm, reading-order entrances.
-- **`Parallax`**: Lightweight scroll-linked `translate3d` offset driven by `IntersectionObserver` + passive `rAF` (zero Framer Motion bundle). Disabled below `768px` and under `prefers-reduced-motion`.
+- **`Parallax`**: Lightweight scroll-linked `translate3d` offset driven by `IntersectionObserver` + passive `rAF` (zero Framer Motion bundle). Disabled below `1024px` and under `prefers-reduced-motion`.
 - **`MagneticButton`**: Subtle pointer-pull wrapper active only on desktop fine-pointer devices (`useFinePointer`).
 - **`CountUp`**: Counts up once on scroll into view using `requestAnimationFrame` with cubic ease-out. Keeps the real formatted value visible in SSR HTML and reserves exact width (0 CLS).
 - **`ClipReveal`**: `clip-path` wipe reveal (`from="up" | "down" | "left" | "right"`) observing an unclipped outer wrapper so `IntersectionObserver` always fires cleanly.
 - **`CustomCursor`**: Subtle desktop-only accent dot + trailing ring that expands over interactive controls. Hidden on touch, `< 768px`, and reduced motion.
-- **`PageTransition`**: Quick `240ms` opacity + `8px` rise on client-side route navigation. Skips initial SSR mount so LCP is untouched.
+- **`PageTransition`**: Quick `240ms` opacity + `8px` rise on client-side route navigation. Skips initial SSR mount to avoid delaying first paint.
 
-Existing slim top scroll progress bar stays in `SmoothScroll.tsx` (`.scroll-tools > span`). `ScrollReveal.tsx` now delegates to `Reveal` with `respectSectionScope` so existing sections continue working without double-animation.
+The ScrollProgress component lives in `SmoothScroll.tsx` (`.scroll-tools > span`). `ScrollReveal.tsx` now delegates to `Reveal` with `respectSectionScope` so existing sections continue working without double-animation.
 
 ## Guardrails
 
@@ -43,3 +43,27 @@ Existing slim top scroll progress bar stays in `SmoothScroll.tsx` (`.scroll-tool
 4. **Pointer & mobile**: Custom cursor, magnetic pull, and tilt run only on `(hover: hover) and (pointer: fine)` at `>= 768px`.
 5. **Keyboard & focus**: `:focus-visible` uses a clear 3px accent outline with offset and contrast halo; `focusin` immediately reveals any armed element.
 6. **Telugu safety**: `overflow-wrap: anywhere`, relaxed line height, and unclipped word masks preserve legibility at `360px`.
+
+## Chrome and scroll ownership
+
+SmoothScroll loads Lenis for fine pointers with motion enabled. Touch input and reduced motion use native scrolling. The desktop return button appears after 1.5 viewport heights. The menu, lightbox and chat share pauseScroll and resumeScroll. ScrollProgress measures the document after resize. The header retracts independently of the PG tabs. Keyboard focus restores the header. The primary navigation line follows hover and focus, and the drawer staggers links.
+
+TiltCard maps pointer position to at most two degrees of rotation per axis. Parallax multiplies its offset by speed so layers can travel at different rates. Both preserve the original flow dimensions.
+
+## Home page
+
+HeroTravel loads Framer Motion on screens at least 1024px wide when motion is allowed. useScroll tracks the hero. useTransform maps its first 68% of travel to the headline opacity and scale, background depth and opposing card translations. The cards stay in normal flow, with no pinned spacer. Mouse movement adds a small lateral offset. The narrow layout uses a single static WebP. The photo cards combine a reveal, a cropped zoom, parallax and pointer tilt on separate elements.
+
+Facilities observes cards, rows and SVG icons independently. The pin ring runs only while the pin is visible. The filter count starts with the server value and animates once. Form feedback uses the existing WhatsApp opening label. It indicates a handoff and makes no claim that a message was sent. The final band and footer reveal once, including the decorative wordmark.
+
+## Hostel pages
+
+The desktop building entrance uses a shrinking cover and slow zoom. A full-screen clip or filter is unnecessary. Both hostel pages share the same title mask and chip order. The switch fades the outgoing accent for 240ms. SectionNav owns the reading position, progress fill and tab indicator. The room cards retain their individual counters, illustration reveals and tilt. Amenities use icon feedback. Meal panels overlap for a 200ms crossfade and multi-photo dishes stop cycling outside the viewport. The masonry gallery keeps captions with their buttons and opens the keyboard-operated dialog.
+
+Commute distances remain estimates. Only a route marked distanceVerified in the PG data gets a line drawing animation. Existing illustrations, distances and directions remain visible. FAQ panels use their existing grid expansion and rotating plus. Suppressing motion leaves controls operable.
+
+## Other pages and testing
+
+PageIntro shares the word mask across supporting pages. The 404 key rotates once. Chat runs the launcher pulse for ten seconds and records the teaser when shown. The mobile action bar reserves space under the launcher and teaser. The desktop progress button stays out of the mobile tab order.
+
+Check both languages with reduced motion enabled and disabled. Test keyboard focus across the menu, food tabs, FAQ, inquiry form, lightbox and chat. Verify body scrolling resumes on Escape. Check all five viewport widths, including the static wrapping amenity list. Run Lighthouse mobile against the exported pages with HTTP compression and report LCP and CLS alongside the scores.

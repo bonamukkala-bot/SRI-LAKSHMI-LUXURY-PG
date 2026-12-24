@@ -12,7 +12,7 @@ export function ServiceYears({ opened, initial }: { opened: string; initial: num
   const [value, setValue] = useState(initial);
 
   useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)");
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;

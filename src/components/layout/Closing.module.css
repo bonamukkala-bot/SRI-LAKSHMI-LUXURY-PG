@@ -384,19 +384,8 @@
   }
 }
 
-@keyframes drift {
-  from {
-    transform: translate(-3%, 3%);
-  }
-  to {
-    transform: translate(4%, -4%);
-  }
-}
-@keyframes glint {
-  to {
-    transform: translateX(24%);
-  }
-}
+
+
 @keyframes maskUp {
   from {
     transform: translateY(110%);
@@ -442,16 +431,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .light {
-    animation: drift 11s ease-in-out infinite alternate paused;
-  }
-  .rule:before {
-    animation: glint 9s ease-in-out infinite alternate paused;
-  }
-  .band[data-running] .light,
-  .rule[data-running]:before {
-    animation-play-state: running;
-  }
   .band[data-seen] h2 span {
     animation: maskUp 0.64s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
@@ -530,3 +509,13 @@
     text-underline-offset: 4px;
   }
 }
+
+.wordmark {
+  overflow: clip; text-align: center; font: 500 clamp(2rem, 12vw, 9rem)/1.24 var(--font-heading);
+  letter-spacing: -.045em; opacity: .19; margin-block: 1.5rem;
+}
+.wordmark span { display: block; }
+@media (prefers-reduced-motion:no-preference) {
+  .wordmark[data-seen] span { animation: unveil .68s cubic-bezier(.2,.75,.25,1) backwards; }
+}
+@keyframes unveil { from { transform: translateY(95%); } }

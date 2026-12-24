@@ -68,6 +68,7 @@ export interface Landmark {
 }
 
 export interface Commute {
+  distanceVerified?: boolean;
   name: string;
   aliases: string[];
   distance: string;

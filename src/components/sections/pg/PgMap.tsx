@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { MapPin, Copy, Check, Navigation, LocateFixed, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/useLanguage";
 import { commuteCopy } from "@/data/pg";
@@ -30,6 +30,7 @@ export function PgMap({
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const timer = useRef<number>(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
   async function copy() {
     try {
       await navigator.clipboard.writeText(address);

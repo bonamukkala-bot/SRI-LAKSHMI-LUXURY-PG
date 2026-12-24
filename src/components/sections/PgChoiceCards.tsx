@@ -5,7 +5,7 @@ import { translator, localPath, type LocaleProps } from "@/data/language";
 import { choices, home } from "@/data/home";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ClipReveal, CountUp, MagneticButton, Parallax, Reveal } from "@/components/ui/motion";
+import { ClipReveal, CountUp, MagneticButton, Parallax, Reveal, TiltCard } from "@/components/ui/motion";
 
 function LocalizedPrice({ text }: { text: string }) {
   const match = text.match(/^(.*?)₹([\d,]+)(.*)$/);
@@ -23,14 +23,15 @@ function LocalizedPrice({ text }: { text: string }) {
 export function PgChoiceCards({ lang }: LocaleProps) {
   const t = translator(lang);
   return (
-    <section className="py-16 md:py-24">
+    <section className="overflow-clip py-16 md:py-24">
       <Container>
         <Reveal variant="rise">
           <SectionHeading>{t(home.choiceHeading)}</SectionHeading>
         </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {choices.map(({ theme, name, location, href, price, badge, image, amenities }, index) => (
-            <Reveal key={theme} delay={index * 0.1} className="h-full">
+            <div key={theme} data-arrival>
+              <TiltCard className="h-full">
               <Link
                 prefetch={false}
                 href={localPath(href, lang)}
@@ -39,16 +40,17 @@ export function PgChoiceCards({ lang }: LocaleProps) {
                 data-theme={theme}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white/60 shadow-sm motion-safe:transition-transform motion-safe:duration-300 md:motion-safe:hover:-translate-y-1"
               >
-                <ClipReveal from="up" delay={index * 0.08} className="relative h-40 overflow-hidden bg-stone-100 lg:h-56">
+                <ClipReveal from="up" delay={index * 0.08} className="relative aspect-[4/3] overflow-hidden bg-stone-100">
                   {image?.published && image.card ? (
                     <Parallax offset={18} className="h-full w-full">
                       <Image
-                        {...image.card}
+                        src={image.card.src}
+                        width={image.card.width}
+                        height={image.card.height}
                         alt={t(image.alt)}
-                        placeholder="blur"
                         loading="lazy"
                         sizes="(min-width: 1152px) 516px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)"
-                        className="h-full w-full scale-105 object-cover object-center motion-safe:transition-transform motion-safe:duration-500 md:group-hover:scale-110"
+                        className="h-full w-full scale-[1.035] object-cover object-center motion-safe:transition-transform motion-safe:duration-500 md:group-hover:scale-110"
                       />
                     </Parallax>
                   ) : (
@@ -91,7 +93,8 @@ export function PgChoiceCards({ lang }: LocaleProps) {
                   </MagneticButton>
                 </div>
               </Link>
-            </Reveal>
+              </TiltCard>
+            </div>
           ))}
         </div>
       </Container>

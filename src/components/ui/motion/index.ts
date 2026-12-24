@@ -6,3 +6,4 @@ export { CountUp, type CountUpProps } from "./CountUp";
 export { ClipReveal, type ClipRevealProps, type ClipDirection } from "./ClipReveal";
 export { CustomCursor } from "./CustomCursor";
 export { PageTransition } from "./PageTransition";
+export { TiltCard } from "./TiltCard";

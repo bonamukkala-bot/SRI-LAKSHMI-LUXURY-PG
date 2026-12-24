@@ -1,3 +1,4 @@
+import { KeyRound } from "lucide-react";
 import SiteLayout from "@/views/SiteLayout";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -16,10 +17,11 @@ export default function NotFound() {
       <main id="main-content" tabIndex={-1} className="grid min-h-[65svh] place-items-center bg-linear-to-b from-accent-soft/60 to-cream">
         <Container className="py-16 text-center">
           <Reveal variant="rise" y={12}>
-            <p className="mb-3 font-heading text-[clamp(4rem,14vw,7.5rem)] font-medium leading-none tracking-[-0.05em] text-brand/20">
+            <p className="lost-key relative mx-auto mb-3 w-fit font-heading text-[clamp(4rem,14vw,7.5rem)] font-medium leading-none tracking-[-0.05em] text-brand">
               {copy.code}
+              <KeyRound className="absolute -right-8 top-0" size={32} aria-hidden />
             </p>
-            <SectionHeading as="h1">{copy.name}</SectionHeading>
+            <SectionHeading as="h1"><Reveal variant="words">{copy.name}</Reveal></SectionHeading>
             <p className="mx-auto mt-5 max-w-md text-balance text-muted">{copy.intro}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               {navigation.slice(0, 3).map(({ name, href }, index) => (

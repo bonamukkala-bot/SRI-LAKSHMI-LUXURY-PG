@@ -1,6 +1,5 @@
 .launcher {
   transition:
-    bottom 220ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
     transform 200ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 180ms ease,
     filter 200ms ease;
@@ -62,7 +61,6 @@
   background: var(--cream);
   color: var(--ink);
   box-shadow: 0 14px 32px -18px #14533f55;
-  transition: bottom 220ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
   animation: teaserIn 300ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 

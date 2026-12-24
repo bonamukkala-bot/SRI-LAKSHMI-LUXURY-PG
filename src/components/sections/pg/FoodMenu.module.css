@@ -98,3 +98,8 @@
     .grid li:hover .photo[data-cycle=false] img { transform: scale(1.045) }
   }
 }
+
+.panels { position: relative; overflow: clip; overflow-clip-margin: 6px; }
+.panels [data-leaving=true] { position: absolute; inset: 0; pointer-events: none; animation: leave .2s both; }
+@keyframes leave { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .panels [data-leaving=true] { display: none; animation: none; } }

@@ -2,13 +2,33 @@
   position: relative;
 }
 
-.heroMesh {
-  animation-play-state: running;
-}
 
-.hero[data-active="false"] .heroMesh {
-  animation-play-state: paused;
+.facades {
+  position: absolute; inset: -60px -14px; z-index: -18; pointer-events: none;
+  display: flex; transform: translate3d(var(--pan,0px),var(--depth,0px),0);
+  mask-image: linear-gradient(transparent 6%, black 45%, black 78%, transparent 96%);
 }
+.facades picture { position: relative; }
+.facades img { object-fit: cover; }
+.facades picture, .facades span {
+  width: 50%; background-size: cover; background-position: center;
+  opacity: .64; mask-image: linear-gradient(90deg,black,transparent 57%);
+}
+.facades span:last-child { mask-image: linear-gradient(270deg,black,transparent 57%); }
+.facades::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#072d2040,transparent 40%); }
+.cue { position: absolute; bottom: 7%; left: calc(50% - 12px); color: var(--brand); }
+@media (max-width: 1023px) {
+  .facades { inset: auto 0 0; height: 6.5rem; mask-image: linear-gradient(transparent,black 72%); transform: none; }
+  .facades picture { width: 100%; mask-image: none; opacity: .25; }
+  .facades img { object-position: center 30%; }
+  .facades::after { background: linear-gradient(transparent,#0b231218); }
+  .facades span:last-child { display: none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cue { animation: cue 1.2s .8s 2; }
+  .facades { transition: transform .24s ease-out; }
+}
+@keyframes cue { 50% { transform: translateY(6px); opacity: .45; } }
 
 /* Soft page-theme tint overlay on Men | Women hover/tap */
 .heroTint {
@@ -63,7 +83,6 @@
   font-weight: 600;
   box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--accent) 85%, transparent);
   transition:
-    flex-grow 340ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
     transform 220ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
     filter 220ms ease,
     opacity 220ms ease;
@@ -81,7 +100,7 @@
 @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
   .splitGroup[data-preview="mens"] [data-split-item="mens"],
   .splitGroup[data-preview="womens"] [data-split-item="womens"] {
-    flex-grow: 1.45;
+    transform: translateY(-3px);
   }
   .splitGroup[data-preview="mens"] [data-split-item="womens"],
   .splitGroup[data-preview="womens"] [data-split-item="mens"] {
@@ -152,14 +171,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marqueeItem { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
   .marqueeSection {
-    overflow: visible;
+    overflow: clip;
   }
   .marqueeTrack {
     width: auto;
     justify-content: center;
   }
   .marqueeList {
+    flex: 0 1 100%;
+    min-width: 0;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem 0;
@@ -172,203 +194,13 @@
   }
 }
 
-/* ---------------- Day in Life (Single Pinned Storytelling Band) ---------------- */
-.pinTrack {
-  display: none;
-}
-
-.timelineFallback {
-  display: block;
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .pinTrack {
-    display: block;
-    position: relative;
-    height: calc(var(--scenes, 3) * 62svh);
-    margin-top: 2rem;
-  }
-  .timelineFallback {
-    display: none;
-  }
-}
-
-.pinSticky {
-  position: sticky;
-  top: 4.5rem;
-  display: flex;
-  align-items: center;
-  min-height: calc(100svh - 4.5rem);
-  padding-block: 2rem;
-}
-
-.pinRail {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.pinStep {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-radius: 1.25rem;
-  border: 1px solid transparent;
-  color: var(--muted);
-  transition: transform 280ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)), background-color 280ms ease, border-color 280ms ease, color 240ms ease;
-}
-
-.pinStep[data-active="true"] {
-  transform: translateX(8px);
-  background: #ffffff;
-  border-color: var(--border);
-  color: var(--brand);
-  box-shadow: 0 12px 28px -22px #14533f55;
-}
-
-.pinStepIcon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--brand);
-  flex: none;
-}
-
-.pinStep[data-active="true"] .pinStepIcon {
-  background: var(--brand);
-  color: #ffffff;
-}
-
-.pinStepTitle {
-  font-family: var(--font-heading);
-  font-size: 1.55rem;
-  font-weight: 500;
-}
-
-.pinStage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 20rem;
-  padding: 2.5rem 2.75rem;
-  border-radius: 2rem;
-  border: 1px solid var(--border);
-  background: linear-gradient(155deg, #ffffff 0%, color-mix(in srgb, var(--accent-soft) 58%, white) 100%);
-  box-shadow: 0 22px 46px -30px #14533f48;
-}
-
-.pinScene {
-  animation: sceneSwap 360ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
-}
-
-.pinBadge {
-  display: grid;
-  place-items: center;
-  width: 3.75rem;
-  height: 3.75rem;
-  margin-bottom: 1.25rem;
-  border-radius: 1.15rem;
-  background: var(--brand);
-  color: #ffffff;
-}
-
-.pinKicker {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand);
-  margin-bottom: 0.65rem;
-}
-
-:global(html[lang="te"]) .pinKicker {
-  letter-spacing: normal;
-  text-transform: none;
-  font-size: 1rem;
-}
-
-.pinDishes {
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
-  line-height: 1.32;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.pinDots {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 2rem;
-}
-
-.pinDot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--brand) 24%, transparent);
-  transition: transform 240ms ease, background-color 240ms ease;
-}
-
-.pinDot[data-active="true"] {
-  transform: scale(1.35);
-  background: var(--brand);
-}
-
-/* ---------------- Why Choose Us Bento Micro-Animations ---------------- */
-.bentoCard {
-  position: relative;
-  height: 100%;
-  border-radius: 1.4rem;
-  border: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
-  background: var(--cream);
-  padding: 1.5rem;
-  transition: transform 260ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 260ms ease, border-color 260ms ease;
-}
-
-.bentoIcon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 1.1rem;
-  border-radius: 0.9rem;
-  background: var(--accent-soft);
-  color: var(--brand);
-  transition: transform 260ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)), background-color 260ms ease, color 260ms ease;
-}
-
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .bentoCard:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--brand) 28%, transparent);
-    box-shadow: 0 18px 34px -26px #14533f66;
-  }
-  .bentoCard:hover .bentoIcon {
-    transform: scale(1.08) rotate(-6deg);
-    background: var(--brand);
-    color: #ffffff;
-  }
-}
-
 @keyframes marqueeScroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
 
-@keyframes sceneSwap {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .heroMesh,
-  .marqueeTrack,
-  .pinScene {
+  .marqueeTrack {
     animation: none !important;
   }
 }

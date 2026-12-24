@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { useFinePointer } from "@/lib/motion";
 import s from "./motion.module.css";
 
@@ -16,6 +16,15 @@ export function MagneticButton({ children, strength = 7, className = "" }: Magne
   const enabled = useFinePointer();
   const ref = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
+
+  useEffect(() => {
+    const element = ref.current;
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      element?.style.removeProperty("transform");
+      element?.removeAttribute("data-engaged");
+    };
+  }, [enabled]);
 
   const onMove = (event: PointerEvent<HTMLSpanElement>) => {
     if (!enabled || event.pointerType !== "mouse" || !ref.current) return;

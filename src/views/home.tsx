@@ -6,7 +6,6 @@ import { Hero } from "@/components/sections/Hero";
 import { PgChoiceCards } from "@/components/sections/PgChoiceCards";
 import { AmenitiesMarquee } from "@/components/sections/AmenitiesMarquee";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { DayInLife } from "@/components/sections/DayInLife";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { LocationContact } from "@/components/sections/LocationContact";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -28,7 +27,6 @@ export default function Home({ lang }: LocaleProps) {
       <PgChoiceCards lang={lang} />
       <AmenitiesMarquee items={marqueeItems} label={t(sections.amenities)} />
       <WhyChooseUs lang={lang} />
-      <DayInLife lang={lang} />
       <Testimonials />
       <LocationContact lang={lang} />
       <EnquiryForm />

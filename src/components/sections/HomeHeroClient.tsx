@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import dynamic from "next/dynamic";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { ArrowUpRight, Brush, Utensils, Wifi } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -7,17 +10,20 @@ import { localPath, type Language } from "@/data/language";
 import { Reveal } from "@/components/ui/motion";
 import s from "./HomeSections.module.css";
 
+const HeroTravel = dynamic(() => import("./HeroTravel").then(module => module.HeroTravel), { ssr: false });
 const icons = [Utensils, Brush, Wifi];
 
 interface HeroChoice {
   theme: "mens" | "womens";
   href: string;
   label: string;
+  photo: string;
 }
 
 export function HomeHeroClient({
   lang,
   location,
+  smallPhoto,
   headingTop,
   headingBottom,
   subline,
@@ -26,6 +32,7 @@ export function HomeHeroClient({
 }: {
   lang: Language;
   location: string;
+  smallPhoto: string;
   headingTop: string;
   headingBottom: string;
   subline: string;
@@ -35,25 +42,15 @@ export function HomeHeroClient({
   const sectionRef = useRef<HTMLElement>(null);
   const [preview, setPreview] = useState<"mens" | "womens" | null>(null);
 
-  // Pause hero gradient mesh when off-screen or tab hidden.
+  const [travel, setTravel] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    let inView = true;
-    const sync = () => {
-      el.dataset.active = String(inView && !document.hidden);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(el);
-    document.addEventListener("visibilitychange", sync);
+    const desktop = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const sync = () => setTravel(desktop.matches);
     sync();
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
+    desktop.addEventListener("change", sync);
+    return () => desktop.removeEventListener("change", sync);
   }, []);
 
   return (
@@ -61,10 +58,19 @@ export function HomeHeroClient({
       id="hero"
       ref={sectionRef}
       data-preview={preview ?? undefined}
-      data-active="true"
+
       className={`${s.hero} relative isolate -mt-18 flex min-h-[max(42rem,calc(100svh-4rem))] items-center overflow-hidden pb-28 pt-28 text-center md:min-h-svh md:pb-36`}
     >
-      <div aria-hidden className={`hero-mesh ${s.heroMesh} absolute -inset-[10%] -z-20`} />
+      <div aria-hidden className="hero-mesh absolute -inset-[10%] -z-20" />
+      {travel && <HeroTravel target={sectionRef} />}
+      <div data-facades aria-hidden className={s.facades}>
+        <picture>
+          <source media="(max-width: 1023px)" srcSet={smallPhoto} type="image/avif" />
+          <Image src={choices[0].photo} alt="" loading="eager" fetchPriority="high" fill />
+        </picture>
+        {choices.slice(1).map(choice => <span key={choice.theme} style={{ backgroundImage: "url(" + choice.photo + ")" }} />)}
+      </div>
+      <ChevronDown aria-hidden className={s.cue} />
       <div aria-hidden className={s.heroTint} />
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-12">
         <Reveal variant="fade" duration={0.4}>

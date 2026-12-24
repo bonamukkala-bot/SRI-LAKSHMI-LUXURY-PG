@@ -1,5 +1,3 @@
-import { cctv, water } from "./amenities";
-import { dishesFor, mealLabels } from "./food";
 const primaryPhone = "+919700066105";
 const womensStreet = "Plot No. 208, APHB Colony, Near DLF, Cyber City, Gachibowli";
 
@@ -14,19 +12,6 @@ export const site = {
   logoSubtitle: "MEN'S & WOMEN'S HOSTELS",
   homeLabel: "Sri Lakshmi Hostels home",
   shortName: "Sri Lakshmi",
-  whyChooseUs: [
-    { icon: cctv.icon, title: cctv.name, description: cctv.description },
-    { icon: water.icon, title: water.name, description: water.description },
-    { icon: "Wifi", title: "Wi-Fi", description: "Available at both hostels." },
-    { icon: "Motorbike", title: "Bike parking", description: "Available at both hostels." },
-    { icon: "Brush", title: "Room cleaning", description: "Available at both hostels." },
-    { icon: "Utensils", title: "Tasty food", description: "Breakfast, lunch and dinner." },
-    { icon: "Zap", title: "Power backup", description: "Available at both hostels." },
-    { icon: "MapPin", title: "Nearby landmark", description: "DLF Cyber City." },
-  ],
-  dayInLife: (["breakfast", "lunch", "dinner"] as const).map(meal => ({
-    time: mealLabels[meal], label: dishesFor(meal),
-  })),
   name: "Sri Lakshmi PGs",
   tagline: "Hostels for working professionals and students",
   phone: primaryPhone,

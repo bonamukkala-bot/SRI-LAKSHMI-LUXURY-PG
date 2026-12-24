@@ -33,7 +33,6 @@ export function RoomsMotion({ children }: { children: ReactNode }) {
 
     function revealNow() {
       section!.dataset.shown = "true";
-      delete section!.dataset.armed;
     }
 
     function animatePrice(card: HTMLElement) {
@@ -78,22 +77,7 @@ export function RoomsMotion({ children }: { children: ReactNode }) {
       frames.add(rafId);
     }
 
-    // Arm only if below the viewport and motion is allowed so SSR/no-JS stays visible.
-    const rect = section.getBoundingClientRect();
-    const belowFold = rect.top >= window.innerHeight - 24;
-    if (reduced.matches) {
-      revealNow();
-    } else if (belowFold) {
-      section.dataset.armed = "true";
-    } else {
-      revealNow();
-      cards.forEach(card => {
-        const r = card.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) animatePrice(card);
-      });
-    }
-
-    // Observe section visibility for ambient loop pause + one-time reveal.
+    // Let the observer measure the initial viewport without forcing layout on mount.
     const sectionObserver = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
@@ -102,7 +86,7 @@ export function RoomsMotion({ children }: { children: ReactNode }) {
           revealNow();
         }
       },
-      { threshold: 0.08 },
+      { rootMargin: "60px 0px" },
     );
     sectionObserver.observe(section);
 
@@ -168,8 +152,6 @@ export function RoomsMotion({ children }: { children: ReactNode }) {
     }
 
     function updateActive() {
-      const running = inView && !document.hidden && !reduced.matches;
-      section!.dataset.active = String(running);
       if (document.hidden || reduced.matches) finishCounters();
       bindPointer();
     }
@@ -205,7 +187,7 @@ export function RoomsMotion({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section id="rooms" ref={ref} className={s.section} data-active="false">
+    <section id="rooms" ref={ref} className={s.section}>
       {children}
     </section>
   );

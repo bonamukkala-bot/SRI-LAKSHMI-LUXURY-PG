@@ -272,22 +272,9 @@
     clip-path: inset(0 round 2rem 2rem 8px 8px);
   }
 }
-@keyframes pg-float {
-  to {
-    transform: translateY(-3px);
-  }
-}
-@keyframes pg-ring {
-  to {
-    transform: scale(1.52);
-    opacity: 0;
-  }
-}
-@keyframes pg-pin {
-  to {
-    transform: scale(1.12);
-  }
-}
+
+
+
 @keyframes pg-shake {
   25%,
   75% {
@@ -310,12 +297,6 @@
   .streets {
     transition: opacity 0.45s;
   }
-  .atlas-window[data-loaded="false"] .streets svg {
-    animation: pg-pin 0.9s ease-in-out infinite alternate;
-  }
-  .beacon:before {
-    animation: pg-ring 2s ease-out infinite;
-  }
   .pg-map .pg-ticket[data-seen] {
     animation: pg-rise 0.55s 0.6s both;
   }
@@ -327,9 +308,6 @@
   .pg-questions > [data-seen],
   #enquiry form[data-seen] {
     animation: pg-rise 0.48s var(--delay) both;
-  }
-  #enquiry form[data-motion] em {
-    animation: pg-float 3s ease-in-out infinite alternate;
   }
   .response {
     transition: grid-template-rows 0.32s ease;

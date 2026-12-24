@@ -52,7 +52,7 @@ export function EnquiryForm({
 
   const room = hostel?.rooms.find((r) => r.sharing === values.room);
   const [previousRoom, setPreviousRoom] = useState("");
-  const root = useEntrance<HTMLElement>(!!initialHostel);
+  const root = useEntrance<HTMLElement>();
   const [status, setStatus] = useState<"idle" | "loading" | "opening">("idle");
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -67,6 +67,8 @@ export function EnquiryForm({
       const url = result.url;
       if (!initialHostel) {
         window.open(url, "_blank", "noopener,noreferrer");
+        setStatus("opening");
+        timers.current.push(window.setTimeout(() => setStatus("idle"), 1800));
         return;
       }
       if (status !== "idle") return;
@@ -297,6 +299,7 @@ export function EnquiryForm({
           {field("date")}
           <div className="md:col-span-2">{field("message")}</div>
           <button
+            data-motion data-state={status}
             aria-live="polite"
             type="submit"
             className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-brand px-3 py-3 font-semibold text-white shadow-sm hover:brightness-110 focus-visible:outline-brand md:col-span-2"

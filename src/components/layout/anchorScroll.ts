@@ -19,18 +19,17 @@ function arrive(target: HTMLElement, focus: boolean) {
   heading.addEventListener("animationend", () => heading.classList.remove("anchor-arrival"), { once: true });
 }
 
-// Only explicit same-document links use a timed journey. Wheel, touch, keys
-// and history restoration stay under browser control.
+// Explicit fragment journeys also handle keyboard focus and sticky bar offsets.
 export function scrollToSection(target: HTMLElement | null, focus = false, instant = false) {
   cancelJourney();
   const start = window.scrollY;
   const root = document.documentElement;
   const top = target ? target.getBoundingClientRect().top + start : 0;
   let offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-  // The compact header retracts going down and returns going up. Preserve
+  // The header retracts going down and returns going up. Preserve
   // the current offset when a direct fragment has already landed.
   const header = document.querySelector("header");
-  if (!instant && header && innerWidth < 1024 && Math.abs(top - start - offset) > 1) {
+  if (!instant && header && !matchMedia(reduced).matches && Math.abs(top - start - offset) > 1) {
     const tabs = document.querySelector<HTMLElement>("[data-section-nav]")?.offsetHeight ?? 0;
     if (top - start > header.offsetHeight + tabs) offset = tabs;
     else if (top - start < tabs) offset = tabs + header.offsetHeight;

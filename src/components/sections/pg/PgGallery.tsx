@@ -10,7 +10,7 @@ export function PgGallery({ lang, pg }: LocaleProps & { pg: Pg }) {
   const photos = galleryPhotos(pg);
   return (
     <PgGalleryHeader title={t(sections.gallery)}>
-      <GalleryViewer photos={photos} />
+      <GalleryViewer belowFold photos={photos} />
     </PgGalleryHeader>
   );
 }

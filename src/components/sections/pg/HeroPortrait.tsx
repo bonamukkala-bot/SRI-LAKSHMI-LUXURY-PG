@@ -28,19 +28,8 @@ export function HeroPortrait({ price, start, monthly }: Props) {
       const y = (event.clientY - rect.top) / rect.height - .5;
       box.style.transform = `perspective(950px) rotateX(${-y * 7}deg) rotateY(${x * 8}deg)`;
     }
-    const motion = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
-    function parallax() {
-      hero.style.setProperty("--offset", Math.min(8, Math.max(0, -hero.getBoundingClientRect().top / 80)) + "px");
-    }
     function update() {
       const active = visible && !document.hidden;
-      hero.dataset.paused = String(!active);
-      if (active && motion.matches) {
-        parallax();
-        window.addEventListener("scroll", parallax, { passive: true });
-      } else {
-        window.removeEventListener("scroll", parallax);
-      }
       if (active && desktop.matches) {
         box.addEventListener("pointermove", tilt);
         box.addEventListener("pointerleave", reset);
@@ -67,12 +56,10 @@ export function HeroPortrait({ price, start, monthly }: Props) {
     });
     observer.observe(hero);
     document.addEventListener("visibilitychange", update);
-    motion.addEventListener("change", update);
     desktop.addEventListener("change", update);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
-      motion.removeEventListener("change", update);
       desktop.removeEventListener("change", update);
       visible = false;
       update();

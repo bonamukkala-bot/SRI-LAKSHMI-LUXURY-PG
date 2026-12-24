@@ -1,13 +1,11 @@
 .section {
   --edge: color-mix(in srgb, var(--accent) 16%, transparent);
-  --play: paused;
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: clamp(3rem, 6vw, 5.25rem);
   color: var(--accent);
 }
-.section[data-active="true"] { --play: running }
 .section::before {
   content: "";
   position: absolute;
@@ -166,8 +164,6 @@
   .row dd { padding-left: 0 }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .section::before { animation: drift 16s ease-in-out infinite alternate; animation-play-state: var(--play) }
-  .card::before { animation: shimmer 11s ease-in-out infinite alternate; animation-play-state: var(--play) }
   .section[data-shown] .label { animation: rise .42s backwards }
   .section[data-shown] h2 span span { animation: reveal .55s cubic-bezier(.2,.75,.25,1) backwards; animation-delay: inherit }
   .section[data-shown] .copy p { animation: rise .5s .42s backwards }
@@ -219,8 +215,6 @@
   .row:is(:hover,:focus-within) svg { transform: rotate(-9deg) }
   .pills li:hover { background: var(--accent); color: white; transform: translateY(-3px) }
 }
-@keyframes drift { to { transform: translate(-15%,10%) } }
-@keyframes shimmer { from { transform: translateX(-23%) } to { transform: translateX(23%) } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px) } }
 @keyframes reveal { from { transform: translateY(128%) } }
 @keyframes draw { from { transform: scaleX(0) } }

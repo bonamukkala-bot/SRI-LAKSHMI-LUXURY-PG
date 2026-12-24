@@ -1,4 +1,5 @@
 import { translator, localPath, type LocaleProps } from "@/data/language";
+import { Fragment } from "react";
 import type { Pg } from "@/lib/types";
 import Image from "next/image";
 import { buildings } from "@/data/buildings.generated";
@@ -23,12 +24,15 @@ function HeroTitle({ title, lang }: LocaleProps & { title: string }) {
       {lines.map((line, index) => (
         <span key={index} className={s.line}>
           <span className={index === 1 ? s.mark : undefined}>
-            {line.map((word, i) => (
-              <span key={i} className={s.mask}>
-                <span style={{ animationDelay: `${160 + (i + (index ? start : 0) + (index === 2 ? 4 : 0)) * 60}ms` }}>{word}</span>
-                {" "}
-              </span>
-            ))}
+            {line.map((word, i) => {
+              const step = i + (index ? start : 0) + (index === 2 ? 4 : 0);
+              return <Fragment key={i}>
+                {i > 0 && " "}
+                <span className={s.mask}>
+                  <span style={{ animationDelay: 160 + step * 60 + "ms" }}>{word}</span>
+                </span>
+              </Fragment>;
+            })}
           </span>
         </span>
       ))}
@@ -39,7 +43,7 @@ function HeroTitle({ title, lang }: LocaleProps & { title: string }) {
 export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
   const t = translator(lang);
   const photo = buildings[pg.theme];
-  const sizes = "(max-width: 767px) max(610px, 100vw), clamp(820px, 100vw, 1772px)";
+  const sizes = "(max-width: 767px) 100vw, clamp(820px, 100vw, 1772px)";
   const price = Math.min(...pg.roomTypes.map(room => room.monthlyRent));
   const chips = [pg.theme === "mens" ? <ServiceYears key="years" opened={pg.openingDate} initial={serviceYears(pg.openingDate)} /> : t(newOpening), ...heroChips.map(t)];
   return (
@@ -56,7 +60,7 @@ export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
           })}
           {/* Inline fallback prevents a second download for a different crop. */}
           <Image src={photo.blur} alt={t(buildingAlt[pg.theme])} fill priority fetchPriority="high"
-            sizes={sizes} placeholder="blur" blurDataURL={photo.blur} />
+            sizes={sizes} />
         </picture>
       </div>
       <Container className={s.layout}>
@@ -67,7 +71,7 @@ export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
           <ul className={s.chips}>
             {chips.map((chip, i) => {
               const Icon = [CalendarDays, AirVent, Wifi, Cctv][i];
-              return <li key={i} style={{ animationDelay: `${820 + i * 65}ms` }}><span><Icon size={15} aria-hidden />{chip}</span></li>;
+              return <li key={i} style={{ "--step": i + 7, animationDelay: `${820 + i * 65}ms` } as React.CSSProperties}><span><Icon size={15} aria-hidden />{chip}</span></li>;
             })}
           </ul>
           <div className={s.actions}>
@@ -75,7 +79,7 @@ export function PgHero({ lang, pg }: LocaleProps & { pg: Pg }) {
             <a href={whatsappLink(visitMessage(pg.name), pg.whatsapp)}><MessageCircle size={18} aria-hidden />{home.whatsapp}</a>
           </div>
           <div className={s.toggle}>
-            {site.properties.map(item => <Link key={item.href} href={localPath(item.href, lang)}
+            {site.properties.map(item => <Link prefetch={false} key={item.href} href={localPath(item.href, lang)}
               aria-current={pg.theme === item.theme ? "page" : undefined}>{t(item.chip)}</Link>)}
           </div>
         </div>

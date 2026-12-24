@@ -24,6 +24,7 @@ export function Lightbox({
   const dialog = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
+  const closeTimer = useRef<number>(0);
   const closingRef = useRef(false);
 
   const [index, setIndex] = useState(initial);
@@ -47,7 +48,7 @@ export function Lightbox({
       return;
     }
     setClosing(true);
-    window.setTimeout(() => {
+    closeTimer.current = window.setTimeout(() => {
       dialog.current?.close();
       onDismiss();
     }, 200);
@@ -58,7 +59,7 @@ export function Lightbox({
     element.showModal();
     pauseScroll();
 
-    // FLIP open animation from clicked card position to center (fade only for reduced motion).
+    // FLIP open animation from clicked card position to center.
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stage = stageRef.current;
     if (!reduced && stage && originRect) {
@@ -75,11 +76,10 @@ export function Lightbox({
           { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
         );
       }
-    } else if (reduced) {
-      element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
     }
 
     return () => {
+      clearTimeout(closeTimer.current);
       element.close();
       resumeScroll();
     };

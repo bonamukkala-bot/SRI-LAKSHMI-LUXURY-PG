@@ -97,6 +97,10 @@ async function processPhoto(name, { enhanced, focus, source, cardTop, published 
 
     const src = dir + "/" + name + "-" + variant + ".webp";
     const output = await frame.webp({ quality: 82 }).toFile("public" + src);
+    if (variant === "card" && published) {
+      await sharp("public" + src).resize({ width: 400, withoutEnlargement: true })
+        .webp({ quality: 76 }).toFile("public" + src.replace("-card.webp", "-thumb.webp"));
+    }
     const tiny = await sharp("public" + src).resize(16).webp({ quality: 55 }).toBuffer();
     entry[variant] = {
       src, width: output.width, height: output.height,

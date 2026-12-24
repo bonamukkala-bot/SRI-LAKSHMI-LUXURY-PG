@@ -8,7 +8,7 @@ import s from "./Gallery.module.css";
 
 const Lightbox = dynamic(() => import("./Lightbox").then(module => module.Lightbox), { ssr: false });
 
-export function GalleryViewer({ photos }: { photos: Photo[] }) {
+export function GalleryViewer({ photos, belowFold = false }: { photos: Photo[]; belowFold?: boolean }) {
   const { t } = useLanguage();
   const gridRef = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
@@ -25,14 +25,8 @@ export function GalleryViewer({ photos }: { photos: Photo[] }) {
     const cards = [...grid.querySelectorAll<HTMLButtonElement>("[data-photo]")];
     let cleanupReveal: (() => void) | undefined;
 
-    if (reduced.matches) {
-      cards.forEach(card => {
-        card.dataset.revealed = "true";
-        delete card.dataset.armed;
-      });
-    } else {
-      // Arm cards below the initial viewport edge (or immediately reveal visible cards with stagger).
-      const revealedSet = new WeakSet<Element>();
+    if (!reduced.matches) {
+      const measured = new WeakSet<Element>();
       let batch: HTMLButtonElement[] = [];
       let batchTimer = 0;
 
@@ -49,11 +43,13 @@ export function GalleryViewer({ photos }: { photos: Photo[] }) {
       const observer = new IntersectionObserver(
         entries => {
           for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
             const card = entry.target as HTMLButtonElement;
-            if (revealedSet.has(card)) continue;
-            revealedSet.add(card);
+            if (!entry.isIntersecting) {
+              measured.add(card);
+              continue;
+            }
             observer.unobserve(card);
+            if (!measured.has(card)) continue;
             batch.push(card);
           }
           if (batch.length && !batchTimer) {
@@ -65,7 +61,6 @@ export function GalleryViewer({ photos }: { photos: Photo[] }) {
 
       cards.forEach((card, idx) => {
         card.dataset.index = String(idx);
-        card.dataset.armed = "true";
         observer.observe(card);
       });
 
@@ -73,17 +68,12 @@ export function GalleryViewer({ photos }: { photos: Photo[] }) {
         if (!reduced.matches) return;
         observer.disconnect();
         if (batchTimer) clearTimeout(batchTimer);
-        cards.forEach(card => {
-          card.dataset.revealed = "true";
-          delete card.dataset.armed;
-        });
+        batch = [];
       };
 
       const onFocusIn = (e: FocusEvent) => {
         const card = (e.target as Element | null)?.closest?.<HTMLButtonElement>("[data-photo]");
         if (card && !card.dataset.revealed) {
-          card.style.setProperty("--stagger", "0");
-          card.dataset.revealed = "true";
           observer.unobserve(card);
         }
       };
@@ -173,7 +163,7 @@ export function GalleryViewer({ photos }: { photos: Photo[] }) {
             select({ index: i, rect });
           }}
         >
-          <GalleryPhoto photo={photo} eager={i < 3} />
+          <GalleryPhoto photo={photo} eager={!belowFold && i === 0} />
           <span className={s.caption}>{t(photo.caption)}</span>
         </button>
       ))}

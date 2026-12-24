@@ -36,7 +36,7 @@ it("covers every English display value or explicitly preserves it", () => {
       }
     }
   }
-  check([home, site.homeLabel, site.logoSubtitle, site.tagline, site.residents, site.addressPending, site.whyChooseUs,
+  check([home, site.homeLabel, site.logoSubtitle, site.tagline, site.residents, site.addressPending,
     site.properties.map(p => p.chip), navigation, privacy, pages, allLabel, seo, labels, sections, heroChips,
     newOpening, serviceSuffix, mealLabels, foodCopy, foodItems.map(d => [d.name, d.note]), creditsPage, foodAnswer, terms, charges, groups, chat, enquiryCopy,
     "Language", "Skip to content", "Open menu", "Close menu", "Site menu", "Primary", "Our locations",

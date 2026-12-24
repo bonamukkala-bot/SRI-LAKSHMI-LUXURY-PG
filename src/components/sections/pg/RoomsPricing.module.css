@@ -3,7 +3,6 @@
   --edge-strong: color-mix(in srgb, var(--accent) 36%, transparent);
   --soft-wash: color-mix(in srgb, var(--accent-soft) 56%, white);
   --dot: color-mix(in srgb, var(--accent) 11%, transparent);
-  --play: paused;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -14,11 +13,8 @@
   background-size: 28px 28px, 100% 100%;
 }
 
-.section[data-active="true"] {
-  --play: running;
-}
 
-/* Faint drifting decorative shape behind the cards */
+/* Faint decorative shape behind the cards */
 .ambient {
   position: absolute;
   pointer-events: none;
@@ -546,23 +542,6 @@
 
 /* ---------------- Animations (reduced-motion safe) ---------------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Ambient drifting shape, paused off-screen / hidden tab */
-  .ambient {
-    animation: ambientDrift 20s ease-in-out infinite alternate;
-    animation-play-state: var(--play);
-  }
-
-  /* Armed state (JS active, section below fold before first reveal) */
-  .section[data-armed="true"]:not([data-shown="true"]) .headingInner {
-    opacity: 0;
-    transform: translateY(112%);
-  }
-
-  .section[data-armed="true"]:not([data-shown="true"]) .card,
-  .section[data-armed="true"]:not([data-shown="true"]) .tile {
-    opacity: 0;
-    transform: translateY(20px);
-  }
 
   .card[data-entered] .bed {
     animation: bedRise 400ms ease-out backwards;
@@ -574,7 +553,7 @@
   }
 
   .section[data-shown="true"] .card {
-    animation: cardRise 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation: cardRise 520ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
     animation-delay: calc(110ms + var(--i, 0) * 90ms);
   }
 
@@ -697,14 +676,7 @@
   }
 }
 
-@keyframes ambientDrift {
-  from {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate3d(-4%, 6%, 0) rotate(12deg);
-  }
-}
+
 
 @keyframes maskSlideUp {
   from {
