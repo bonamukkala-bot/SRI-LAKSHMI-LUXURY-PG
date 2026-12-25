@@ -13,16 +13,16 @@ export type HostelPg = Pg & {
 
 export const deposit = 3000;
 export const maintenance = 1000;
-export const room = (sharing: RoomType["sharing"], monthlyRent: number): RoomType => {
-  const media = roomMedia[sharing];
+export const room = (sharing: RoomType["sharing"], monthlyRent: number, withPhoto = true): RoomType => {
+  const media = withPhoto ? roomMedia[sharing] : undefined;
   return {
     sharing,
     monthlyRent,
     securityDeposit: deposit,
-    images: media.images,
-    ...(media.alt ? { alt: media.alt } : {}),
-    ...(media.objectPosition ? { objectPosition: media.objectPosition } : {}),
-    ...(media.note ? { note: media.note } : {}),
+    ...(media?.images?.length ? { images: media.images } : {}),
+    ...(media?.alt ? { alt: media.alt } : {}),
+    ...(media?.objectPosition ? { objectPosition: media.objectPosition } : {}),
+    ...(media?.note ? { note: media.note } : {}),
   };
 };
 

@@ -96,7 +96,7 @@ export function RoomsPricing({ lang, pg }: LocaleProps & { pg: Pg }) {
                         images={room.images}
                         sharing={room.sharing}
                         objectPosition={room.objectPosition}
-                        note={room.note}
+                        note={room.note ?? (room.confirmed === false ? "Illustrative image" : undefined)}
                         theme={pg.theme}
                         label={t(roomPhotoLabel(room.sharing))}
                         index={index}

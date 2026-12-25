@@ -26,7 +26,7 @@ export function PgMap({
   const { t } = useLanguage();
   const root = useEntrance<HTMLDivElement>();
   const [satellite, setSatellite] = useState(false);
-  const share = encodeURIComponent(`${name} https://www.google.com/maps/search/?api=1&query=${destination}`);
+  const share = encodeURIComponent(`${name} ${directions}`);
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const timer = useRef<number>(0);
@@ -89,7 +89,7 @@ export function PgMap({
           <a className="pg-go" href={directions}>
             <Navigation size={18} aria-hidden />{label}
           </a>
-          <a className="pg-go" href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`}>
+          <a className="pg-go" href={directions}>
             <LocateFixed size={18} aria-hidden />{t(commuteCopy.current)}
           </a>
           <a className="pg-go" href={`https://wa.me/?text=${share}`} target="_blank" rel="noopener noreferrer">

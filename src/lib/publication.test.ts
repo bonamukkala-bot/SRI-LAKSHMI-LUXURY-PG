@@ -13,7 +13,7 @@ it("applies the gallery threshold and keeps unpublished images out of cards and 
   expect(choices[0].image?.published).toBe(true);
   expect(choices[0].image?.card?.src).toBe("/images/mens-pg/hero-card.webp");
   expect(choices[1].image?.card?.src).toBe("/images/womens-pg/hero-card.webp");
-  expect(lodging(mensPg).image).toHaveLength(13);
+  expect(lodging(mensPg).image).toHaveLength(16);
   expect(lodging(womensPg).image).toHaveLength(17);
   expect(hasGallery({ ...womensPg, gallery: [...womensPg.gallery.slice(0, 5), ...hidden] })).toBe(false);
   expect(hasGallery({ ...womensPg, gallery: womensPg.gallery.slice(0, 6) })).toBe(true);
@@ -39,13 +39,14 @@ it("keeps all menu images and credits only the remaining third-party photos", ()
 });
 
 it.each([
-  [mensPg, 17.447819, 78.3599678],
-  [womensPg, 17.4468629, 78.360022],
-] as const)("keeps directions, amenities and structured data aligned for $slug", (pg, latitude, longitude) => {
+  [mensPg, 17.4477963, 78.3599159, "https://maps.app.goo.gl/uUWoWhMeiKNGvLKB9"],
+  [womensPg, 17.4466223, 78.3595812, "https://maps.app.goo.gl/ryiVutSgNq4eaNxu6"],
+] as const)("keeps directions, amenities and structured data aligned for $slug", (pg, latitude, longitude, expectedMap) => {
   const schema = lodging(pg);
   expect(schema.geo).toMatchObject({ latitude, longitude });
+  expect(schema.hasMap).toBe(pg.googleMapsUrl);
   expect(pg.googleMapsUrl).toBe(directionsLink(pg));
-  expect(new URL(pg.googleMapsUrl).searchParams.get("destination")).toBe(`${latitude},${longitude}`);
+  expect(pg.googleMapsUrl).toBe(expectedMap);
   const names = schema.amenityFeature.map(item => item.name);
   expect(names).toEqual(["Wi-Fi", "Power backup", "Room cleaning", "Water supply", "CCTV",
     "Bike parking", "Dhobi", "Washing machines", "Tasty food", "AC and non-AC rooms"]);

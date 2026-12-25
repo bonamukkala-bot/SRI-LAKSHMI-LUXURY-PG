@@ -1,5 +1,5 @@
 import { translator, type LocaleProps } from "@/data/language";
-import { mapDestination } from "@/lib/links";
+import { mapEmbedQuery } from "@/lib/links";
 import { MapPin, Navigation } from "lucide-react";
 import { home, mapTitle } from "@/data";
 import type { Pg } from "@/lib/types";
@@ -11,7 +11,7 @@ export function LocationMap({ lang, pg }: LocaleProps & { pg: Pg }) {
       <iframe
         loading="lazy"
         title={t(mapTitle(pg))}
-        src={`https://www.google.com/maps?q=${mapDestination(pg)}&z=18&output=embed`}
+        src={`https://www.google.com/maps?q=${mapEmbedQuery(pg)}&z=18&output=embed`}
         className="block h-56 w-full rounded-3xl border-0 bg-accent-soft md:h-72"
       />
       {/* Leave the lower attribution strip and the right control rail clear. */}

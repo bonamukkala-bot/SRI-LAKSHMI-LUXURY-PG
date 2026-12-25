@@ -7,9 +7,14 @@ export const telLink = (phone: string = site.phone) =>
 export const whatsappLink = (message: string = site.message, number: string = site.whatsapp) =>
   `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 
-type Destination = { latitude: number; longitude: number };
+type Destination = { name?: string; latitude: number; longitude: number; mapsUrl?: string };
 
 export const mapDestination = ({ latitude, longitude }: Destination) => `${latitude},${longitude}`;
 
+export const mapEmbedQuery = (place: Destination) =>
+  place.mapsUrl && place.name
+    ? encodeURIComponent(`${place.name.toUpperCase()} ${place.latitude},${place.longitude}`)
+    : mapDestination(place);
+
 export const directionsLink = (place: Destination) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${mapDestination(place)}`;
+  place.mapsUrl ?? `https://www.google.com/maps/dir/?api=1&destination=${mapDestination(place)}`;

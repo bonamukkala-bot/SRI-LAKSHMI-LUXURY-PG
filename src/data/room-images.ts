@@ -1,5 +1,4 @@
 import type { RoomImage, RoomType } from "@/lib/types";
-import sharing1 from "../../public/images/rooms/sharing-1.webp";
 import sharing2 from "../../public/images/rooms/sharing-2.webp";
 import sharing3 from "../../public/images/rooms/sharing-3.webp";
 import sharing4 from "../../public/images/rooms/sharing-4.webp";
@@ -15,18 +14,7 @@ export interface RoomMediaConfig {
  * Shared room card photos keyed by sharing type.
  * Static ES imports ensure paths work under static export and any basePath.
  */
-export const roomMedia: Record<RoomType["sharing"], RoomMediaConfig> = {
-  "1 sharing": {
-    images: [
-      {
-        src: sharing1,
-        alt: "Single sharing room with one bed and yellow walls",
-      },
-    ],
-    alt: "Single sharing room with one bed and yellow walls",
-    objectPosition: "50% 82%",
-    note: "Illustrative image",
-  },
+export const roomMedia: Partial<Record<RoomType["sharing"], RoomMediaConfig>> = {
   "2 sharing": {
     images: [
       {

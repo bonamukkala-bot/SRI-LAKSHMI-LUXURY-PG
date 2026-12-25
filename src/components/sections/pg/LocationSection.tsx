@@ -4,7 +4,7 @@ import type { Pg } from "@/lib/types";
 import { home } from "@/data";
 import { CommuteStrip } from "./CommuteStrip";
 import { PgMap } from "./PgMap";
-import { mapDestination } from "@/lib/links";
+import { mapEmbedQuery } from "@/lib/links";
 import { mapTitle } from "@/data";
 import "./PgDetails.css";
 import { PgSection } from "./PgSection";
@@ -19,7 +19,7 @@ export function LocationSection({ lang, pg }: LocaleProps & { pg: Pg }) {
   return (
     <PgSection lang={lang} id="location">
       {!!pg.commute?.length && <CommuteStrip lang={lang} routes={pg.commute} />}
-      <PgMap name={pg.name} address={pg.fullAddress} destination={mapDestination(pg)} directions={pg.googleMapsUrl} title={t(mapTitle(pg))} label={t(home.directions)} />
+      <PgMap name={pg.name} address={pg.fullAddress} destination={mapEmbedQuery(pg)} directions={pg.googleMapsUrl} title={t(mapTitle(pg))} label={t(home.directions)} />
       {pg.landmarks.some(place => place.approximateDistanceKm != null) && <><h3 className="mb-3 mt-8 text-2xl">{t(home.nearby)}</h3>
       <ul className="divide-y divide-border">
         {pg.landmarks.filter(place => place.approximateDistanceKm != null).map(place => {

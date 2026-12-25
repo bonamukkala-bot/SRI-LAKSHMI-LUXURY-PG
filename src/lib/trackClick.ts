@@ -21,7 +21,7 @@ export function trackClick(event: MouseEvent) {
     if (room) trackEvent("room_enquiry_click", { ...params, room_type: room });
     if (location === "chatbot") trackEvent("chatbot_whatsapp_click", params);
   }
-  if (href === "#directions" || href.startsWith("https://www.google.com/maps/dir/")) {
+  if (href === "#directions" || href.startsWith("https://www.google.com/maps/dir/") || href.startsWith("https://maps.app.goo.gl/")) {
     const { place } = el.dataset;
     trackEvent("directions_click", place ? { ...params, place } : params);
   }

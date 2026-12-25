@@ -59,6 +59,7 @@ export function lodging(pg: HostelPg, lang: Language = "en") {
       postalCode: pg.pincode,
       addressCountry: "IN",
     } : undefined,
+    hasMap: pg.googleMapsUrl,
     geo: {
       "@type": "GeoCoordinates", latitude: pg.latitude, longitude: pg.longitude,
     },

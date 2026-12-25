@@ -15,6 +15,7 @@ export interface RoomType {
   alt?: string;
   objectPosition?: string;
   note?: string;
+  confirmed?: boolean;
 }
 
 export interface Amenity {
@@ -108,6 +109,7 @@ export interface Pg {
   city: string;
   pincode?: string;
   googleMapsUrl: string;
+  mapsUrl?: string;
   latitude: number;
   longitude: number;
   phone: string;

@@ -16,7 +16,7 @@ it.each(["DLF distance", "how far is HITEC City?", "is it near Mindspace?", "dis
     expect(women.text).toContain(route.time.slice(1));
     expect(men.route).toEqual(mensRoute);
     expect(men.text).toContain("approximate");
-    expect(men.route?.mapsUrl).toContain("origin=17.447819,78.3599678&");
+    expect(men.route?.mapsUrl).toContain("origin=17.4477963,78.3599159&");
   },
 );
 

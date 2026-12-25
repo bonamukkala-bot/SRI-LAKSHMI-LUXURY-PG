@@ -1,5 +1,5 @@
 const primaryPhone = "+919700066105";
-const womensStreet = "Plot No. 208, APHB Colony, Near DLF, Cyber City, Gachibowli";
+const womensStreet = "Plot No. 208, APHB Colony, Near DLF Cyber City, Gachibowli";
 
 export const site = {
   hostelName: "Sri Lakshmi Hostels",
@@ -30,8 +30,9 @@ export const site = {
       openingDate: "2021-05-01",
       // TODO: client to confirm — exact men's street address
       address: "Near DLF Cyber City, Gachibowli, Hyderabad",
-      latitude: 17.447819,
-      longitude: 78.3599678,
+      mapsUrl: "https://maps.app.goo.gl/uUWoWhMeiKNGvLKB9",
+      latitude: 17.4477963,
+      longitude: 78.3599159,
       href: "/mens-pg/",
       theme: "mens",
     },
@@ -45,8 +46,9 @@ export const site = {
       openingDate: "2026-12-01",
       streetAddress: womensStreet,
       address: `${womensStreet}, Hyderabad 500032`,
-      latitude: 17.4468629,
-      longitude: 78.360022,
+      mapsUrl: "https://maps.app.goo.gl/ryiVutSgNq4eaNxu6",
+      latitude: 17.4466223,
+      longitude: 78.3595812,
       href: "/womens-pg/",
       theme: "womens",
     },
