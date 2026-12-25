@@ -1,6 +1,7 @@
 import { overviewAmenities } from "./amenities";
 import type { GalleryImage } from "@/lib/types";
 import { photos } from "./womens-pg-photos.generated";
+import { womensExteriorPhotos } from "./womens-exterior";
 import { foodItems } from "./food";
 import { directionsLink } from "@/lib/links";
 import { site } from "./site";
@@ -86,8 +87,7 @@ export const womensPg: HostelPg = {
   amenities,
   food: foodItems,
   gallery: [
-    photo("exterior-tall", "Building", "Women’s hostel exterior"),
-    photo("exterior-gate", "Building", "Women’s hostel entrance"),
+    ...womensExteriorPhotos,
     threeCots,
     photo("room-double-bed", "Rooms", "Room with a double bed and a wardrobe"),
     photo("lobby", "Common areas", "Ground-floor reception and seating area"),

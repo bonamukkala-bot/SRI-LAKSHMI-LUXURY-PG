@@ -1,0 +1,177 @@
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 1.15rem;
+  cursor: zoom-in;
+  text-align: left;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.72, 0.24, 1),
+    box-shadow 280ms cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: var(--accent-soft);
+  box-shadow: 0 12px 26px -20px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: box-shadow 280ms cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  will-change: transform;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Soft diagonal light sweep every 8s (transform + opacity only) */
+.sweep {
+  position: absolute;
+  inset: -15% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-65%, 0, 0);
+  opacity: 0;
+}
+
+.caption {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+@media (min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  .card:hover .frame {
+    box-shadow: 0 22px 40px -20px color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: clip-path wipe + fade, staggered by 150ms */
+  .item[data-revealed="false"] .frame {
+    clip-path: inset(100% 0 0 0 round 1.15rem);
+    opacity: 0;
+  }
+
+  .item[data-revealed="true"] .frame {
+    animation: extWipe 740ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 150ms) both;
+  }
+
+  /* Slow subtle zoom (1 -> 1.04) so signboard text stays inside frame */
+  .item .zoom {
+    animation: extZoom 16s ease-in-out var(--zoom-delay, 0s) infinite;
+  }
+
+  /* Soft light sweep every 8s */
+  .item .sweep {
+    animation: extSweep 8s ease-in-out var(--sweep-delay, 0s) infinite;
+  }
+
+  /* Pause animations when off screen or tab hidden */
+  .item[data-active="false"] .zoom,
+  .item[data-active="false"] .sweep {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .item .frame,
+  .item .zoom,
+  .item .sweep {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .sweep {
+    display: none;
+  }
+}
+
+@keyframes extWipe {
+  from {
+    clip-path: inset(100% 0 0 0 round 1.15rem);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.15rem);
+    opacity: 1;
+  }
+}
+
+@keyframes extZoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes extSweep {
+  0%, 66% {
+    opacity: 0;
+    transform: translate3d(-65%, 0, 0);
+  }
+  76% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(65%, 0, 0);
+  }
+}

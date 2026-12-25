@@ -1,10 +1,20 @@
 import type { FoodItem } from "@/data/food";
 import type { icons } from "lucide-react";
+import type { StaticImageData } from "next/image";
+
+export interface RoomImage {
+  src: StaticImageData;
+  alt: string;
+}
 
 export interface RoomType {
   sharing: "1 sharing" | "2 sharing" | "3 sharing" | "4 sharing";
   monthlyRent: number;
   securityDeposit: number;
+  images?: RoomImage[];
+  alt?: string;
+  objectPosition?: string;
+  note?: string;
 }
 
 export interface Amenity {

@@ -179,24 +179,49 @@
   flex: none;
   width: 100%;
   aspect-ratio: 4 / 3;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.45rem;
   border-radius: 1.1rem;
   color: var(--accent);
   background: radial-gradient(ellipse at top, white, var(--accent-soft));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
-.layout, .roomPhoto {
+.photoNote {
+  position: absolute;
+  left: 0.1rem;
+  right: 0.1rem;
+  top: calc(100% + 0.28rem);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.layout,
+.roomPhotoOuter,
+.roomPhoto {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+.roomPhotoOuter {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
 .roomPhoto {
+  display: block;
   overflow: hidden;
   border-radius: inherit;
   cursor: zoom-in;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .roomPhoto:focus-visible {
@@ -204,9 +229,155 @@
   outline-offset: 3px;
 }
 
-@media (min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .roomPhoto img { transition: transform 450ms ease }
-  .roomPhoto:hover img { transform: scale(1.045) }
+.photoViewport {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.photoSlide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  will-change: transform, opacity;
+}
+
+.photoSlide[data-current="true"] {
+  opacity: 1;
+}
+
+.roomImg {
+  object-fit: cover;
+}
+
+/* Soft diagonal light sweep (transform + opacity only, every 7s) */
+.photoSweep {
+  position: absolute;
+  inset: -15% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-65%, 0, 0);
+  opacity: 0;
+}
+
+/* Soft bottom gradient scrim for legible glass label */
+.photoScrim {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(12, 18, 22, 0.62) 0%,
+    rgba(12, 18, 22, 0.22) 52%,
+    transparent 100%
+  );
+}
+
+/* Small glass-style label pill */
+.photoBadge {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(15, 23, 28, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+/* Optional progress dots when a room type has > 1 photo */
+.photoDots {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.72rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.photoDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 0.8;
+  transition: transform 220ms ease, opacity 220ms ease, background-color 220ms ease;
+}
+
+.photoDot[data-current="true"] {
+  opacity: 1;
+  background: #ffffff;
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll-into-view clip-path wipe + fade, staggered by 150ms */
+  .roomPhoto[data-revealed="false"] .photoViewport {
+    clip-path: inset(100% 0 0 0 round 1.1rem);
+    opacity: 0;
+  }
+
+  .roomPhoto[data-revealed="true"] .photoViewport {
+    animation: photoWipeIn 720ms cubic-bezier(0.2, 0.75, 0.25, 1) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Cinematic 14s Ken Burns loops with distinct pan directions & start delays */
+  .roomPhoto[data-pan="0"] .photoSlide[data-current="true"] {
+    animation: kenBurnsA 14s ease-in-out var(--kb-delay, 0s) infinite;
+  }
+  .roomPhoto[data-pan="1"] .photoSlide[data-current="true"] {
+    animation: kenBurnsB 14s ease-in-out var(--kb-delay, -4.5s) infinite;
+  }
+  .roomPhoto[data-pan="2"] .photoSlide[data-current="true"] {
+    animation: kenBurnsC 14s ease-in-out var(--kb-delay, -9s) infinite;
+  }
+
+  /* Light sweep every 7s */
+  .roomPhoto .photoSweep {
+    animation: lightSweep 7s ease-in-out var(--sweep-delay, 0s) infinite;
+  }
+
+  /* Pause animations while off screen or tab hidden */
+  .roomPhoto[data-active="false"] .photoSlide,
+  .roomPhoto[data-active="false"] .photoSweep {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .roomPhoto .photoViewport,
+  .roomPhoto .photoSlide,
+  .roomPhoto .photoSweep {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .photoSweep {
+    display: none;
+  }
 }
 
 /* Sharing heading */
@@ -554,7 +725,7 @@
 
   .section[data-shown="true"] .card {
     animation: cardRise 520ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
-    animation-delay: calc(110ms + var(--i, 0) * 90ms);
+    animation-delay: calc(110ms + var(--i, 0) * 150ms);
   }
 
   .section[data-shown="true"] .tile {
@@ -677,6 +848,49 @@
 }
 
 
+
+@keyframes photoWipeIn {
+  from {
+    clip-path: inset(100% 0 0 0 round 1.1rem);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.1rem);
+    opacity: 1;
+  }
+}
+
+@keyframes kenBurnsA {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.12) translate3d(1.8%, -1.1%, 0); }
+}
+
+@keyframes kenBurnsB {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.12) translate3d(-1.8%, -0.8%, 0); }
+}
+
+@keyframes kenBurnsC {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.12) translate3d(1.1%, 1.2%, 0); }
+}
+
+@keyframes lightSweep {
+  0%, 62% {
+    opacity: 0;
+    transform: translate3d(-65%, 0, 0);
+  }
+  72% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(65%, 0, 0);
+  }
+}
 
 @keyframes maskSlideUp {
   from {

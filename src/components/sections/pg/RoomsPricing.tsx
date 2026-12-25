@@ -15,7 +15,6 @@ import { enquiry, labels, money, roomPhotoLabel } from "@/data/pg";
 import { chargeTileCopy, deposit, maintenance } from "@/data/shared";
 import { whatsappLink } from "@/lib/links";
 import type { Pg, RoomType } from "@/lib/types";
-import { galleryPhotos } from "@/lib/gallery";
 import { RoomLayout } from "./RoomLayout";
 import { RoomPhoto } from "./RoomPhoto";
 import { RoomsMotion } from "./RoomsMotion";
@@ -27,7 +26,6 @@ function occupantCount(sharing: RoomType["sharing"]) {
 
 export function RoomsPricing({ lang, pg }: LocaleProps & { pg: Pg }) {
   const t = translator(lang);
-  const photos = galleryPhotos(pg).filter(photo => !photo.hold && photo.available);
   const advanceUrl = whatsappLink(labels.askAdvance(pg.name), pg.whatsapp);
 
   const tiles = [
@@ -80,10 +78,7 @@ export function RoomsPricing({ lang, pg }: LocaleProps & { pg: Pg }) {
         <div className={s.cards} data-count={pg.roomTypes.length}>
           {pg.roomTypes.map((room, index) => {
             const count = occupantCount(room.sharing);
-            const entry = pg.roomPhotos[room.sharing];
-            const initial = entry?.confirmed
-              ? photos.findIndex(photo => photo.category === "Rooms" && photo.src === entry.photo)
-              : -1;
+            const hasPhotos = Boolean(room.images && room.images.length > 0);
             const priceText = money(room.monthlyRent);
             return (
               <article
@@ -96,8 +91,16 @@ export function RoomsPricing({ lang, pg }: LocaleProps & { pg: Pg }) {
                   <div className={s.spotlight} aria-hidden="true" />
 
                   <div className={s.stage}>
-                    {initial >= 0 ? (
-                      <RoomPhoto photos={photos} initial={initial} label={t(roomPhotoLabel(room.sharing))}>
+                    {hasPhotos && room.images ? (
+                      <RoomPhoto
+                        images={room.images}
+                        sharing={room.sharing}
+                        objectPosition={room.objectPosition}
+                        note={room.note}
+                        theme={pg.theme}
+                        label={t(roomPhotoLabel(room.sharing))}
+                        index={index}
+                      >
                         <RoomLayout count={count} />
                       </RoomPhoto>
                     ) : <RoomLayout count={count} />}

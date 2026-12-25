@@ -1,6 +1,7 @@
 import type { Pg, RoomType } from "@/lib/types";
 export { amenities } from "./amenities";
 import { money } from "./pg";
+import { roomMedia } from "./room-images";
 
 export type HostelPg = Pg & {
   streetAddress?: string;
@@ -12,9 +13,18 @@ export type HostelPg = Pg & {
 
 export const deposit = 3000;
 export const maintenance = 1000;
-export const room = (sharing: RoomType["sharing"], monthlyRent: number): RoomType => ({
-  sharing, monthlyRent, securityDeposit: deposit,
-});
+export const room = (sharing: RoomType["sharing"], monthlyRent: number): RoomType => {
+  const media = roomMedia[sharing];
+  return {
+    sharing,
+    monthlyRent,
+    securityDeposit: deposit,
+    images: media.images,
+    ...(media.alt ? { alt: media.alt } : {}),
+    ...(media.objectPosition ? { objectPosition: media.objectPosition } : {}),
+    ...(media.note ? { note: media.note } : {}),
+  };
+};
 
 // TODO: client to confirm — distance from each hostel to DLF Cyber City.
 export const landmarks = [{ name: "DLF Cyber City", type: "Landmark" }];

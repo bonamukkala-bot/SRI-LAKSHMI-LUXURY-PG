@@ -47,7 +47,7 @@ it("covers every English display value or explicitly preserves it", () => {
     check([pg.tagline, pg.overview, pg.shortDescription, pg.amenities, pg.testimonials,
       headline(pg), mapTitle(pg), startingPrice(pg), openedFor(pg), rentFor(pg), amenitiesFor(pg),
       pg.gallery.map(photo => [photo.alt, photo.caption]), "Get Directions to " + pg.name,
-      pg.roomTypes.map(r => [r.sharing, roomSummary(pg, r), roomCharges(r)])]);
+      pg.roomTypes.map(r => [r.sharing, r.alt ?? "", r.note ?? "", roomSummary(pg, r), roomCharges(r)])]);
   }
   expect([...missing]).toEqual([]);
   expect(translate("untranslated")).toBe("untranslated");

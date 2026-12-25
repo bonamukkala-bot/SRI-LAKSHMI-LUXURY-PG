@@ -14,7 +14,7 @@ it("applies the gallery threshold and keeps unpublished images out of cards and 
   expect(choices[0].image?.card?.src).toBe("/images/mens-pg/hero-card.webp");
   expect(choices[1].image?.card?.src).toBe("/images/womens-pg/hero-card.webp");
   expect(lodging(mensPg).image).toHaveLength(7);
-  expect(lodging(womensPg).image).toHaveLength(10);
+  expect(lodging(womensPg).image).toHaveLength(11);
   expect(hasGallery({ ...womensPg, gallery: [...womensPg.gallery.slice(0, 5), ...hidden] })).toBe(false);
   expect(hasGallery({ ...womensPg, gallery: womensPg.gallery.slice(0, 6) })).toBe(true);
 });
