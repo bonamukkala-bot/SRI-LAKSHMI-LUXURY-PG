@@ -50,13 +50,15 @@ export function PgGalleryHeader({
   return (
     <section id="gallery" ref={ref} className={s.section}>
       <Container>
-        <div className={s.headingWrap}>
-          <h2 className={s.headingMask}>
-            <span className={s.headingInner}>{title}</span>
-          </h2>
-          <span className={s.headingLine} aria-hidden="true" />
+        <div className={s.shell}>
+          <div className={s.headingWrap}>
+            <h2 className={s.headingMask}>
+              <span className={s.headingInner}>{title}</span>
+            </h2>
+            <span className={s.headingLine} aria-hidden="true" />
+          </div>
+          {children}
         </div>
-        {children}
       </Container>
     </section>
   );

@@ -55,7 +55,7 @@ export function GalleryPhoto({
             height={asset?.height ?? 900}
             alt={t(photo.alt)}
             onError={() => setFailed(true)}
-            sizes="(min-width: 1152px) 342px, (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(50vw - 56px), calc(50vw - 28px)"
+            sizes="(min-width: 1140px) 263px, (min-width: 1024px) calc((100vw - 128px) / 4), (min-width: 768px) calc((100vw - 112px) / 3), calc((100vw - 50px) / 2)"
             className={s.photo}
           />
         </picture>

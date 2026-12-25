@@ -147,26 +147,31 @@ export function GalleryViewer({ photos, belowFold = false }: { photos: Photo[]; 
 
   return (
     <div ref={gridRef} data-gallery-viewer className={s.grid}>
-      {photos.map((photo, i) => (
-        <button
-          data-photo={photo.src.split("/").pop()}
-          data-pg={photo.theme}
-          type="button"
-          key={photo.src}
-          aria-haspopup="dialog"
-          className={s.card}
-          onClick={event => {
-            trigger.current = event.currentTarget;
-            const rect =
-              event.currentTarget.querySelector("span")?.getBoundingClientRect() ??
-              event.currentTarget.getBoundingClientRect();
-            select({ index: i, rect });
-          }}
-        >
-          <GalleryPhoto photo={photo} eager={!belowFold && i === 0} />
-          <span className={s.caption}>{t(photo.caption)}</span>
-        </button>
-      ))}
+      {photos.map((photo, i) => {
+        const file = photo.src.split("/").pop() ?? "";
+        const isFeatured = photo.theme === "womens" && file === "front.webp";
+        return (
+          <button
+            data-photo={file}
+            data-pg={photo.theme}
+            data-featured={isFeatured ? "true" : undefined}
+            type="button"
+            key={photo.src}
+            aria-haspopup="dialog"
+            className={`${s.card} ${isFeatured ? s.featured : ""}`.trim()}
+            onClick={event => {
+              trigger.current = event.currentTarget;
+              const rect =
+                event.currentTarget.querySelector("span")?.getBoundingClientRect() ??
+                event.currentTarget.getBoundingClientRect();
+              select({ index: i, rect });
+            }}
+          >
+            <GalleryPhoto photo={photo} eager={!belowFold && i === 0} />
+            <span className={s.caption}>{t(photo.caption)}</span>
+          </button>
+        );
+      })}
       {selected !== null && (
         <Lightbox
           photos={photos}

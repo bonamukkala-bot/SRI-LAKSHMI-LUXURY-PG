@@ -2,11 +2,16 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  padding-block: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.shell {
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 .headingWrap {
-  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.5rem);
 }
 
 .headingMask {
@@ -29,13 +34,40 @@
   transform-origin: left;
 }
 
-/* Column flow keeps each caption with its photograph. */
-.grid { columns: 2; column-gap: 1rem; }
-.grid .card { break-inside: avoid; width: 100%; margin-bottom: 1rem; }
-.grid .card:nth-of-type(4n+1) .frame { aspect-ratio: 1; }
-.grid .card:nth-of-type(4n+3) .frame { aspect-ratio: 5 / 4; }
+/* Uniform compact grid: 2 cols mobile (10px gap), 3 cols tablet (16px), 4 cols desktop (16px) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 1100px;
+  margin-inline: auto;
+  align-items: start;
+}
+
+.featured {
+  grid-column: span 2;
+}
+
 @media (min-width: 768px) {
-  .grid { columns: 3; column-gap: 1.25rem; }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .featured {
+    grid-column: span 2;
+    grid-row: span 2;
+    align-self: center;
+  }
+  .featured .frame {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 /* Gallery Card Button */
@@ -106,8 +138,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Subject-preserving object-position tuning for signboards, gates, beds & fittings */
+.card[data-photo="front.webp"] .photo { object-position: 10% 56%; }
+.card[data-photo="building.webp"] .photo { object-position: 50% 82%; }
+.card[data-photo="entrance.webp"] .photo { object-position: 50% 82%; }
+.card[data-photo="room-three-cots-full.webp"] .photo { object-position: 50% 68%; }
+.card[data-photo="room-double-bed-full.webp"] .photo { object-position: 50% 62%; }
+.card[data-photo="mens-room-two-cots-full.webp"] .photo { object-position: 50% 62%; }
+.card[data-photo="bathroom-shower-full.webp"] .photo { object-position: 50% 40%; }
+.card[data-photo="bathroom-basin-full.webp"] .photo { object-position: 50% 58%; }
+.card[data-photo="bathroom-toilet-full.webp"] .photo { object-position: 50% 60%; }
 
 .photoLarge {
   position: absolute;
@@ -161,17 +205,21 @@
   transition: opacity 260ms ease;
 }
 
-/* Caption below photo with sliding underline highlight */
+/* Caption below photo: 13px, max 2 lines, consistent alignment */
 .caption {
   position: relative;
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 0.65rem;
-  padding-bottom: 0.15rem;
-  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+  min-height: calc(2 * 1.35em);
+  margin-top: 0.48rem;
+  padding-bottom: 0.12rem;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--ink);
   overflow-wrap: break-word;
   transition: color 220ms ease;
@@ -192,8 +240,9 @@
 }
 
 :global(html[lang="te"]) .caption {
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: calc(2 * 1.45em);
 }
 
 /* Tabpanel quick cross-fade when switching tabs on /gallery */
@@ -281,7 +330,7 @@
     box-shadow: 0 22px 42px -20px color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .card:focus-visible .photo {
-    transform: scale(1.08);
+    transform: scale(1.04);
   }
   .card:focus-visible .scrim,
   .card:focus-visible .expandBadge {
@@ -310,7 +359,7 @@
     box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--accent) 58%, transparent);
   }
   .card:hover .photo {
-    transform: scale(1.08);
+    transform: scale(1.04);
   }
   .card:hover .scrim,
   .card:hover .expandBadge {
