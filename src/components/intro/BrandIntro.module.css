@@ -1,0 +1,225 @@
+/* Brand intro ("Welcome home") — warm cream split curtain, gold lotus & light seam. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: var(--cream);
+  /* Subtle warm paper grain using layered CSS gradients (no image fetch, no blur filter) */
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--brand) 6%, transparent) 0.75px, transparent 0.75px),
+    radial-gradient(color-mix(in srgb, var(--gold) 18%, transparent) 0.65px, transparent 0.65px),
+    radial-gradient(ellipse 85% 75% at 50% 45%, color-mix(in srgb, var(--light-gold) 18%, var(--cream)), var(--cream));
+  background-size: 19px 19px, 13px 13px, 100% 100%;
+  background-position: 0 0, 6px 7px, 0 0;
+  will-change: transform;
+}
+
+.panelLeft {
+  left: 0;
+  border-right: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.panelRight {
+  right: 0;
+  border-left: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+/* Thin vertical line of light between the parting panels */
+.seamLight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--light-gold) 22%,
+    #ffffff 50%,
+    var(--light-gold) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--gold) 65%, transparent);
+  opacity: 0;
+  transform-origin: center;
+  transform: scaleY(0.2);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.crest {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  color: var(--brand);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.crest::before {
+  content: "";
+  position: absolute;
+  width: min(26rem, 86vw);
+  height: 15.5rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--cream) 44%,
+    color-mix(in srgb, var(--cream) 88%, transparent) 64%,
+    transparent 84%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lotusWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+}
+
+/* Soft radial gold glow blooming behind the lotus (gradient only, no blur filter) */
+.lotusGlow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--light-gold) 74%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 34%, transparent) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lotus {
+  position: relative;
+  /* Rich warm gold derived from the site --gold token for crisp contrast on --cream */
+  color: color-mix(in srgb, var(--gold) 68%, #855a08);
+  width: 80px;
+  height: 80px;
+}
+
+.wordMask {
+  overflow: clip;
+  padding-block: 0.12em;
+}
+
+.wordmark {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 6vw, 3.65rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--brand);
+  opacity: 0;
+  transform: translateY(108%);
+}
+
+.greetingSlot {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.18em;
+  overflow: clip;
+}
+
+.greeting {
+  grid-area: 1 / 1;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--brand);
+  animation: greetingSwap 200ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes greetingSwap {
+  from {
+    opacity: 0;
+    transform: translateY(38%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.skipBtn {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 82;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  background: color-mix(in srgb, var(--cream) 94%, white);
+  color: var(--brand);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 18px -12px rgba(20, 83, 63, 0.35);
+  animation: skipFadeIn 180ms 200ms ease-out both;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.skipBtn:hover {
+  background: var(--accent-soft);
+}
+
+.skipBtn:active {
+  transform: scale(0.96);
+}
+
+@keyframes skipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    display: none !important;
+  }
+}

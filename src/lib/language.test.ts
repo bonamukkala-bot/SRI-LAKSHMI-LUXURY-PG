@@ -1,7 +1,7 @@
 import { existsSync, writeFileSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { languageNames, languageOf, localPath, translate, translations, translator } from "@/data/language";
-import { home, pgs, choices, site, navigation, pages, allLabel, siteFaqs, chatbotKnowledge, labels,
+import { home, pgs, choices, site, homeRibbons, navigation, pages, allLabel, siteFaqs, chatbotKnowledge, labels,
   sections, heroChips, newOpening, serviceSuffix, mealLabels, foodCopy, foodItems, foodAnswer,
   headline, mapTitle, startingPrice, roomSummary, openedFor, rentFor, amenitiesFor } from "@/data";
 import { groups } from "@/data/amenities";
@@ -39,7 +39,8 @@ it("covers every English display value or explicitly preserves it", () => {
   check([home, site.homeLabel, site.logoSubtitle, site.tagline, site.residents, site.addressPending,
     site.properties.map(p => p.chip), navigation, privacy, pages, allLabel, seo, labels, sections, heroChips,
     newOpening, serviceSuffix, mealLabels, foodCopy, foodItems.map(d => [d.name, d.note]), creditsPage, foodAnswer, terms, charges, groups, chat, enquiryCopy,
-    "Language", "Skip to content", "Open menu", "Close menu", "Site menu", "Primary", "Our locations",
+    "Language", "Skip", "Skip to content", "Open menu", "Close menu", "Site menu", "Primary", "Our locations",
+    homeRibbons.womens.label,
     "Quick links", "Quick actions", "All rights reserved.", "About this hostel",
     [...siteFaqs, ...chatbotKnowledge].map(f => [f.question, f.answer, "fallbackAnswer" in f ? f.fallbackAnswer : ""]),
     choices.map(p => [p.explore, p.location, p.price, p.badge, p.amenities])]);

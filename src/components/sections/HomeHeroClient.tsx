@@ -41,6 +41,7 @@ export function HomeHeroClient({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [preview, setPreview] = useState<"mens" | "womens" | null>(null);
+  const [heroEnter, setHeroEnter] = useState(false);
 
   const [travel, setTravel] = useState(false);
   useEffect(() => {
@@ -51,6 +52,12 @@ export function HomeHeroClient({
     sync();
     desktop.addEventListener("change", sync);
     return () => desktop.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const onIntroSplit = () => setHeroEnter(true);
+    window.addEventListener("sl:intro-split", onIntroSplit);
+    return () => window.removeEventListener("sl:intro-split", onIntroSplit);
   }, []);
 
   return (
@@ -72,7 +79,7 @@ export function HomeHeroClient({
       </div>
       <ChevronDown aria-hidden className={s.cue} />
       <div aria-hidden className={s.heroTint} />
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-12">
+      <div className={`mx-auto w-full max-w-6xl px-5 sm:px-12 ${heroEnter ? s.heroIntroEnter : ""}`}>
         <Reveal variant="fade" duration={0.4}>
           <p className="mb-6 flex items-center justify-center gap-3 font-bold uppercase tracking-wide text-brand md:text-xs md:tracking-[0.18em] before:h-px before:w-7 before:bg-brand/40 after:h-px after:w-7 after:bg-brand/40">
             {location}

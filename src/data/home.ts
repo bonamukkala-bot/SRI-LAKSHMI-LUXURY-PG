@@ -1,7 +1,7 @@
 import { mensPg } from "./mens-pg";
 import { womensPg } from "./womens-pg";
 import { homeBuildingAlt, locationLabel, startingPrice, trustBadge } from "./pg";
-import { site } from "./site";
+import { homeRibbons, site } from "./site";
 
 export const home = {
   whyHeading: "Why choose us?",
@@ -47,6 +47,7 @@ export const choices = [mensPg, womensPg].map((pg) => {
     price: startingPrice(pg),
     badge: trustBadge(pg),
     location: locationLabel(pg),
+    ribbon: pg.theme === "womens" && homeRibbons.womens.enabled ? homeRibbons.womens.label : undefined,
     amenities: pg.amenities.slice(0, 3).map(({ name }) => name),
   };
 });

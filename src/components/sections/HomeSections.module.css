@@ -30,6 +30,24 @@
 }
 @keyframes cue { 50% { transform: translateY(6px); opacity: .45; } }
 
+/* Synced hero entrance right as BrandIntro split panels slide apart */
+@media (prefers-reduced-motion: no-preference) {
+  .heroIntroEnter {
+    animation: heroSettleIn 520ms var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+  }
+}
+
+@keyframes heroSettleIn {
+  from {
+    opacity: 0.7;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Soft page-theme tint overlay on Men | Women hover/tap */
 .heroTint {
   position: absolute;

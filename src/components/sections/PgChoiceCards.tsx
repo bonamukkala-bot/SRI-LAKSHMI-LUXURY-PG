@@ -29,7 +29,7 @@ export function PgChoiceCards({ lang }: LocaleProps) {
           <SectionHeading>{t(home.choiceHeading)}</SectionHeading>
         </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {choices.map(({ theme, name, location, href, price, badge, image, amenities }, index) => (
+          {choices.map(({ theme, name, location, href, price, badge, ribbon, image, amenities }, index) => (
             <div key={theme} data-arrival>
               <TiltCard className="h-full">
               <Link
@@ -40,25 +40,35 @@ export function PgChoiceCards({ lang }: LocaleProps) {
                 data-theme={theme}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white/60 shadow-sm motion-safe:transition-transform motion-safe:duration-300 md:motion-safe:hover:-translate-y-1"
               >
-                <ClipReveal from="up" delay={index * 0.08} className="relative aspect-[4/3] overflow-hidden bg-stone-100">
-                  {image?.published && image.card ? (
-                    <Parallax offset={18} className="h-full w-full">
-                      <Image
-                        src={image.card.src}
-                        width={image.card.width}
-                        height={image.card.height}
-                        alt={t(image.alt)}
-                        loading="lazy"
-                        sizes="(min-width: 1152px) 516px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)"
-                        className="h-full w-full scale-[1.035] object-cover object-center motion-safe:transition-transform motion-safe:duration-500 md:group-hover:scale-110"
-                      />
-                    </Parallax>
-                  ) : (
-                    <div className="grid h-full place-items-center text-muted">
-                      <MapPin aria-hidden size={40} />
-                    </div>
+                <div className="relative">
+                  {ribbon && (
+                    <span
+                      data-ribbon={theme}
+                      className="pointer-events-none absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)] rounded-full bg-accent px-3 py-1 text-xs font-semibold leading-snug text-accent-contrast shadow-sm"
+                    >
+                      {t(ribbon)}
+                    </span>
                   )}
-                </ClipReveal>
+                  <ClipReveal from="up" delay={index * 0.08} className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                    {image?.published && image.card ? (
+                      <Parallax offset={18} className="h-full w-full">
+                        <Image
+                          src={image.card.src}
+                          width={image.card.width}
+                          height={image.card.height}
+                          alt={t(image.alt)}
+                          loading="lazy"
+                          sizes="(min-width: 1152px) 516px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)"
+                          className="h-full w-full scale-[1.035] object-cover object-center motion-safe:transition-transform motion-safe:duration-500 md:group-hover:scale-110"
+                        />
+                      </Parallax>
+                    ) : (
+                      <div className="grid h-full place-items-center text-muted">
+                        <MapPin aria-hidden size={40} />
+                      </div>
+                    )}
+                  </ClipReveal>
+                </div>
                 <div className="flex flex-1 flex-col items-start p-6 lg:p-8">
                   <h3 className="text-accent">{name}</h3>
                   <p className="mt-2 flex items-center gap-2 text-sm text-muted">

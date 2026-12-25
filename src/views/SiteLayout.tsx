@@ -7,6 +7,7 @@ import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Chatbot } from "@/components/chatbot/Chatbot";
 import { CustomCursor, PageTransition } from "@/components/ui/motion";
+import { BrandIntro } from "@/components/intro/BrandIntro";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Clarity } from "@/components/analytics/Clarity";
 import "@/app/scroll.css";
@@ -31,9 +32,15 @@ export const metadata: Metadata = {
 export default function SiteLayout({ children, lang }: LocaleProps & { children: React.ReactNode }) {
   return (
     <html data-scroll-behavior="smooth" lang={lang === "te" ? "te" : "en-IN"} className={`${telugu.variable} ${heading.variable} ${body.variable}`}
-      style={{ "--brand": brandColors.brand, "--cream": brandColors.cream } as React.CSSProperties}>
+      style={{
+        "--brand": brandColors.brand,
+        "--cream": brandColors.cream,
+        "--gold": brandColors.gold,
+        "--light-gold": brandColors.lightGold,
+      } as React.CSSProperties}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main-content" className="skip-link">{translator(lang)("Skip to content")}</a>
+        <BrandIntro />
         <SmoothScroll>
           <Navbar />
           <PageTransition>{children}</PageTransition>

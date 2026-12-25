@@ -53,6 +53,14 @@ export const site = {
   ],
 } as const;
 
+export const homeRibbons = {
+  womens: {
+    // Flip to false to remove the ribbon from the Women's card on the home page.
+    enabled: true,
+    label: "Now open: Women's Hostel",
+  },
+} as const;
+
 export const navigation = [
   { name: "Home", href: "/" },
   ...site.properties.map(({ shortName: name, href }) => ({ name, href })),

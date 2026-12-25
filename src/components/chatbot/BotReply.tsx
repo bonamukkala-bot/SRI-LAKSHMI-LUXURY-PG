@@ -26,7 +26,21 @@ export function BotReply({ reply }: { reply: Reply }) {
       {reply.route && <a className={action} data-place={reply.route.name} href={reply.route.mapsUrl} target="_blank" rel="noopener noreferrer">
         <MapPin size={18} aria-hidden />{t(commuteCopy.route)}
       </a>}
-      {reply.gallery && <a className={action} href={localPath(reply.gallery, lang)} target="_blank" rel="noopener noreferrer">{t(chat.photos)}</a>}
+      {reply.gallery && (
+        <a
+          className={action}
+          href={localPath(reply.gallery, lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            try {
+              sessionStorage.setItem("sri-lakshmi-from-chatbot", "1");
+            } catch { /* ignore */ }
+          }}
+        >
+          {t(chat.photos)}
+        </a>
+      )}
       {property && <a className={action} href={property.googleMapsUrl} target="_blank" rel="noopener noreferrer">
         <MapPin size={18} aria-hidden />{t(chat.directions)}
       </a>}
