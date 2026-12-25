@@ -1,6 +1,8 @@
 import { overviewAmenities } from "./amenities";
 import type { GalleryImage } from "@/lib/types";
 import { mensPhotoReview } from "./mens-photo-review";
+import { mensExteriorPhotos } from "./mens-exterior";
+import { mensRoomPhotos } from "./mens-rooms";
 import { photos } from "./mens-pg-photos.generated";
 import { foodItems } from "./food";
 import { directionsLink } from "@/lib/links";
@@ -85,6 +87,8 @@ export const mensPg: HostelPg = {
   amenities,
   food: foodItems,
   gallery: [
+    ...mensExteriorPhotos,
+    ...mensRoomPhotos,
     ...reviewed,
     // Earlier photos await confirmation that they are genuine and current.
     roomPhoto("mens-room-wardrobe", "Room with beds and a six-door wardrobe"),

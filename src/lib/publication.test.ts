@@ -13,8 +13,8 @@ it("applies the gallery threshold and keeps unpublished images out of cards and 
   expect(choices[0].image?.published).toBe(true);
   expect(choices[0].image?.card?.src).toBe("/images/mens-pg/hero-card.webp");
   expect(choices[1].image?.card?.src).toBe("/images/womens-pg/hero-card.webp");
-  expect(lodging(mensPg).image).toHaveLength(7);
-  expect(lodging(womensPg).image).toHaveLength(11);
+  expect(lodging(mensPg).image).toHaveLength(13);
+  expect(lodging(womensPg).image).toHaveLength(17);
   expect(hasGallery({ ...womensPg, gallery: [...womensPg.gallery.slice(0, 5), ...hidden] })).toBe(false);
   expect(hasGallery({ ...womensPg, gallery: womensPg.gallery.slice(0, 6) })).toBe(true);
 });
@@ -52,18 +52,14 @@ it.each([
   expect(chat.commonAmenities).toBe(names.join(", ") + ".");
 });
 
-it("permits only the verified three-cot room on pricing cards", () => {
+it("replaces removed Women's room gallery entries and keeps room-wardrobes on hold", () => {
   expect(mensPg.roomPhotos["2 sharing"]?.confirmed).toBe(false);
-  expect(womensPg.roomPhotos["2 sharing"]?.confirmed).toBe(false);
   expect(womensPg.gallery.find(photo => photo.src.includes("room-wardrobes"))?.hold).toBe(true);
-  for (const pg of [mensPg, womensPg]) {
-    const confirmed = Object.entries(pg.roomPhotos).filter(([, entry]) => entry.confirmed);
-    expect(confirmed.map(([sharing]) => sharing)).toEqual(pg === womensPg ? ["3 sharing"] : []);
-    for (const [, entry] of confirmed) {
-      const asset = pg.gallery.find(photo => photo.src === entry.photo);
-      expect(asset?.published).toBe(true);
-      expect(asset?.hold).not.toBe(true);
-      expect(asset?.card?.src).toContain("room-three-cots-card.webp");
-    }
+  expect(womensPg.gallery.some(photo => photo.src.includes("room-three-cots"))).toBe(false);
+  expect(womensPg.gallery.some(photo => photo.src.includes("room-double-bed"))).toBe(false);
+  expect(womensPg.gallery.filter(photo => photo.src.startsWith("/images/womens/room-"))).toHaveLength(8);
+  for (const old of ["mens-room-two-cots", "mens-room-grey-mattresses", "mens-room-beds-tv", "mens-room-bed-mirror-1"]) {
+    expect(mensPg.gallery.some(photo => photo.src.includes(old))).toBe(false);
   }
+  expect(mensPg.gallery.filter(photo => photo.src.startsWith("/images/mens/room-"))).toHaveLength(8);
 });

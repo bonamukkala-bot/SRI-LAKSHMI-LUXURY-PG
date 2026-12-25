@@ -1,25 +1,5 @@
 // First published room supplies the home card and hero. Portrait offsets are source pixels.
 export const mensPhotoReview = {
-  "mens-room-two-cots": {
-    source: "Modern Floral Bedroom with Marble Headboard.png",
-    category: "Rooms", caption: "Two cots with purple floral mattresses beside a wardrobe",
-    published: true,
-  },
-  "mens-room-grey-mattresses": {
-    source: "Modern Three-Bedroom Dormitory Interior.png",
-    category: "Rooms", caption: "Grey patterned mattresses and a ceiling fan",
-    published: true,
-  },
-  "mens-room-beds-tv": {
-    source: "Bright Modern Bedroom with Floral Beds.png",
-    category: "Rooms", caption: "Two beds opposite a wall-mounted TV",
-    published: true,
-  },
-  "mens-room-bed-mirror-1": {
-    source: "1.2.png",
-    category: "Rooms", caption: "Red floral bedding and a mirror on a yellow wall",
-    published: true, cardTop: 610,
-  },
   "mens-room-door-mirror-2": {
     source: "Minimalist Hallway with Geometric Door and Mirror.png",
     category: "Rooms", caption: "Panelled door and mirror reflecting a wardrobe",

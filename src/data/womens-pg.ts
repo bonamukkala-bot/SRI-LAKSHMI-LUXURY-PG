@@ -2,6 +2,7 @@ import { overviewAmenities } from "./amenities";
 import type { GalleryImage } from "@/lib/types";
 import { photos } from "./womens-pg-photos.generated";
 import { womensExteriorPhotos } from "./womens-exterior";
+import { womensRoomPhotos } from "./womens-rooms";
 import { foodItems } from "./food";
 import { directionsLink } from "@/lib/links";
 import { site } from "./site";
@@ -11,8 +12,6 @@ function photo(key: keyof typeof photos, category: GalleryImage["category"], cap
   const asset = photos[key];
   return { ...asset, src: asset.full.src, confirmed: true, category, caption, alt: caption };
 }
-
-const threeCots = photo("room-three-cots", "Rooms", "Room with three single cots, wardrobe space, and a window");
 
 const property = site.properties[1];
 
@@ -71,25 +70,12 @@ export const womensPg: HostelPg = {
   landmarks,
   rentsConfirmed: true,
   roomTypes,
-  roomPhotos: {
-    "3 sharing": {
-      photo: threeCots.src,
-      confirmed: true,
-      note: "Three separate single cots visible.",
-    },
-    // TODO: confirm with client that this room is the 2-sharing type
-    "2 sharing": {
-      photo: photos["room-double-bed"].full.src,
-      confirmed: false,
-      note: "One double bed. Sharing capacity is unverified.",
-    },
-  },
+  roomPhotos: {},
   amenities,
   food: foodItems,
   gallery: [
     ...womensExteriorPhotos,
-    threeCots,
-    photo("room-double-bed", "Rooms", "Room with a double bed and a wardrobe"),
+    ...womensRoomPhotos,
     photo("lobby", "Common areas", "Ground-floor reception and seating area"),
     photo("bathroom-shower", "Bathrooms", "Bathroom with shower"),
     photo("bathroom-basin", "Bathrooms", "Bathroom wash basin with mirror"),
