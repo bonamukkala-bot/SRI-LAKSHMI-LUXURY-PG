@@ -63,6 +63,7 @@ export const telugu: Record<string, string> = {
   "Women's": "మహిళలకు",
   // TODO: native speaker to review — brand intro and Women's ribbon labels
   "Skip": "దాటవేయండి",
+  "Safe · Comfortable · Homely Stay": "సురక్షితమైన · సౌకర్యవంతమైన · ఇంటి వంటి వసతి",
   "Now open: Women's Hostel": "ఇప్పుడు తెరిచి ఉంది: మహిళల హాస్టల్",
   "Skip to content": "విషయానికి వెళ్లండి",
   "Primary": "ప్రధాన మెనూ",

@@ -65,12 +65,13 @@ export function HomeHeroClient({
       id="hero"
       ref={sectionRef}
       data-preview={preview ?? undefined}
+      data-hero-intro={heroEnter ? "enter" : undefined}
 
       className={`${s.hero} relative isolate -mt-18 flex min-h-[max(42rem,calc(100svh-4rem))] items-center overflow-hidden pb-28 pt-28 text-center md:min-h-svh md:pb-36`}
     >
-      <div aria-hidden className="hero-mesh absolute -inset-[10%] -z-20" />
+      <div aria-hidden className={`hero-mesh absolute -inset-[10%] -z-20 ${heroEnter ? s.heroScaleReveal : ""}`} />
       {travel && <HeroTravel target={sectionRef} />}
-      <div data-facades aria-hidden className={s.facades}>
+      <div data-facades aria-hidden className={`${s.facades} ${heroEnter ? s.heroScaleReveal : ""}`}>
         <picture>
           <source media="(max-width: 1023px)" srcSet={smallPhoto} type="image/avif" />
           <Image src={choices[0].photo} alt="" loading="eager" fetchPriority="high" fill />
@@ -85,7 +86,7 @@ export function HomeHeroClient({
             {location}
           </p>
         </Reveal>
-        <h1 className="text-center text-brand [overflow-wrap:anywhere]">
+        <h1 className={`text-center text-brand [overflow-wrap:anywhere] ${heroEnter ? s.heroHeadlineEnter : ""}`}>
           <Reveal variant="words" step={0.055} duration={0.54}>
             {headingTop}
           </Reveal>

@@ -68,22 +68,25 @@ PageIntro shares the word mask across supporting pages. The 404 key rotates once
 
 Check both languages with reduced motion enabled and disabled. Test keyboard focus across the menu, food tabs, FAQ, inquiry form, lightbox and chat. Verify body scrolling resumes on Escape. Check all five viewport widths, including the static wrapping amenity list. Run Lighthouse mobile against the exported pages with HTTP compression and report LCP and CLS alongside the scores.
 
-## Brand intro ("Welcome home")
+## Brand intro ("The lamp is lit")
 
-- **`src/components/ui/LotusMark.tsx`**: Original, symmetric 5-petal line-art lotus SVG using `currentColor`, with optional `draw` prop marking strokes (`pathLength={1}`) for `stroke-dashoffset` draw-on animations.
-- **`src/components/intro/BrandIntro.tsx` & `BrandIntro.module.css`**: Client-only overlay rendered once via `SiteLayout` using `useAnimate` from `framer-motion/mini` (`transform`, `opacity`, and `strokeDashoffset` only — zero video, Lottie, new libraries, or full-screen blur filters).
-  - **Tokens**: Uses `--cream`, `--brand`, `--gold`, and `--light-gold` exposed from `src/data/brand.ts` on `<html>` in `SiteLayout.tsx`.
+- **`src/components/ui/LotusMark.tsx`**: Original, symmetric 7-petal line-art lotus SVG using `currentColor`. With `draw`, marks petals by tier (`0` center first → `3` outer pair) for staggered `stroke-dashoffset` draw-on and adds a warm gold `<linearGradient>` fill wash layer (`brandColors.lightGold` → `brandColors.gold`).
+- **`src/components/intro/BrandIntro.tsx` & `BrandIntro.module.css`**: Client-only overlay rendered once via `SiteLayout` using `useAnimate` from `framer-motion/mini` and shared curves from `src/lib/motion.ts` (`EASE.settle`, `EASE.soft`, `EASE.balanced`). Uses only `transform`, `opacity`, `stroke-dashoffset`, and gradients (no video, Lottie, audio, new libraries, full-screen blur, or full-screen `clip-path`).
+  - **Tokens**: Deep `--brand` green doors, `--cream` wordmark, `--gold` & `--light-gold` lotus, glow, specks, and light seam from `src/data/brand.ts`.
   - **Timing & readiness gate**:
-    - Fixed minimum total duration of **`1.5s`** even when the page is ready sooner (split begins at `0.9s`, finishes at `1.5s`).
-    - If `document.fonts.ready` or the hero `<img>` is not ready at `0.9s`, holds until ready or **`2.4s` max**, then splits (`3.0s` hard total cap).
-    - Visible `"Skip"` button fades in at **`0.2s`**. Clicking `"Skip"`, pressing `Escape`, or clicking/tapping anywhere triggers a quick `0.24s` exit split.
-  - **Triggers & skips**: Plays once per browser session on first load of `/` or `/te/` (`sessionStorage` inside `try/catch` plus a module-level fallback). Never plays on route changes or direct landings on PG/supporting pages. Skipped automatically for `prefers-reduced-motion: reduce`, URL hashes (`#section`), and arrivals from the chatbot (`?from=chatbot` or internal chatbot link click).
-  - **SSR & LCP safety**: Renders `null` on SSR and when JavaScript is disabled. All real page content, text, metadata, and JSON-LD are already in the HTML underneath with zero layout shift.
+    - Fixed minimum total duration of **`2.5s`** even when ready sooner (`2.1s` sequence + `0.4s` split).
+    - If `document.fonts.ready` or the hero `<img>` is not ready at `2.1s`, holds until ready or **`3.6s` max** before opening (**`4.0s`** hard total cap).
+    - Visible `"Skip"` button fades in at **`0.3s`**. Clicking `"Skip"`, pressing `Escape`, or clicking/tapping anywhere triggers a quick `~0.3s` split exit.
+  - **Triggers & skips**: Plays once per browser session on first load of `/` or `/te/` (`sessionStorage` inside `try/catch` plus a module-level fallback). Never plays on route changes or direct landings on PG/supporting pages. Skipped automatically for `prefers-reduced-motion: reduce`, URL hashes (`#section`), and chatbot arrivals.
+  - **Testing override**: Append `?intro=1` to any URL (for example `/?intro=1` or `/te/?intro=1#section`) to replay on every load, ignoring `sessionStorage` and URL hashes (without consuming the normal session flag). `prefers-reduced-motion: reduce` users still skip it.
+  - **SSR & LCP safety**: Renders `null` on SSR and when JavaScript is disabled. All real page content, metadata, and JSON-LD are already in the HTML underneath with zero layout shift.
   - **Scroll ownership**: Calls `pauseScroll()` while playing and `resumeScroll()` on completion, skip, or unmount.
   - **Sequence**:
-    1. **`0.0s → 0.5s`**: Warm cream (`--cream`) split panels with CSS grain draw `LotusMark` on in thin gold (`strokeDashoffset` `1 → 0`), framed by a soft blooming radial gold glow.
-    2. **`0.3s → 1.0s`**: Masked `"Sri Lakshmi"` wordmark rises in `--brand` green while greeting cycles `"స్వాగతం"`, `"स्वागत"`, `"Welcome"` (`~0.2s` each, ending on the active toggle language; Telugu marked for native-speaker review and given generous line-height so it never clips).
-    3. **`0.9s → 1.5s`** (up to `3.0s` max if waiting on fonts/hero image): Panels slide apart horizontally with a **thin vertical line of light** between them, firing `sl:intro-split` to start the hero entrance in `HomeHeroClient.tsx` at the exact same moment.
+    1. **`0.0s → 0.3s`**: Deep brand-green background fades in with subtle grain and soft radial vignette.
+    2. **`0.2s → 1.0s`**: `LotusMark` draws petal by petal in thin gold, center petal first (`stroke-dashoffset`, staggered by tier).
+    3. **`0.9s → 1.4s`**: Warm gold gradient wash fills petals, soft radial glow pulses once, and 9 tiny gold specks drift upward and fade (`transform` + `opacity` only).
+    4. **`1.0s → 1.8s`**: `"Sri Lakshmi"` rises letter by letter from masks; `"MEN'S & WOMEN'S HOSTELS"` (`site.logoSubtitle`) fades in with horizontal tightening (`scaleX(1.12 → 1)`).
+    5. **`1.5s → 2.1s`**: Greeting cycles `"Welcome"`, `"స్వాగతం"`, `"स्वागत"`, then settles on `"Safe · Comfortable · Homely Stay"` (Telugu marked for native-speaker review, generous vertical clearance so it never clips).
+    6. **`2.1s → 2.5s`** (up to `4.0s` cap): Two deep green door panels slide apart horizontally with a thin vertical line of warm light between them, firing `sl:intro-split` so `HomeHeroClient.tsx` scales the hero `1.06 → 1` and starts its headline reveal at the exact same moment.
   - **Accessibility**: Decorative stage is `aria-hidden="true"` with no `role="dialog"` and no focus trap. The keyboard-reachable **Skip** button sits outside the `aria-hidden` subtree.
-  - **Testing override**: Append `?intro=1` to any URL (for example `/?intro=1` or `/te/?intro=1#section`) to replay the intro on every load, ignoring `sessionStorage` and URL hashes. It does not consume the normal session flag, and `prefers-reduced-motion: reduce` users still skip it.
 - **Women's card ribbon**: Controlled via `homeRibbons.womens` (`enabled`, `label`) in `src/data/site.ts`. Set `enabled: false` to remove `"Now open: Women's Hostel"` cleanly without touching component code.

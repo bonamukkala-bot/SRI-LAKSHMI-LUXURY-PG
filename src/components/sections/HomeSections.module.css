@@ -30,21 +30,48 @@
 }
 @keyframes cue { 50% { transform: translateY(6px); opacity: .45; } }
 
-/* Synced hero entrance right as BrandIntro split panels slide apart */
+/* Synced hero scale (1.06 -> 1) and headline reveal right as BrandIntro doors open */
 @media (prefers-reduced-motion: no-preference) {
+  .heroScaleReveal {
+    animation: heroZoomSettle 680ms var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+    transform-origin: center 42%;
+  }
   .heroIntroEnter {
-    animation: heroSettleIn 520ms var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+    animation: heroSettleIn 560ms var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+  }
+  .heroHeadlineEnter {
+    animation: heroHeadlineRise 600ms var(--ease-settle, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+  }
+}
+
+@keyframes heroZoomSettle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
 @keyframes heroSettleIn {
   from {
-    opacity: 0.7;
-    transform: translateY(14px) scale(0.985);
+    opacity: 0.85;
+    transform: translateY(12px) scale(1.04);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroHeadlineRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
