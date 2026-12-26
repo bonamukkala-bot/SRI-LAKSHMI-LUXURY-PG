@@ -5,7 +5,7 @@ export const privacy = {
   sections: [
     {
       title: "Website analytics",
-      text: "When enabled, we use Google Analytics 4 to understand which pages people visit and which buttons they click. This can include room enquiries, gallery views and FAQ interactions. Analytics may use cookies or online identifiers and collect technical information such as device type and browser.",
+      text: "We use Google Analytics 4 to understand which pages people visit and which buttons they click. This can include room enquiries, gallery views and FAQ interactions. Analytics may use cookies or online identifiers and collect technical information such as device type and browser.",
     },
     {
       title: "How people use the site",

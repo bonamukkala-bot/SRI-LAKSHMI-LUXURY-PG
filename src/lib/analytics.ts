@@ -13,11 +13,14 @@ declare global {
   }
 }
 
-export const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+const defaultGaId = "G-21HT27421J";
+
+export const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || defaultGaId;
 
 export function pageProperty(path: string): Property {
-  if (/^\/mens-pg(?:\/|$)/.test(path)) return "mens";
-  if (/^\/womens-pg(?:\/|$)/.test(path)) return "womens";
+  const normalized = path.replace(/^\/te(?=\/|$)/, "") || "/";
+  if (/^\/mens-pg(?:\/|$)/.test(normalized)) return "mens";
+  if (/^\/womens-pg(?:\/|$)/.test(normalized)) return "womens";
   return "general";
 }
 
